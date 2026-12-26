@@ -1,0 +1,33 @@
+{
+  "name": "أ. محمد الصاوي — الصاوي",
+  "short_name": "أ. محمد الصاوي",
+  "description": "منصة الأحياء والعلوم مع أ. محمد الصاوي: شرح منظم، ملازم، امتحانات، ومتابعة مستمرة.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./index.html?src=pwa",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0A1E31",
+  "theme_color": "#102b46",
+  "icons": [
+    {
+      "src": "assets/logo-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/logo-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/logo-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
