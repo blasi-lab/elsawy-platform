@@ -34,47 +34,47 @@ body.dashboard-page .tab-panel,body.dashboard-page .app-panel{scroll-margin-top:
 
 /* ---------- زر رفع ملف بالعربي ---------- */
 .file-btn{display:inline-flex;align-items:center;gap:8px;cursor:pointer}
-.file-btn span{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--hair,#e3e9ee);background:#fff;border-radius:10px;padding:8px 13px;font-size:12px;font-weight:800;color:#123020;white-space:nowrap}
+.file-btn span{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--hair,#f3ead9);background:#fff;border-radius:10px;padding:8px 13px;font-size:12px;font-weight:800;color:#201510;white-space:nowrap}
 .file-btn span::before{content:"";width:15px;height:15px;background:currentColor;opacity:.6;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 16V4M7.5 8.5 12 4l4.5 4.5'/%3E%3Cpath d='M4 16v2.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V16'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 16V4M7.5 8.5 12 4l4.5 4.5'/%3E%3Cpath d='M4 16v2.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V16'/%3E%3C/svg%3E") center/contain no-repeat}
-.file-btn:hover span{border-color:#ccded5;background:#F7FAFC}
+.file-btn:hover span{border-color:#d3c1a6;background:#f3ead9}
 .file-btn input[type=file]{display:none}
 
 /* ---------- الامتحانات: شبكة تصحيح ---------- */
 .panel-sub{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:6px 0 12px}
-.panel-sub h3{margin:0;font-size:14px;color:#123020}
+.panel-sub h3{margin:0;font-size:14px;color:#201510}
 .grade-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
-.grade-cell{display:grid;gap:6px;background:#F7FAFC;border:1px solid rgba(17,68,42,.08);border-radius:12px;padding:10px 12px}
-.grade-cell span{font-size:12px;font-weight:800;color:#335a46}
-.grade-cell input{border:1px solid #dfe5e9;border-radius:9px;padding:9px 10px;font-size:14px;background:#fff;width:100%}
-.exam-score{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:flex-end;gap:4px;font-weight:800;color:#123020;font-size:15px}
-.exam-score em{font-style:normal;color:#94ada0;font-size:12px}
-.exam-score .qbar{flex:0 0 100%;width:64px;height:5px;border-radius:99px;background:#ecefe6;overflow:hidden}
-.exam-score .qbar i{display:block;height:100%;width:calc(var(--p,0) * 1%);background:linear-gradient(90deg,#d98a5c,#e6a97f)}
+.grade-cell{display:grid;gap:6px;background:#f3ead9;border:1px solid rgba(44,30,21,.08);border-radius:12px;padding:10px 12px}
+.grade-cell span{font-size:12px;font-weight:800;color:#3f2c1f}
+.grade-cell input{border:1px solid #f3ead9;border-radius:9px;padding:9px 10px;font-size:14px;background:#fff;width:100%}
+.exam-score{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:flex-end;gap:4px;font-weight:800;color:#201510;font-size:15px}
+.exam-score em{font-style:normal;color:#7a6650;font-size:12px}
+.exam-score .qbar{flex:0 0 100%;width:64px;height:5px;border-radius:99px;background:#f3ead9;overflow:hidden}
+.exam-score .qbar i{display:block;height:100%;width:calc(var(--p,0) * 1%);background:linear-gradient(90deg,#c98a86,#d6a49f)}
 
 /* ---------- النقاط ولوحة الشرف ---------- */
 .points-wrap{display:grid;gap:14px}
-.points-total{display:flex;align-items:baseline;gap:8px;padding:14px 16px;border-radius:14px;background:linear-gradient(165deg,#1b6042,#123020);color:#fff}
-.points-total b{font-size:30px;font-weight:900;color:#f6e2cc;font-variant-numeric:tabular-nums}
-.points-total span{font-size:12px;color:#c8dcd2}
-.leaderboard-item.is-me{background:#FBF3E3;box-shadow:inset 0 0 0 1px rgba(217,138,92,.45)}
+.points-total{display:flex;align-items:baseline;gap:8px;padding:14px 16px;border-radius:14px;background:linear-gradient(165deg,#2c1e15,#201510);color:#fff}
+.points-total b{font-size:30px;font-weight:900;color:#f0dcd0;font-variant-numeric:tabular-nums}
+.points-total span{font-size:12px;color:#d3c1a6}
+.leaderboard-item.is-me{background:#f0dcd0;box-shadow:inset 0 0 0 1px rgba(201,138,134,.45)}
 
 /* ---------- اسأل الصاوي ---------- */
 .ask-form{display:grid;gap:10px;margin-bottom:14px}
-.ask-form textarea{border:1px solid #dfe5e9;border-radius:12px;padding:12px;font:inherit;font-size:14px;resize:vertical;background:#fff;color:#183b29}
-.ask-form textarea:focus{outline:0;border-color:#d98a5c;box-shadow:0 0 0 3px rgba(217,138,92,.16)}
+.ask-form textarea{border:1px solid #f3ead9;border-radius:12px;padding:12px;font:inherit;font-size:14px;resize:vertical;background:#fff;color:#2c1e15}
+.ask-form textarea:focus{outline:0;border-color:#c98a86;box-shadow:0 0 0 3px rgba(201,138,134,.16)}
 .qa-list{display:grid;gap:12px}
-.qa-card{border:1px solid rgba(17,68,42,.09);border-radius:14px;padding:13px 15px;background:#fff;box-shadow:0 1px 2px rgba(17,68,42,.04)}
+.qa-card{border:1px solid rgba(44,30,21,.09);border-radius:14px;padding:13px 15px;background:#fff;box-shadow:0 1px 2px rgba(44,30,21,.04)}
 .qa-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:6px}
-.qa-head b{font-size:13px;color:#123020}
-.qa-head small{font-size:11px;color:#94ada0}
-.qa-q{margin:0 0 4px;font-size:13.5px;line-height:1.85;color:#244836}
-.qa-card > small{font-size:11px;color:#94ada0}
-.qa-a{margin-top:10px;border-radius:11px;background:#f8f6ee;border:1px solid rgba(17,68,42,.06);padding:10px 12px}
-.qa-a b{display:block;font-size:11.5px;color:#8f3a1f;margin-bottom:4px}
-.qa-a p{margin:0;font-size:13px;line-height:1.85;color:#2e5441}
-.qa-wait{margin-top:8px;font-size:11.5px;color:#8f3a1f;font-weight:700}
+.qa-head b{font-size:13px;color:#201510}
+.qa-head small{font-size:11px;color:#7a6650}
+.qa-q{margin:0 0 4px;font-size:13.5px;line-height:1.85;color:#2c1e15}
+.qa-card > small{font-size:11px;color:#7a6650}
+.qa-a{margin-top:10px;border-radius:11px;background:#f0dcd0;border:1px solid rgba(44,30,21,.06);padding:10px 12px}
+.qa-a b{display:block;font-size:11.5px;color:#57161f;margin-bottom:4px}
+.qa-a p{margin:0;font-size:13px;line-height:1.85;color:#3f2c1f}
+.qa-wait{margin-top:8px;font-size:11.5px;color:#57161f;font-weight:700}
 .qa-form{display:flex;gap:8px;margin-top:10px;align-items:flex-start}
-.qa-form textarea{flex:1;border:1px solid #dfe5e9;border-radius:10px;padding:9px 11px;font:inherit;font-size:13px;resize:vertical;background:#fff}
+.qa-form textarea{flex:1;border:1px solid #f3ead9;border-radius:10px;padding:9px 11px;font:inherit;font-size:13px;resize:vertical;background:#fff}
 .small-note{font-size:12px;margin:6px 0 0}
 
 /* ---------- أرقام لاتينية على طول في الجداول والأرقام ---------- */
@@ -83,34 +83,34 @@ body.dashboard-page .points-total b,body.dashboard-page .exam-score{font-variant
 
 /* ---------- بطاقة المجموعة على الصفحة العامة: عناوين للأرقام ---------- */
 .group-card .group-facts{display:grid;gap:4px;margin:10px 0 0;padding:0;list-style:none}
-.group-card .group-facts li{display:flex;justify-content:space-between;gap:10px;font-size:11.5px;color:#728e80}
-.group-card .group-facts b{color:#123020;font-weight:800}
+.group-card .group-facts li{display:flex;justify-content:space-between;gap:10px;font-size:11.5px;color:#7a6650}
+.group-card .group-facts b{color:#201510;font-weight:800}
 .group-card .group-facts .ltr-num{direction:ltr;unicode-bidi:isolate}
 
 /* ---------- لوحة الطالب الجديدة ---------- */
 body.dashboard-page .student-hero{display:flex;align-items:center;justify-content:space-between;gap:14px}
 body.dashboard-page .student-id{display:flex;align-items:center;gap:12px;min-width:0}
-body.dashboard-page .student-id h1{font-size:clamp(18px,4.4vw,24px);margin:0 0 3px;color:var(--navy-ink,#123020);font-weight:800}
-body.dashboard-page .student-id h1 em{font-style:normal;color:var(--gold-ink,#8f3a1f)}
-body.dashboard-page .student-id p{margin:0;font-size:12px;color:#728e80}
-body.dashboard-page .student-id p b{color:#335a46}
+body.dashboard-page .student-id h1{font-size:clamp(18px,4.4vw,24px);margin:0 0 3px;color:var(--navy-ink,#201510);font-weight:800}
+body.dashboard-page .student-id h1 em{font-style:normal;color:var(--gold-ink,#57161f)}
+body.dashboard-page .student-id p{margin:0;font-size:12px;color:#7a6650}
+body.dashboard-page .student-id p b{color:#3f2c1f}
 body.dashboard-page .avatar{
   width:52px;height:52px;flex:none;border-radius:16px;display:grid;place-items:center;overflow:hidden;
-  background:linear-gradient(160deg,#1b6042,#123020);color:#f6e2cc;font-weight:900;font-size:20px;
-  box-shadow:0 8px 18px -10px rgba(17,68,42,.7);
+  background:linear-gradient(160deg,#2c1e15,#201510);color:#f0dcd0;font-weight:900;font-size:20px;
+  box-shadow:0 8px 18px -10px rgba(44,30,21,.7);
 }
 body.dashboard-page .avatar img{width:100%;height:100%;object-fit:cover}
-.progress-num{font-size:15px;font-weight:900;color:#123020;font-variant-numeric:tabular-nums}
-.progress-bar{height:10px;border-radius:99px;background:#ecefe6;overflow:hidden;margin:2px 0 8px}
-.progress-bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#d98a5c,#e6a97f);transition:width .5s ease}
+.progress-num{font-size:15px;font-weight:900;color:#201510;font-variant-numeric:tabular-nums}
+.progress-bar{height:10px;border-radius:99px;background:#f3ead9;overflow:hidden;margin:2px 0 8px}
+.progress-bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#c98a86,#d6a49f);transition:width .5s ease}
 .badge-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.badge{display:inline-flex;align-items:center;gap:6px;border:1px dashed rgba(17,68,42,.18);background:#F7FAFC;color:#8ba598;border-radius:999px;padding:6px 12px;font-size:11.5px;font-weight:800}
-.badge--on{border-style:solid;border-color:rgba(217,138,92,.55);background:#FBF3E3;color:#8f3a1f}
+.badge{display:inline-flex;align-items:center;gap:6px;border:1px dashed rgba(44,30,21,.18);background:#f3ead9;color:#7a6650;border-radius:999px;padding:6px 12px;font-size:11.5px;font-weight:800}
+.badge--on{border-style:solid;border-color:rgba(201,138,134,.55);background:#f0dcd0;color:#57161f}
 body.dashboard-page .news-list{display:grid;gap:10px}
-.news-card{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px solid rgba(17,68,42,.09);border-radius:13px;padding:12px 14px}
-.news-card .pill{flex:none;background:#fbf3e3;color:#8f3a1f}
-.news-card b{display:block;font-size:13px;color:#123020;margin-bottom:2px}
-.news-card p{margin:0;font-size:12px;line-height:1.9;color:#6d8a7b}
-.news-card small{display:block;margin-top:5px;font-size:10.5px;color:#94ada0}
-.qa-img{display:block;margin:8px 0;max-width:260px;border-radius:12px;overflow:hidden;border:1px solid rgba(17,68,42,.1)}
+.news-card{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px solid rgba(44,30,21,.09);border-radius:13px;padding:12px 14px}
+.news-card .pill{flex:none;background:#f0dcd0;color:#57161f}
+.news-card b{display:block;font-size:13px;color:#201510;margin-bottom:2px}
+.news-card p{margin:0;font-size:12px;line-height:1.9;color:#5a4331}
+.news-card small{display:block;margin-top:5px;font-size:10.5px;color:#7a6650}
+.qa-img{display:block;margin:8px 0;max-width:260px;border-radius:12px;overflow:hidden;border:1px solid rgba(44,30,21,.1)}
 .qa-img img{display:block;width:100%;height:auto}
