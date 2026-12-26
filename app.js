@@ -1059,7 +1059,7 @@ async function initStaff(p, role) {
     const msg = "أهلاً " + name + "، دي بيانات الدخول بتاعتك على منصة أ. محمد الصاوي:\n"
       + "البريد: " + email + "\n"
       + "كلمة المرور: " + pass + "\n"
-      + "ادخل من هنا: https://blasi-lab.github.io/Mahmoud__sawy_platform/login.html";
+      + "ادخل من هنا: https://blasi-lab.github.io/elsawy-platform/login.html";
     const phone = waPhone(person.phone || "");
     if (wa) {
       if (phone) {
