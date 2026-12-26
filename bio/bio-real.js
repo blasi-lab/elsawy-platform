@@ -17,7 +17,7 @@ export async function loadGLB(url) {
 }
 
 export const REGIONS = {
-  head:     { ar: 'الرأس',   muscle: null,                        bone: 'الجمجمة والفك السفلي' },
+  head:     { ar: 'الرأس',   muscle: null,                        bone: null },
   neck:     { ar: 'الرقبة',  muscle: 'العضلة القصية الترقوية الحلمية', bone: 'فقرات العنق' },
   chest:    { ar: 'الصدر',   muscle: 'العضلة الصدرية الكبرى',      bone: 'القص والأضلاع' },
   abdomen:  { ar: 'البطن',   muscle: 'العضلة المائلة الخارجية',    bone: 'فقرات القطن' },
@@ -39,13 +39,15 @@ const HEART_AR = {
 };
 
 const COL = {
-  bone: 0xEFE9D8, muscle: 0x9C6157, artery: 0xB3342C, vein: 0x2E5C9A, heart: 0x8E2420
+  bone: 0xEDE6D6, muscle: 0x9E4A44, artery: 0xB3342C, vein: 0x2E5C9A, heart: 0x8E2420,
+  deep: 0x3E1D18, skin: 0xE2A87F, belly: 0x94473F
 };
 
-function mat(T, color, opacity) {
+function mat(T, color, opacity, emissive) {
   const m = new T.MeshStandardMaterial({
     color, roughness: 0.62, metalness: 0.0, flatShading: false
   });
+  if (emissive !== undefined) { m.emissive = new T.Color(emissive); m.emissiveIntensity = 0.35; }
   if (opacity !== undefined && opacity < 1) {
     m.transparent = true; m.opacity = opacity; m.depthWrite = false;
   }
@@ -61,15 +63,36 @@ export function makeBody(T0, gltfPromise, metaPromise) {
     const model = { group, parts, labels: [], fit: 1.04, rotY0: -0.3, pending: true };
 
     Promise.all([gltfPromise, metaPromise]).then(([gltf, meta]) => {
-      const mats = { bone: mat(T, COL.bone), muscle: mat(T, COL.muscle) };
+      const mats = {
+        bone: mat(T, COL.bone),
+        muscle: mat(T, COL.muscle, undefined, 0x2A0A08),
+        deep: mat(T, COL.deep, undefined, 0x1C0605),
+        belly: mat(T, COL.belly, undefined, 0x2A0A08),
+        skin: mat(T, COL.skin)
+      };
+      mats.bone.roughness = 0.45;
+      mats.deep.roughness = 0.78;
+      mats.belly.roughness = 0.74;
+      mats.skin.roughness = 0.60;
       const buckets = {};
+      const bb = {};
+      gltf.scene.updateMatrixWorld(true);
       gltf.scene.traverse((o) => {
         if (!o.isMesh) return;
         const bits = (o.name || '').split('|');
         const region = bits[0], layer = bits[1] === 'muscles' ? 'muscle' : 'bone';
         if (!REGIONS[region]) return;
         (buckets[region] = buckets[region] || { muscle: [], bone: [] })[layer].push(o);
+        const rec = bb[region] = bb[region] || { muscle: new T.Box3(), bone: new T.Box3(), hasM: false, hasB: false };
+        const box = new T.Box3().setFromObject(o);
+        if (layer === 'muscle') { rec.muscle.union(box); rec.hasM = true; }
+        else { rec.bone.union(box); rec.hasB = true; }
       });
+      const unionB = (ids, which) => {
+        const b = new T.Box3(); let any = false;
+        ids.forEach((id) => { const r = bb[id]; if (r && r['has' + which]) { b.union(r[which === 'M' ? 'muscle' : 'bone']); any = true; } });
+        return any ? b : null;
+      };
       const MIXED = { hand: 1, foot: 1 };
       Object.keys(REGIONS).forEach((id) => {
         const b = buckets[id] || { muscle: [], bone: [] };
@@ -79,33 +102,101 @@ export function makeBody(T0, gltfPromise, metaPromise) {
         ['muscle', 'bone'].forEach((layer) => {
           const lg = new T.Group();
           lg.visible = layer === 'muscle';
+          if (id === 'head') return;
           (b[layer] || []).forEach((mesh) => {
             const m = new T.Mesh(mesh.geometry, mats[layer]);
             m.userData.part = id;
             lg.add(m);
           });
-          if (layer === 'muscle' && MIXED[id]) {
-            (b.bone || []).forEach((mesh) => {
-              const m = new T.Mesh(mesh.geometry, mats.bone);
-              m.userData.part = id;
-              lg.add(m);
-            });
-          }
           rg.add(lg);
           if (lg.children.length) objs[layer] = lg;
         });
+        /* الرأس: مفيش عضلات ليه في البيانات، فبنعرض كتلة رأس ورقبة واحدة ناعمة بدل جمجمة معلّقة */
+        if (id === 'head' && bb.head && bb.head.hasB) {
+          const hb = bb.head.bone, hs = hb.getSize(new T.Vector3()), hc = hb.getCenter(new T.Vector3());
+          const skullCY = hc.y - hs.y * 0.14;
+          const RX = hs.x * 0.50, RZ = hs.z * 0.58;
+          const nb = unionB(['neck'], 'M');
+          const nsz = nb ? nb.getSize(new T.Vector3()) : null;
+          const topY = skullCY + hs.y * 0.57;
+          const botY = nb ? nb.min.y + nsz.y * 0.16 : skullCY - hs.y * 1.00;
+          const H = Math.max(topY - botY, 0.001);
+          const jawY = skullCY - hs.y * 0.34;
+          const neckR = 0.62;
+          const ss = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+          const pts = [];
+          const N = 26;
+          for (let i = 0; i <= N; i++) {
+            const y = botY + (i / N) * H;
+            const dy = (y - skullCY) / (hs.y * 0.60);
+            const rs = dy >= 1 ? 0 : Math.sqrt(Math.max(0, 1 - dy * dy));
+            const w = ss(jawY - hs.y * 0.06, jawY + hs.y * 0.30, y);
+            const r = neckR * (1 - w) + Math.max(rs, neckR * 0.99) * w;
+            pts.push(new T.Vector2(Math.max(r, 0.015), y - botY));
+          }
+          const skinG = new T.Group();
+          const form = new T.Mesh(new T.LatheGeometry(pts, 48), mats.skin);
+          form.scale.set(RX, 1, RZ);
+          form.position.set(hc.x, botY, hc.z);
+          form.userData.part = id;
+          skinG.add(form);
+          skinG.userData.part = id;
+          rg.add(skinG);
+          objs.skin = skinG;
+        }
         group.add(rg);
         const r = REGIONS[id];
         parts[id] = {
           id, label: r.ar, muscleName: r.muscle, boneName: r.bone,
-          layer: objs.muscle ? 'muscle' : 'bone',
-          objs: { skin: null, muscle: objs.muscle || null, bone: objs.bone || null },
-          layerOrder: objs.muscle && objs.bone ? ['muscle', 'bone'] : [objs.muscle ? 'muscle' : 'bone']
+          layer: objs.skin ? 'skin' : (objs.muscle ? 'muscle' : 'bone'),
+          objs: { skin: objs.skin || null, muscle: objs.muscle || null, bone: objs.bone || null },
+          layerOrder: objs.skin ? ['skin'] : (objs.muscle && objs.bone ? ['muscle', 'bone'] : [objs.muscle ? 'muscle' : 'bone'])
         };
-        Object.keys(objs).forEach((k) => { objs[k].visible = (k === parts[id].layer); });
+        Object.keys(objs).forEach((k) => { objs[k].visible = (k === parts[id].layer) || k === 'bone'; });
+        parts[id].keepBone = true;
         const a = meta[id];
         if (a) model.labels.push({ p: [0, (a.min[1] + a.max[1]) / 2, 0], n: [0, 0, 1], text: r.ar, part: id, _y: (a.min[1] + a.max[1]) / 2 });
       });
+      /* حشو الأنسجة العميقة: يسدّ فراغ خط منتصف البطن والرقبة من غير ما يبان ككيس */
+      const tb = bb.abdomen && bb.abdomen.hasM ? bb.abdomen.muscle : null;
+      if (tb) {
+        const ts = tb.getSize(new T.Vector3()), tc = tb.getCenter(new T.Vector3());
+        const m = new T.Mesh(new T.SphereGeometry(1, 40, 28), mats.belly);
+        m.scale.set(ts.x * 0.46, ts.y * 0.62, ts.z * 0.42);
+        m.position.set(tc.x, tc.y - ts.y * 0.02, tc.z - ts.z * 0.06);
+        m.userData.part = 'abdomen';
+        group.add(m);
+      }
+      const nb2 = unionB(['neck'], 'M');
+      if (nb2) {
+        const ns = nb2.getSize(new T.Vector3()), nc = nb2.getCenter(new T.Vector3());
+        const m = new T.Mesh(new T.CylinderGeometry(1, 1, 1, 28), mats.belly);
+        m.scale.set(ns.x * 0.27, ns.y * 1.15, ns.z * 0.29);
+        m.position.set(nc.x, nc.y + ns.y * 0.12, nc.z);
+        m.userData.part = 'neck';
+        group.add(m);
+      }
+      /* ظل تلامس ناعم تحت القدمين بدل ظل حقيقي (تكلفته على الموبايل مش مستحقة) */
+      const fb = unionB(['foot'], 'B');
+      if (fb) {
+        const fsz = fb.getSize(new T.Vector3()), fc = fb.getCenter(new T.Vector3());
+        const cv = document.createElement('canvas'); cv.width = cv.height = 128;
+        const c2 = cv.getContext('2d');
+        const grd = c2.createRadialGradient(64, 64, 2, 64, 64, 62);
+        grd.addColorStop(0, 'rgba(0,0,0,0.5)');
+        grd.addColorStop(0.5, 'rgba(0,0,0,0.22)');
+        grd.addColorStop(1, 'rgba(0,0,0,0)');
+        c2.fillStyle = grd; c2.fillRect(0, 0, 128, 128);
+        const tex = new T.CanvasTexture(cv);
+        const pl = new T.Mesh(
+          new T.PlaneGeometry(Math.max(fsz.x, 0.1) * 2.4, Math.max(fsz.z, 0.1) * 3.2),
+          new T.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false, opacity: 0.85 })
+        );
+        pl.rotation.x = -Math.PI / 2;
+        pl.position.set(fc.x, fb.min.y - 0.004, fc.z);
+        pl.renderOrder = 2;
+        group.add(pl);
+      }
       /* عمود واحد جنب الجسم: الأسماء مش بتتراكب ومش بتغطّي الشكل */
       let half = 0;
       Object.keys(meta).forEach((k) => { half = Math.max(half, Math.abs(meta[k].min[0]), Math.abs(meta[k].max[0])); });

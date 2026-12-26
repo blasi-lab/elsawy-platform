@@ -49,23 +49,28 @@ class Viewer {
     this.camera.position.set(0, 0, this.dist);
 
     this.renderer = new T.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
-    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    this.prCap = Math.min(window.devicePixelRatio || 1, 2);
+    this.prNow = this.prCap;
+    this.avgMs = 16;
+    this.frames = 0;
+    this.renderer.setPixelRatio(this.prNow);
     this.renderer.setSize(w, h, false);
     this.renderer.outputColorSpace = T.SRGBColorSpace;
     this.renderer.toneMapping = T.ACESFilmicToneMapping;
     this.renderer.toneMappingExposure = 1.06;
     this.host.appendChild(this.renderer.domElement);
 
-    this.scene.add(new T.HemisphereLight(0xF7F8EF, 0x2A3318, 1.15));
-    const key = new T.DirectionalLight(0xFFFFFF, 2.1);
-    key.position.set(2.4, 3.2, 3.4);
-    this.scene.add(key);
-    const fill = new T.DirectionalLight(0xC6D122, 0.85);
-    fill.position.set(-3, 0.6, 1.6);
-    this.scene.add(fill);
-    const rim = new T.DirectionalLight(0xE7EDB6, 0.9);
-    rim.position.set(0, -1.6, -3.2);
-    this.scene.add(rim);
+    this.hemi = new T.HemisphereLight(0xFFF2E2, 0x2A3318, 1.15);
+    this.scene.add(this.hemi);
+    this.key = new T.DirectionalLight(0xFFF4E8, 2.1);
+    this.key.position.set(2.4, 3.2, 3.4);
+    this.scene.add(this.key);
+    this.fill = new T.DirectionalLight(0x9FB8FF, 0.85);
+    this.fill.position.set(-3, 0.6, 1.6);
+    this.scene.add(this.fill);
+    this.rim = new T.DirectionalLight(0xFFD7AE, 0.9);
+    this.rim.position.set(0, -1.6, -3.2);
+    this.scene.add(this.rim);
 
     this.raycaster = new T.Raycaster();
     this.ndc = new T.Vector2();
@@ -86,6 +91,16 @@ class Viewer {
     }
     this.kind = kind;
     this.root.dataset.bio3d = kind;
+    /* إضاءة الاستوديو للجسم: مفتاح دافي + تعبئة باردة + ضوء حافة قوي */
+    const L = (kind === 'body')
+      ? { hemi: 0.30, key: 2.7, fill: 0.85, rim: 1.9 }
+      : { hemi: 1.15, key: 2.1, fill: 0.85, rim: 0.9 };
+    if (this.hemi) {
+      this.hemi.intensity = L.hemi;
+      this.key.intensity = L.key;
+      this.fill.intensity = L.fill;
+      this.rim.intensity = L.rim;
+    }
     const builder = MODELS[kind] || MODELS.body;
     this.model = builder(T);
     this.scene.add(this.model.group);
@@ -243,7 +258,10 @@ class Viewer {
     if (!p) return;
     if (!p.objs[layer]) layer = (p.layerOrder && p.layerOrder[0]) || layer;
     p.layer = layer;
-    for (const k of ['skin', 'muscle', 'bone']) if (p.objs[k]) p.objs[k].visible = k === layer;
+    for (const k of ['skin', 'muscle', 'bone']) {
+      if (!p.objs[k]) continue;
+      p.objs[k].visible = (k === layer) || (k === 'bone' && p.keepBone);
+    }
     this.activeId = id;
     this.dirty = true;
     if (this.root.closest('.bio-stage')) this.root.closest('.bio-stage').classList.add('is-touched');
@@ -261,6 +279,24 @@ class Viewer {
       this.raf = requestAnimationFrame(tick);
       if (!this.visible || document.hidden) return;
       const now = performance.now();
+      if (this.lastFrame) {
+        const dt = now - this.lastFrame;
+        if (dt < 200) this.avgMs = this.avgMs * 0.92 + dt * 0.08;
+        this.frames++;
+        /* قرار الدقة على حسب الزمن الحقيقي: لو الشاشة بتتعب نقلّل البكسل */
+        if (this.frames % 90 === 0 && this.renderer) {
+          if (this.avgMs > 26 && this.prNow > 1.2) {
+            this.prNow = Math.max(1.2, this.prNow - 0.4);
+            this.renderer.setPixelRatio(this.prNow);
+            this.resize();
+          } else if (this.avgMs < 11 && this.prNow < this.prCap) {
+            this.prNow = Math.min(this.prCap, this.prNow + 0.4);
+            this.renderer.setPixelRatio(this.prNow);
+            this.resize();
+          }
+        }
+      }
+      this.lastFrame = now;
       if (this.auto && now - this.idleAt > 3600) this.rotY += 0.0032;
       if (this.model) {
         this.model.group.rotation.y = this.rotY;
