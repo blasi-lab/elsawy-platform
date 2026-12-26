@@ -654,7 +654,7 @@ body[data-page="home"] .amb::before{
 /* 5: رموز أحياء + غسلة دافية */
 body[data-page="home"] .amb::after{
   content:"";position:absolute;inset:0;pointer-events:none;opacity:.15;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 260' fill='%23A97B2E' font-family='Georgia,serif'%3E%3Ctext x='8' y='96' font-size='88'%3E%CF%80%3C/text%3E%3Ctext x='186' y='78' font-size='52'%3E%CF%89%3C/text%3E%3Ctext x='24' y='176' font-size='34'%3EF = ma%3C/text%3E%3Ctext x='168' y='232' font-size='30'%3E%CE%BB%3C/text%3E%3C/svg%3E");
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 260' fill='%23A97B2E' font-family='Georgia,serif'%3E%3Ctext x='8' y='96' font-size='88'%3EA%3C/text%3E%3Ctext x='186' y='78' font-size='52'%3ET%3C/text%3E%3Ctext x='24' y='176' font-size='34'%3EG %C2%B7 C%3C/text%3E%3Ctext x='168' y='232' font-size='30'%3EG%3C/text%3E%3C/svg%3E");
   background-repeat:no-repeat;background-position:left 4% top 34%;background-size:min(230px,26vw);
 }
 /* التبديل بين الأقسام */
@@ -674,7 +674,7 @@ body[data-page="home"] .why-section{
   background:
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 300' fill='none' stroke='%23D8AD59' stroke-opacity='.5' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M18 272Q300-34 582 272' stroke-dasharray='1 12'/%3E%3C/svg%3E") no-repeat right -80px top -110px / min(720px,66%) auto,
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 480 140' fill='none' stroke='%23D8AD59' stroke-opacity='.55' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M4 70C34 8 64 8 94 70S154 132 184 70S244 8 274 70S334 132 364 70S424 8 454 70'/%3E%3C/svg%3E") no-repeat left -40px bottom 24px / min(520px,52%) auto,
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 260' fill='%23D8AD59' font-family='Georgia,serif'%3E%3Ctext x='8' y='96' font-size='88'%3E%CF%80%3C/text%3E%3Ctext x='186' y='78' font-size='52'%3E%CF%89%3C/text%3E%3Ctext x='24' y='176' font-size='34'%3EF = ma%3C/text%3E%3C/text%3E%3C/svg%3E") no-repeat left 6% top 14% / 190px auto,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 260' fill='%23D8AD59' font-family='Georgia,serif'%3E%3Ctext x='8' y='96' font-size='88'%3EA%3C/text%3E%3Ctext x='186' y='78' font-size='52'%3ET%3C/text%3E%3Ctext x='24' y='176' font-size='34'%3EG %C2%B7 C%3C/text%3E%3C/text%3E%3C/svg%3E") no-repeat left 6% top 14% / 190px auto,
     radial-gradient(760px 420px at 12% 8%,rgba(216,173,89,.13),transparent 66%),
     linear-gradient(160deg,#05080C 0%,#0A1A26 58%,#05080C 100%);
   opacity:1;
@@ -1291,7 +1291,7 @@ body[data-page="home"] .brand-anim::before{
 }
 @keyframes physGrid{from{transform:translate3d(0,0,0)}to{transform:translate3d(-140px,-140px,0)}}
 body[data-page="home"] .brand-anim::after{
-  background-image:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='420'%20height='420'%3E%3Cg%20fill='%23A97B2E'%20fill-opacity='.10'%20font-family='Georgia,serif'%20font-size='21'%3E%3Ctext%20x='28'%20y='72'%3Ev%20=%20d%20/%20t%3C/text%3E%3Ctext%20x='232'%20y='214'%3EF%20=%20m%20a%3C/text%3E%3Ctext%20x='66'%20y='344'%3EP%20=%20F%20/%20A%3C/text%3E%3C/g%3E%3Ccircle%20cx='210'%20cy='210'%20r='152'%20fill='none'%20stroke='%23A97B2E'%20stroke-opacity='.09'%20stroke-dasharray='3%2012'/%3E%3C/svg%3E");
+  background-image:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='420'%20height='420'%3E%3Cg%20fill='%23A97B2E'%20fill-opacity='.10'%20font-family='Georgia,serif'%20font-size='21'%3E%3Ctext%20x='28'%20y='72'%3EA%20T%20G%20C%3C/text%3E%3Ctext%20x='232'%20y='214'%3EDNA%20%3E%20RNA%3C/text%3E%3Ctext%20x='66'%20y='344'%3E%D8%AE%D9%84%D9%8A%D8%A9%3C/text%3E%3C/g%3E%3Ccircle%20cx='210'%20cy='210'%20r='152'%20fill='none'%20stroke='%23A97B2E'%20stroke-opacity='.09'%20stroke-dasharray='3%2012'/%3E%3C/svg%3E");
   background-size:420px 420px;
   animation:physEqs 140s linear infinite;
 }
@@ -1307,7 +1307,7 @@ html[data-theme="dark"] body[data-page="home"] .brand-anim::before{
     radial-gradient(circle,rgba(241,217,166,.22) 2.8px,transparent 3.6px);
 }
 html[data-theme="dark"] body[data-page="home"] .brand-anim::after{
-  background-image:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='420'%20height='420'%3E%3Cg%20fill='%23F1D9A6'%20fill-opacity='.12'%20font-family='Georgia,serif'%20font-size='21'%3E%3Ctext%20x='28'%20y='72'%3Ev%20=%20d%20/%20t%3C/text%3E%3Ctext%20x='232'%20y='214'%3EF%20=%20m%20a%3C/text%3E%3Ctext%20x='66'%20y='344'%3EP%20=%20F%20/%20A%3C/text%3E%3C/g%3E%3Ccircle%20cx='210'%20cy='210'%20r='152'%20fill='none'%20stroke='%23F1D9A6'%20stroke-opacity='.10'%20stroke-dasharray='3%2012'/%3E%3C/svg%3E");
+  background-image:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='420'%20height='420'%3E%3Cg%20fill='%23F1D9A6'%20fill-opacity='.12'%20font-family='Georgia,serif'%20font-size='21'%3E%3Ctext%20x='28'%20y='72'%3EA%20T%20G%20C%3C/text%3E%3Ctext%20x='232'%20y='214'%3EDNA%20%3E%20RNA%3C/text%3E%3Ctext%20x='66'%20y='344'%3E%D8%AE%D9%84%D9%8A%D8%A9%3C/text%3E%3C/g%3E%3Ccircle%20cx='210'%20cy='210'%20r='152'%20fill='none'%20stroke='%23F1D9A6'%20stroke-opacity='.10'%20stroke-dasharray='3%2012'/%3E%3C/svg%3E");
 }
 @media (prefers-reduced-motion:reduce){
   body[data-page="home"] .brand-anim::before,
