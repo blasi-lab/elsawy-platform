@@ -286,6 +286,216 @@ html[data-theme="dark"] body[data-page="home"] .brand--footer .brand-name{
     </div>
   </div>
 
+<!-- ==================================================================
+     مختبر الأحياء: البوستر، موديل 3D للجسم (دوس على منطقة → عضلات/عظام)،
+     الخلية والـDNA والقلب، الرسومات بالأسماء، وجاليري صور وفيديوهات حقيقية.
+     الملفات كلها في bio/ و assets/bio/ — مفيش أي تعديل على app.js.
+     ================================================================== -->
+<section id="bio-lab" aria-labelledby="bio-title">
+  <link rel="stylesheet" href="bio/bio.css?v=20261226a">
+  <div class="bio-wrap">
+
+    <!-- 1) البوستر -->
+    <div class="bio-hero">
+      <div class="bio-hero__poster">
+        <img src="assets/bio/poster.jpg" alt="بوستر الأستاذ محمد الصاوي — رحلة تعليمية" width="875" height="1094" loading="eager" decoding="async">
+      </div>
+      <div class="bio-hero__copy">
+        <span class="bio-eyebrow"><i></i>مختبر الأحياء</span>
+        <h2 id="bio-title">شوف الجسم من جوه،<br><em>بإيدك</em></h2>
+        <p>موديلات ثلاثية الأبعاد للخلية والـDNA والقلب، وجسم كامل تدوس على أي منطقة فيه فتشوف عضلاتها وعظامها. وكل واحد منهم ليه رسمة بالأسماء العربي، تفتحها وتقفلها براحتك.</p>
+        <ul class="bio-chips">
+          <li><b>4</b> موديلات 3D</li>
+          <li><b>3</b> رسومات بالأسماء</li>
+          <li>بتلف وتقرّب بصباعك</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 2) جسم الإنسان -->
+    <div class="bio-block">
+      <div class="bio-head">
+        <div>
+          <span class="bio-eyebrow"><i></i>موديل 3D · تفاعلي</span>
+          <h3>جسم الإنسان: دوس على المنطقة</h3>
+          <p>كل لمسة بتقلّب المنطقة: جلد ← عضلات ← عظام. اسحب بإيدك تلف الموديل، وبصباعين تقرّب.</p>
+        </div>
+      </div>
+      <div class="bio-tools" role="group" aria-label="طبقات الجسم">
+        <button class="bio-tab" type="button" data-bio-set="skin" data-target="#bio-body">الجلد</button>
+        <button class="bio-tab" type="button" data-bio-set="muscle" data-target="#bio-body">العضلات</button>
+        <button class="bio-tab" type="button" data-bio-set="bone" data-target="#bio-body">العظام</button>
+        <button class="bio-tab is-on" type="button" data-bio-labels-toggle="#bio-body" aria-pressed="true">الأسماء</button>
+      </div>
+      <div class="bio-stage" id="bio-body" data-bio3d="body" data-readout="#bio-ro-body">
+        <div class="bio-stage__canvas" data-stage-canvas></div>
+        <div class="bio-stage__labels" data-stage-labels></div>
+        <div class="bio-stage__loading" data-stage-loading><span></span>بنجهّز الموديل…</div>
+        <p class="bio-stage__hint">اسحب للف · دوس على أي منطقة</p>
+      </div>
+      <div class="bio-readout" id="bio-ro-body">
+        <div class="bio-readout__cell" data-ro="region"><small>المنطقة</small><b>دوس على أي منطقة</b></div>
+        <div class="bio-readout__cell" data-ro="muscle"><small>العضلات</small><b>—</b></div>
+        <div class="bio-readout__cell" data-ro="bone"><small>العظام</small><b>—</b></div>
+      </div>
+    </div>
+
+    <!-- 3) الخلية والـDNA والقلب -->
+    <div class="bio-block">
+      <div class="bio-head">
+        <div>
+          <span class="bio-eyebrow"><i></i>موديلات 3D</span>
+          <h3>الخلية، الـDNA، والقلب</h3>
+          <p>اختار الموديل، ولفّه بإيدك. الأسماء العربي بتظهر على الأجزاء اللي قدامك.</p>
+        </div>
+      </div>
+      <div class="bio-tools" role="tablist" aria-label="موديلات الأحياء">
+        <button class="bio-tab is-on" type="button" role="tab" aria-selected="true" data-bio-model="cell" data-target="#bio-models">الخلية الحيوانية</button>
+        <button class="bio-tab" type="button" role="tab" aria-selected="false" data-bio-model="dna" data-target="#bio-models">الـDNA</button>
+        <button class="bio-tab" type="button" role="tab" aria-selected="false" data-bio-model="heart" data-target="#bio-models">القلب</button>
+        <button class="bio-tab is-on" type="button" data-bio-labels-toggle="#bio-models" aria-pressed="true">الأسماء</button>
+      </div>
+      <div class="bio-stage" id="bio-models" data-bio3d="cell">
+        <div class="bio-stage__canvas" data-stage-canvas></div>
+        <div class="bio-stage__labels" data-stage-labels></div>
+        <div class="bio-stage__loading" data-stage-loading><span></span>بنجهّز الموديل…</div>
+        <p class="bio-stage__hint">اسحب للف · بصباعين للتقريب</p>
+      </div>
+    </div>
+
+    <!-- 4) الرسومات -->
+    <div class="bio-block">
+      <div class="bio-head">
+        <div>
+          <span class="bio-eyebrow"><i></i>الرسومات</span>
+          <h3>نفس الأجزاء، مرسومة بالأسماء</h3>
+          <p>كل رسمة فيها الأرقام على الأجزاء، وتحت كل رسمة مفتاح بالأسماء العربي.</p>
+        </div>
+      </div>
+      <div class="bio-figs">
+
+        <figure class="bio-fig">
+          <img src="bio/svg-cell.svg?v=1" alt="رسم تخطيطي للخلية الحيوانية بأجزائها المرقّمة" width="400" height="380" loading="lazy" decoding="async">
+          <figcaption><b>الخلية الحيوانية</b><span>11 جزء</span></figcaption>
+          <ol class="bio-key">
+            <li><b>1</b> الغشاء البلازمي</li>
+            <li><b>2</b> السيتوبلازم</li>
+            <li><b>3</b> النواة</li>
+            <li><b>4</b> النوية</li>
+            <li><b>5</b> الميتوكوندريا</li>
+            <li><b>6</b> الشبكة الإندوبلازمية الخشنة</li>
+            <li><b>7</b> الشبكة الإندوبلازمية الملساء</li>
+            <li><b>8</b> جهاز جولجي</li>
+            <li><b>9</b> الليزوسومات</li>
+            <li><b>10</b> الريبوسومات</li>
+            <li><b>11</b> المريكزات</li>
+          </ol>
+        </figure>
+
+        <figure class="bio-fig">
+          <img src="bio/svg-dna.svg?v=1" alt="رسم تخطيطي لجزئ DNA حلزوني مزدوج" width="400" height="380" loading="lazy" decoding="async">
+          <figcaption><b>جزئ الـDNA</b><span>4 أجزاء</span></figcaption>
+          <ol class="bio-key">
+            <li><b>1</b> سلسلة السكر والفوسفات</li>
+            <li><b>2</b> قاعدة نيتروجينية</li>
+            <li><b>3</b> رابطة هيدروجينية</li>
+            <li><b>4</b> الحلزون المزدوج</li>
+          </ol>
+        </figure>
+
+        <figure class="bio-fig">
+          <img src="bio/svg-heart.svg?v=1" alt="رسم تخطيطي للقلب بحجراته والأوعية الداخلة والخارجة" width="400" height="380" loading="lazy" decoding="async">
+          <figcaption><b>القلب</b><span>10 أجزاء</span></figcaption>
+          <ol class="bio-key">
+            <li><b>1</b> الأذين الأيمن</li>
+            <li><b>2</b> الأذين الأيسر</li>
+            <li><b>3</b> البطين الأيمن</li>
+            <li><b>4</b> البطين الأيسر</li>
+            <li><b>5</b> الأورطى (الأبهر)</li>
+            <li><b>6</b> الشريان الرئوي</li>
+            <li><b>7</b> الوريد الأجوف العلوي</li>
+            <li><b>8</b> الوريد الأجوف السفلي</li>
+            <li><b>9</b> الأوردة الرئوية</li>
+            <li><b>10</b> الحاجز بين البطينين</li>
+          </ol>
+        </figure>
+
+      </div>
+    </div>
+
+    <!-- 5) الجاليري -->
+    <div class="bio-block">
+      <div class="bio-head">
+        <div>
+          <span class="bio-eyebrow"><i></i>من الحصص</span>
+          <h3>صور وفيديوهات من القاعة</h3>
+          <p>كل حاجة هنا من الحصص ومن استوديو التسجيل.</p>
+        </div>
+      </div>
+      <div class="bio-gal">
+
+        <figure class="bio-gal__card bio-gal__card--video bio-gal__card--wide is-land">
+          <video controls preload="none" playsinline poster="assets/bio/v-2-poster.jpg" width="1024" height="576">
+            <source src="assets/bio/v-2.mp4" type="video/mp4">
+          </video>
+          <figcaption>قاعة الحصة<small>الأستاذ على المنصة والسبورة قدام الطلبة</small></figcaption>
+        </figure>
+
+        <figure class="bio-gal__card bio-gal__card--video">
+          <video controls preload="none" playsinline poster="assets/bio/v-1-poster.jpg" width="402" height="720">
+            <source src="assets/bio/v-1.mp4" type="video/mp4">
+          </video>
+          <figcaption>شرح على السبورة<small>الأستاذ واقف على المنصة بيشرح</small></figcaption>
+        </figure>
+
+        <figure class="bio-gal__card bio-gal__card--video">
+          <video controls preload="none" playsinline poster="assets/bio/v-3-poster.jpg" width="402" height="720">
+            <source src="assets/bio/v-3.mp4" type="video/mp4">
+          </video>
+          <figcaption>من آخر القاعة<small>الحصة من باب القاعة</small></figcaption>
+        </figure>
+
+        <figure class="bio-gal__card">
+          <img src="assets/bio/class-1.jpg" alt="طلبة قاعدين في القاعة والأستاذ قدام السبورة" width="820" height="1093" loading="lazy" decoding="async">
+          <figcaption>الطلبة في القاعة<small>صفوف ورا بعضها والشرح قدام</small></figcaption>
+        </figure>
+
+        <figure class="bio-gal__card">
+          <img src="assets/bio/class-2.jpg" alt="القاعة من آخرها وأعلام مزينة على السقف" width="820" height="1093" loading="lazy" decoding="async">
+          <figcaption>القاعة من الآخر<small>أعلام مزينة على السقف</small></figcaption>
+        </figure>
+
+        <figure class="bio-gal__card bio-gal__card--video bio-gal__card--wide">
+          <video controls preload="none" playsinline poster="assets/bio/v-4-poster.jpg" width="406" height="720">
+            <source src="assets/bio/v-4.mp4" type="video/mp4">
+          </video>
+          <figcaption>من الاستوديو<small>كلام مباشر للكاميرا</small></figcaption>
+        </figure>
+
+      </div>
+
+      <div class="bio-head" style="margin-top:26px">
+        <div>
+          <span class="bio-eyebrow"><i></i>بورتريهات</span>
+          <h3>صور الأستاذ</h3>
+        </div>
+      </div>
+      <div class="bio-gal bio-gal--port">
+        <figure class="bio-gal__card"><img src="assets/bio/p-1.jpg" alt="بورتريه للأستاذ محمد الصاوي" width="720" height="960" loading="lazy" decoding="async"></figure>
+        <figure class="bio-gal__card"><img src="assets/bio/p-2.jpg" alt="بورتريه للأستاذ محمد الصاوي" width="720" height="1081" loading="lazy" decoding="async"></figure>
+        <figure class="bio-gal__card"><img src="assets/bio/p-3.jpg" alt="بورتريه للأستاذ محمد الصاوي" width="720" height="1081" loading="lazy" decoding="async"></figure>
+        <figure class="bio-gal__card"><img src="assets/bio/p-4.jpg" alt="بورتريه للأستاذ محمد الصاوي" width="720" height="960" loading="lazy" decoding="async"></figure>
+        <figure class="bio-gal__card"><img src="assets/bio/p-5.jpg" alt="بورتريه للأستاذ محمد الصاوي" width="720" height="1081" loading="lazy" decoding="async"></figure>
+        <figure class="bio-gal__card"><img src="assets/bio/p-6.jpg" alt="بورتريه للأستاذ محمد الصاوي" width="720" height="1081" loading="lazy" decoding="async"></figure>
+      </div>
+      <p class="bio-note">البوستر في أول القسم من تصميماته، والصور والبورتريهات كلها ليه.</p>
+    </div>
+
+  </div>
+  <script type="module" src="bio/bio3d.js?v=20261226a"></script>
+</section>
+
+
   <!-- ============ STAGES ============ -->
   <section id="stages" class="section stages-section">
     <div class="amb" aria-hidden="true"><i></i><i></i><i></i></div>
