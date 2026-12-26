@@ -129,7 +129,9 @@ class Viewer {
     const hFov = 2 * Math.atan(Math.tan(vFov / 2) * aspect);
     const distH = size.x / 2 / Math.tan(hFov / 2);
     this.baseDist = Math.max(distV, distH) * (this.model.fit || 1.3);
+
     this.dist = this.baseDist;
+    this.camera.position.z = this.baseDist;
     this.minDist = this.baseDist * 0.55;
     this.maxDist = this.baseDist * 1.75;
     this.dirty = true;
@@ -335,7 +337,7 @@ const MODELS = {};
 const instances = [];
 
 async function boot() {
-  const { buildCell, buildDNA } = await import('./bio-models.js');
+  const { buildCell, buildDNA } = await import('./bio-models3.js');
   const { makeBody, makeHeart, loadGLB } = await import('./bio-real.js');
   const u = (f) => new URL(f, import.meta.url).href;
   const bodyP = loadGLB(u('./body.glb'));

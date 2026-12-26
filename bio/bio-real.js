@@ -104,16 +104,15 @@ export function makeBody(T0, gltfPromise, metaPromise) {
         };
         Object.keys(objs).forEach((k) => { objs[k].visible = (k === parts[id].layer); });
         const a = meta[id];
-        if (a) {
-          const side = Math.max(Math.abs(a.min[0]), Math.abs(a.max[0]));
-          model.labels.push({
-            p: [side + 0.012, (a.min[1] + a.max[1]) / 2, (a.min[2] + a.max[2]) / 2],
-            n: [1, 0, 0.22],
-            text: r.ar,
-            part: id
-          });
-        }
+        if (a) model.labels.push({ p: [0, (a.min[1] + a.max[1]) / 2, 0], n: [0, 0, 1], text: r.ar, part: id, _y: (a.min[1] + a.max[1]) / 2 });
       });
+      /* عمود واحد جنب الجسم: الأسماء مش بتتراكب ومش بتغطّي الشكل */
+      let half = 0;
+      Object.keys(meta).forEach((k) => { half = Math.max(half, Math.abs(meta[k].min[0]), Math.abs(meta[k].max[0])); });
+      const colX = half + 0.055;
+      const sorted = model.labels.slice().sort((p, q) => q._y - p._y);
+      const gap = 0.066;
+      sorted.forEach((l, i) => { l.p = [colX, 0.74 - i * gap, 0.02]; l.n = [0, 0, 1]; });
       model.pending = false;
       if (model.onReady) model.onReady();
     }).catch((err) => {
@@ -130,7 +129,7 @@ export function makeHeart(T0, gltfPromise, metaPromise) {
     T = T || T0;
     const group = new T.Group();
     const parts = {};
-    const model = { group, parts, labels: [], fit: 1.5, pending: true };
+    const model = { group, parts, labels: [], fit: 2.7, pending: true };
 
     Promise.all([gltfPromise, metaPromise]).then(([gltf, meta]) => {
       const cols = { aorta: COL.artery, pv: COL.artery, pa: COL.vein, svc: COL.vein, ivc: COL.vein };
@@ -152,15 +151,16 @@ export function makeHeart(T0, gltfPromise, metaPromise) {
           layer: 'muscle', objs: { skin: null, muscle: rg, bone: null }, layerOrder: ['muscle']
         };
         const c = meta[id].center;
-        let dx = c[0] - cx, dy = c[1] - cy, dz = c[2] - cz;
-        const L = Math.hypot(dx, dy) || 1;
-        const R = 0.16;
-        model.labels.push({
-          p: [cx + (dx / L) * R, cy + (dy / L) * R * 1.1, cz + dz],
-          n: [dx / L, dy / L, 0.55],
-          text: HEART_AR[id],
-          part: id
-        });
+        model.labels.push({ p: [c[0], c[1], c[2]], n: [0, 0, 1], text: HEART_AR[id], part: id, _c: c });
+      });
+      /* رصّ الأسماء في عمودين يمين ويسار عشان متتراكبش على 390 */
+      const sorted = model.labels.slice().sort((a, b) => b.p[1] - a.p[1]);
+      const step = 0.042;
+      sorted.forEach((l, i) => {
+        const side = i % 2 === 0 ? 1 : -1;
+        const row = Math.floor(i / 2);
+        l.p = [side * 0.082, cy + 0.055 - row * step, 0.06];
+        l.n = [0, 0, 1];
       });
       model.pending = false;
       if (model.onReady) model.onReady();
