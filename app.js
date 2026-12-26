@@ -107,7 +107,7 @@ const ROLE_LABEL = { teacher: "مدرس", secretary: "سكرتارية", student
 const PENDING_GROUP_KEY = "sawy_pending_group";
 
 function toast(msg) { const el = $("#toast"); if (!el) return; el.textContent = msg; el.classList.add("show"); setTimeout(() => el.classList.remove("show"), 3200); }
-function message(id, msg, error = true) { const el = $(id); if (el) { el.textContent = msg; el.style.color = error ? "#a33" : "#3f2c1f"; } }
+function message(id, msg, error = true) { const el = $(id); if (el) { el.textContent = msg; el.style.color = error ? "#33501F" : "#10140C"; } }
 function needConfig() { if (!sb) { toast("أضف بيانات مشروع Supabase داخل app.js أولاً."); return true; } return false; }
 function friendlyError(err) {
   const msg = (err && err.message) || String(err || "");
@@ -685,7 +685,7 @@ async function initStaff(p, role) {
 
   const S = { groups: [], people: [], students: [], enrollments: [], sessions: [], grades: [], payments: [], links: [], parents: [], targets: [], stats: [], shifts: [], settings: [], audit: [], site: [], gstats: [], balances: [], editingGroup: null, editingGrade: null, editingStudent: null, qrStudent: null };
   const el = id => $("#" + p + "-" + id);
-  const say = (id, text, bad) => { const e = el(id); if (e) { e.textContent = text || ""; e.style.color = bad ? "#a33" : "#3f2c1f"; } };
+  const say = (id, text, bad) => { const e = el(id); if (e) { e.textContent = text || ""; e.style.color = bad ? "#33501F" : "#10140C"; } };
   const opt = (rows, label, placeholder) => '<option value="">' + esc(placeholder || "اختار") + '</option>' + rows.map(r => `<option value="${r.id}">${esc(label(r))}</option>`).join("");
   const today = () => new Date().toISOString().slice(0, 10);
   const inline = (tbl, id, field, value, type, pk) => `<input class="inline-edit" data-tbl="${tbl}" data-id="${esc(String(id ?? ""))}" data-field="${field}" data-pk="${pk || "id"}" type="${type || "text"}" value="${esc(value ?? "")}">`;
@@ -933,7 +933,7 @@ async function initStaff(p, role) {
   function showScanConfirm() {
     const host = el("scan-msg"); if (!host || !lastScan) return;
     host.innerHTML = `تم تسجيل حضور <b>${esc(lastScan.name)}</b> في الحصة`;
-    host.style.color = "#3f2c1f";
+    host.style.color = "#10140C";
     const btn = document.createElement("button");
     btn.type = "button"; btn.className = "btn btn-ghost btn-sm"; btn.textContent = "تراجع";
     btn.onclick = undoScan;
@@ -1440,7 +1440,7 @@ async function initStaff(p, role) {
     const msg = friendlyError(err);
     ["students", "groups", "grades", "payments", "roster", "accounts", "staff-stats", "shifts", "parents", "settings", "log"].forEach(id => {
       const h = el(id);
-      if (h) h.innerHTML = `<div class="empty-state" style="color:#a33">تعذر تحميل البيانات: ${esc(msg)}</div>`;
+      if (h) h.innerHTML = `<div class="empty-state" style="color:#33501F">تعذر تحميل البيانات: ${esc(msg)}</div>`;
     });
     toast(msg);
   }
@@ -1699,7 +1699,7 @@ async function studentMetrics(studentId, groupIds) {
 }
 async function paintMetrics(host, studentId, groupIds) {
   try { renderMetrics(host, await studentMetrics(studentId, groupIds)); }
-  catch (e) { if (host) host.innerHTML = `<div class="empty-state" style="color:#a33">تعذر حساب الأرقام: ${esc(friendlyError(e))}</div>`; }
+  catch (e) { if (host) host.innerHTML = `<div class="empty-state" style="color:#33501F">تعذر حساب الأرقام: ${esc(friendlyError(e))}</div>`; }
 }
 function metricRow(label, value, note, pct) {
   const w = Math.max(0, Math.min(100, Math.round(pct || 0)));
