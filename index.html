@@ -7,10 +7,10 @@
 /* الوضع الليلي: بنحدد الثيم قبل أول رسم للصفحة علشان مفيش وميض */
 (function(){try{var t=localStorage.getItem("sawy-theme");if(t!=="dark"&&t!=="light"){t=(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","light");}})();
 </script>
-<meta name="description" content="الصاوي - منصة أ. محمد الصاوي للأحياء. الأحياء أسهل مما تتخيل: شرح منظم، ملازم وملفات، امتحانات وتقييم، ومتابعة مستمرة لمستواك خطوة بخطوة.">
-<meta name="theme-color" content="#102b46">
+<meta name="description" content="الصاوي - منصة أ. محمد الصاوي للأحياء. من أول خلية لحد آخر فهم: رسم قبل الكلام، ملزمة لكل حصة، امتحان بعد كل فكرة، ومتابعة أسبوعية لمستواك خطوة بخطوة.">
+<meta name="theme-color" content="#14503a">
 <meta property="og:title" content="الصاوي | أ. محمد الصاوي - الأحياء أسهل مما تتخيل">
-<meta property="og:description" content="افهم قبل ما تحفظ. منصة الأحياء والعلوم مع أ. محمد الصاوي.">
+<meta property="og:description" content="نبدأ من الصورة. منصة الأحياء والعلوم مع أ. محمد الصاوي.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://blasi-lab.github.io/Mahmoud__sawy_platform/og-1200x630.png">
 <meta property="og:image:width" content="1200">
@@ -19,7 +19,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://blasi-lab.github.io/Mahmoud__sawy_platform/og-1200x630.png">
 <meta name="twitter:title" content="الصاوي | أ. محمد الصاوي - الأحياء أسهل مما تتخيل">
-<meta name="twitter:description" content="افهم قبل ما تحفظ. منصة الأحياء والعلوم مع أ. محمد الصاوي.">
+<meta name="twitter:description" content="نبدأ من الصورة. منصة الأحياء والعلوم مع أ. محمد الصاوي.">
 <title>الصاوي | أ. محمد الصاوي - الأحياء أسهل مما تتخيل</title>
 <link rel="icon" type="image/svg+xml" href="assets/logo-tile.svg?v=20261226n">
 <link rel="icon" type="image/png" sizes="192x192" href="assets/logo-192.png?v=20261226n">
@@ -38,25 +38,25 @@
 /* الخلفية: --ink-navy من landing.css (نفس كحلي شريط الفوتر وعلامة اللوجو) */
 .brand-anim {
   position:relative;
-  background-color:var(--ink-navy,#0A1E31);
-  background-image:radial-gradient(760px 420px at 86% 6%, rgba(216,173,89,.18), transparent 62%),
-                   radial-gradient(620px 380px at 6% 96%, rgba(23,61,93,.55), transparent 66%);
+  background-color:var(--ink-navy,#10281b);
+  background-image:radial-gradient(760px 420px at 86% 6%, rgba(217,138,92,.18), transparent 62%),
+                   radial-gradient(620px 380px at 6% 96%, rgba(27,96,66,.55), transparent 66%);
   padding:26px 0 38px;
 }
 .brand-anim__grid { display:grid; grid-template-columns:1fr 520px; gap:44px; align-items:center; }
 body[data-page="home"] .brand-anim__copy { color:#fff; }
 body[data-page="home"] .brand-anim__copy .hero-brand b { color:#fff; }
 body[data-page="home"] .brand-anim__copy .hero-brand-sub { color:rgba(255,255,255,.62); }
-body[data-page="home"] .brand-anim__copy .hero-brand::before { background:var(--gold-2,#F1D9A6); box-shadow:0 0 0 4px rgba(241,217,166,.20); }
+body[data-page="home"] .brand-anim__copy .hero-brand::before { background:var(--gold-2,#f6e2cc); box-shadow:0 0 0 4px rgba(246,226,204,.20); }
 body[data-page="home"] .brand-anim__copy h1 { font-size:clamp(40px,5.6vw,72px); line-height:1.26; letter-spacing:-1.2px; font-weight:900; color:#fff; margin:18px 0 16px; }
 body[data-page="home"] .brand-anim__copy h1 em {
   font-style:normal; position:relative; display:inline-block;
-  background:linear-gradient(135deg,#F1D9A6 0%,#D8AD59 58%,#B4863A 100%);
+  background:linear-gradient(135deg,#f6e2cc 0%,#d98a5c 58%,#B4863A 100%);
   -webkit-background-clip:text; background-clip:text; color:transparent;
 }
 body[data-page="home"] .brand-anim__copy h1 em::after {
   content:""; position:absolute; inset-inline:3%; bottom:.02em; height:3px; border-radius:99px;
-  background:linear-gradient(90deg,transparent,rgba(241,217,166,.55) 16%,rgba(241,217,166,.55) 84%,transparent);
+  background:linear-gradient(90deg,transparent,rgba(246,226,204,.55) 16%,rgba(246,226,204,.55) 84%,transparent);
 }
 body[data-page="home"] .brand-anim__copy .hero-lead { max-width:520px; color:rgba(255,255,255,.76); font-size:15.5px; line-height:2.05; margin:0 0 28px; }
 body[data-page="home"] .brand-anim .hero-facts { gap:8px; margin:30px 0 0; }
@@ -66,19 +66,19 @@ body[data-page="home"] .brand-anim .hero-facts li {
   font-size:10.5px; font-weight:800; letter-spacing:.02em;
 }
 body[data-page="home"] .brand-anim .hero-facts svg { width:13px; height:13px; flex:0 0 auto; }
-body[data-page="home"] .brand-anim .hero-facts li.fact-pill--task { background:#FBF3E2; color:#8A6220; }
+body[data-page="home"] .brand-anim .hero-facts li.fact-pill--task { background:#f6efe0; color:#8f3a1f; }
 body[data-page="home"] .brand-anim .hero-facts li.fact-pill--att { background:#EDF3EC; color:#2F6B45; }
-body[data-page="home"] .brand-anim .hero-facts li.fact-pill--grade { background:#F1EEF7; color:#4A3F72; }
+body[data-page="home"] .brand-anim .hero-facts li.fact-pill--grade { background:#F1EEF7; color:#41705d; }
 @media (min-width:1440px) {
   body[data-page="home"] .brand-anim .hero-facts { gap:12px; }
   body[data-page="home"] .brand-anim .hero-facts li { height:28px; padding:0 12px; font-size:11.5px; gap:7px; }
   body[data-page="home"] .brand-anim .hero-facts svg { width:15px; height:15px; }
 }
-body[data-page="home"] .brand-anim .btn-outline.btn-lg { background:transparent; border:1.5px solid rgba(241,217,166,.40); color:#fff; }
-body[data-page="home"] .brand-anim .btn-outline.btn-lg:hover { background:rgba(241,217,166,.10); border-color:rgba(241,217,166,.72); color:#fff; }
+body[data-page="home"] .brand-anim .btn-outline.btn-lg { background:transparent; border:1.5px solid rgba(246,226,204,.40); color:#fff; }
+body[data-page="home"] .brand-anim .btn-outline.btn-lg:hover { background:rgba(246,226,204,.10); border-color:rgba(246,226,204,.72); color:#fff; }
 .brand-anim__media { display:flex; justify-content:center; }
-.brand-anim video { display:block; width:100%; max-width:520px; height:min(74vh,660px); object-fit:cover; object-position:center; background:var(--ink-navy,#0A1E31); border-radius:22px; box-shadow:0 30px 64px -26px rgba(2,8,15,.9), 0 0 0 1px rgba(241,217,166,.16); }
-.brand-anim__fallback { display:none; width:100%; max-width:520px; height:min(74vh,660px); background:var(--ink-navy,#0A1E31) center 46%/cover no-repeat; border-radius:22px; box-shadow:0 30px 64px -26px rgba(2,8,15,.9), 0 0 0 1px rgba(241,217,166,.16); }
+.brand-anim video { display:block; width:100%; max-width:520px; height:min(74vh,660px); object-fit:cover; object-position:center; background:var(--ink-navy,#10281b); border-radius:22px; box-shadow:0 30px 64px -26px rgba(2,8,15,.9), 0 0 0 1px rgba(246,226,204,.16); }
+.brand-anim__fallback { display:none; width:100%; max-width:520px; height:min(74vh,660px); background:var(--ink-navy,#10281b) center 46%/cover no-repeat; border-radius:22px; box-shadow:0 30px 64px -26px rgba(2,8,15,.9), 0 0 0 1px rgba(246,226,204,.16); }
 .hero-grid { grid-template-columns:1fr; }
 .hero .hero-visual { max-width:980px; margin-inline:auto; }
 @media (max-width:900px) {
@@ -96,12 +96,12 @@ body[data-page="home"] .brand-anim .btn-outline.btn-lg:hover { background:rgba(2
 
 /* ===== توحيد لغة التصميم مع لوحة التحكم ===== */
 body[data-page="home"]{
-  --hair:rgba(15,44,70,.10);
+  --hair:rgba(17,68,42,.10);
   --r-card:18px; --r-ctl:11px;
-  --sh-1:0 1px 2px rgba(15,44,70,.05);
-  --sh-2:0 2px 4px rgba(15,44,70,.04),0 12px 28px -12px rgba(15,44,70,.16);
-  --sh-3:0 18px 40px -18px rgba(15,44,70,.28);
-  --ink-head:#0B2237; --gold-ink:#8A6220; --body-2:#6C7F90;
+  --sh-1:0 1px 2px rgba(17,68,42,.05);
+  --sh-2:0 2px 4px rgba(17,68,42,.04),0 12px 28px -12px rgba(17,68,42,.16);
+  --sh-3:0 18px 40px -18px rgba(17,68,42,.28);
+  --ink-head:#123020; --gold-ink:#8f3a1f; --body-2:#6b7d6f;
 }
 body[data-page="home"] .step-card,
 body[data-page="home"] .feature-card,
@@ -109,17 +109,17 @@ body[data-page="home"] .group-card,
 body[data-page="home"] .gallery-card,
 body[data-page="home"] .stage-card,
 body[data-page="home"] .media-block{
-  border-radius:18px; border-color:rgba(15,44,70,.10);
-  box-shadow:0 2px 4px rgba(15,44,70,.04),0 12px 28px -12px rgba(15,44,70,.16);
+  border-radius:18px; border-color:rgba(17,68,42,.10);
+  box-shadow:0 2px 4px rgba(17,68,42,.04),0 12px 28px -12px rgba(17,68,42,.16);
 }
 body[data-page="home"] .step-card:hover,
 body[data-page="home"] .feature-card:hover,
 body[data-page="home"] .group-card:hover,
 body[data-page="home"] .gallery-card:hover,
 body[data-page="home"] .stage-card:hover{
-  box-shadow:0 18px 40px -18px rgba(15,44,70,.28);
+  box-shadow:0 18px 40px -18px rgba(17,68,42,.28);
 }
-body[data-page="home"] .cta-section{border-radius:18px;box-shadow:0 18px 40px -18px rgba(15,44,70,.28)}
+body[data-page="home"] .cta-section{border-radius:18px;box-shadow:0 18px 40px -18px rgba(17,68,42,.28)}
 body[data-page="home"] .feature-icon{width:44px;height:44px;border-radius:13px}
 body[data-page="home"] .btn{border-radius:11px}
 body[data-page="home"] .btn-lg{border-radius:12px}
@@ -127,21 +127,21 @@ body[data-page="home"] .section-heading h2,
 body[data-page="home"] .step-card h3,
 body[data-page="home"] .feature-card h3,
 body[data-page="home"] .group-card h3,
-body[data-page="home"] .stage-card h3{color:#0B2237;font-weight:800;letter-spacing:-.01em}
-body[data-page="home"] .eyebrow{color:var(--gold-ink,#8A6220)}
+body[data-page="home"] .stage-card h3{color:#123020;font-weight:800;letter-spacing:-.01em}
+body[data-page="home"] .eyebrow{color:var(--gold-ink,#8f3a1f)}
 body[data-page="home"] .feature-card p,
 body[data-page="home"] .group-card p,
 body[data-page="home"] .step-card p,
-body[data-page="home"] .stage-card p{color:#6C7F90;font-size:12.5px;line-height:1.75}
+body[data-page="home"] .stage-card p{color:#6b7d6f;font-size:12.5px;line-height:1.75}
 
 /* ---------- إتمام اللغة على الأقسام اللي فاضلة: عناوين، كروت، شرائح ---------- */
 body[data-page="home"] .stages-head h2,
-body[data-page="home"] .quiz-head h3{color:#0B2237;font-weight:800;letter-spacing:-.01em}
+body[data-page="home"] .quiz-head h3{color:#123020;font-weight:800;letter-spacing:-.01em}
 body[data-page="home"] .quiz-head h3{font-size:18px}
 body[data-page="home"] .why-copy h2,
 body[data-page="home"] .method-head h2,
 body[data-page="home"] .cta-section h2{font-weight:800;letter-spacing:-.01em}
-body[data-page="home"] .gallery-sub{color:var(--gold-ink,#8A6220)}
+body[data-page="home"] .gallery-sub{color:var(--gold-ink,#8f3a1f)}
 body[data-page="home"] .lesson-frame{border-radius:18px}
 body[data-page="home"] .brand-anim__media video{border-radius:18px}
 body[data-page="home"] .chip{border-radius:12px}
@@ -159,7 +159,7 @@ body[data-page="home"] section h2,
 body[data-page="home"] .step-ghost{-webkit-text-fill-color:currentColor!important;-webkit-text-stroke:0!important;text-shadow:none}
 /* stage card titles are filled, not outlined (owner: revert) */
 body[data-page="home"] .stage-body b{-webkit-text-fill-color:currentColor!important;-webkit-text-stroke:0!important;color:var(--navy);text-shadow:none}
-html[data-theme="dark"] body[data-page="home"] .stage-body b{color:#F2F6FA}
+html[data-theme="dark"] body[data-page="home"] .stage-body b{color:#f7f4ea}
 /* ===== outline display type (glyphs as stroke, no fill) ===== */
 body[data-page="home"] .hero-copy h1,
 body[data-page="home"] .hero-copy h1 em,
@@ -167,16 +167,16 @@ body[data-page="home"] .brand--footer .brand-name{
   color:transparent;
   -webkit-text-fill-color:transparent;
   background:none!important;
-  -webkit-text-stroke:1.1px #0F2C46;
+  -webkit-text-stroke:1.1px #11442a;
   text-shadow:none;
 }
 body[data-page="home"] .hero-copy h1,
-body[data-page="home"] .hero-copy h1 em{-webkit-text-stroke-width:1.4px;-webkit-text-stroke-color:#F1D9A6}
-body[data-page="home"] .brand--footer .brand-name{-webkit-text-stroke-width:1px;-webkit-text-stroke-color:#F1D9A6}
+body[data-page="home"] .hero-copy h1 em{-webkit-text-stroke-width:1.4px;-webkit-text-stroke-color:#f6e2cc}
+body[data-page="home"] .brand--footer .brand-name{-webkit-text-stroke-width:1px;-webkit-text-stroke-color:#f6e2cc}
 html[data-theme="dark"] body[data-page="home"] .hero-copy h1,
 html[data-theme="dark"] body[data-page="home"] .hero-copy h1 em,
 html[data-theme="dark"] body[data-page="home"] .brand--footer .brand-name{
-  -webkit-text-stroke-color:#F1D9A6;
+  -webkit-text-stroke-color:#f6e2cc;
 }
 @supports not (-webkit-text-stroke:1px #000){
   body[data-page="home"] .hero-copy h1,
@@ -214,7 +214,6 @@ html[data-theme="dark"] body[data-page="home"] .brand--footer .brand-name{
     <a href="#groups">المجموعات</a>
   </nav>
   <div class="header-actions">
-    <a class="btn btn-wa" href="https://wa.me/201018157098" target="_blank" rel="noopener" aria-label="كلّم أ. محمد على واتساب"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12.04 2c-5.5 0-9.96 4.46-9.96 9.96 0 1.76.46 3.42 1.28 4.86L2 22l5.3-1.35a9.9 9.9 0 0 0 4.74 1.2c5.5 0 9.96-4.46 9.96-9.96S17.54 2 12.04 2zm0 18.1c-1.5 0-2.9-.4-4.12-1.1l-.3-.18-3.14.8.84-3.06-.2-.31a8.1 8.1 0 0 1-1.25-4.35c0-4.5 3.66-8.15 8.17-8.15s8.15 3.66 8.15 8.15-3.66 8.2-8.15 8.2zm4.5-6.1c-.25-.13-1.46-.72-1.68-.8-.23-.09-.39-.13-.55.13-.16.25-.63.8-.77.96-.14.16-.28.18-.53.06-.25-.13-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.14-.25-.02-.39.11-.51.11-.11.25-.28.37-.42.13-.14.17-.25.25-.41.08-.16.04-.31-.02-.44-.06-.13-.55-1.34-.76-1.83-.2-.48-.4-.41-.55-.42h-.47c-.16 0-.42.06-.64.31-.22.25-.84.82-.84 2 0 1.18.86 2.32.98 2.48.13.16 1.7 2.6 4.12 3.64.58.25 1.03.4 1.38.51.58.19 1.11.16 1.53.1.47-.07 1.46-.6 1.66-1.18.2-.58.2-1.07.14-1.18-.06-.11-.22-.17-.47-.3z"/></svg><span class="btn-wa__t">كلّمنا</span></a>
     <a class="btn btn-ghost" id="login-open" href="login.html" aria-expanded="false" aria-controls="login-panel">دخول</a>
     <a class="btn btn-gold" href="register.html">سجّل الآن</a>
     <button class="theme-toggle" id="theme-toggle" type="button" role="switch" aria-checked="false" aria-label="الوضع الليلي">
@@ -239,6 +238,12 @@ html[data-theme="dark"] body[data-page="home"] .brand--footer .brand-name{
     </div>
   </div>
 </header>
+  <div class="install-prompt" id="install-prompt" hidden>
+    <div class="install-prompt__copy"><b>ثبّت المنصة على شاشتك</b><small>تفتح على طول، وتشتغل من غير نت.</small></div>
+    <button class="btn btn-gold btn-sm" id="install-yes" type="button">تثبيت</button>
+    <button class="install-prompt__x" id="install-no" type="button" aria-label="مش دلوقتي">✕</button>
+  </div>
+
 <section class="brand-anim" aria-label="مقدمة المنصة">
   <div class="container brand-anim__grid">
     <div class="brand-anim__copy">
@@ -247,8 +252,8 @@ html[data-theme="dark"] body[data-page="home"] .brand--footer .brand-name{
           <b>الصاوي</b>
           <span class="hero-brand-sub">أ. محمد الصاوي · منصة الأحياء والعلوم</span>
         </span>
-        <h1 id="hero-title">الأحياء أسهل<br><em>مما تتخيل</em></h1>
-        <p class="hero-lead">مع أ. محمد الصاوي، افهم قبل ما تحفظ. شرح منظم، ملازم، امتحانات، ومتابعة مستمرة لمستواك خطوة بخطوة.</p>
+        <h1 id="hero-title">من أول خلية<br><em>لحد آخر فهم</em></h1>
+        <p class="hero-lead">أحياء وعلوم متكاملة مع أ. محمد الصاوي: الشرح بيبدأ من الرسم، ولكل حصة ملزمتها، ولكل فكرة امتحانها.</p>
           <p class="hero-note" data-site="hero-note"></p>
         <div class="hero-actions">
           <a class="btn btn-gold btn-lg" href="register.html">ابدأ رحلتك
@@ -257,9 +262,9 @@ html[data-theme="dark"] body[data-page="home"] .brand--footer .brand-name{
           <a class="btn btn-outline btn-lg" href="#about">اكتشف المنصة</a>
         </div>
         <ul class="hero-facts">
-          <li class="fact-pill fact-pill--task"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6.5h10M9.5 12h10M9.5 17.5h10"/><circle cx="5" cy="6.5" r="1.5"/><circle cx="5" cy="12" r="1.5"/><circle cx="5" cy="17.5" r="1.5"/></svg>شرح منظم</li>
-          <li class="fact-pill fact-pill--att"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M15.4 3.6H9A1.5 1.5 0 0 0 7.5 5.1v11.3"/><path d="M12 7.6h4.1l3.4 3.4v7.4a1.5 1.5 0 0 1-1.5 1.5h-6a1.5 1.5 0 0 1-1.5-1.5V9.1a1.5 1.5 0 0 1 1.5-1.5z"/><path d="M15.9 7.7v3.5h3.5"/></svg>ملازم وملفات</li>
-          <li class="fact-pill fact-pill--grade"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3.6 17.4l4.7-4.9 3.2 3 5.2-6.2"/><path d="M13.1 9.3h3.7v3.7"/><path d="M3.6 20.4h16.8"/></svg>متابعة مستمرة</li>
+          <li class="fact-pill fact-pill--task"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6.5h10M9.5 12h10M9.5 17.5h10"/><circle cx="5" cy="6.5" r="1.5"/><circle cx="5" cy="12" r="1.5"/><circle cx="5" cy="17.5" r="1.5"/></svg>رسم قبل الكلام</li>
+          <li class="fact-pill fact-pill--att"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M15.4 3.6H9A1.5 1.5 0 0 0 7.5 5.1v11.3"/><path d="M12 7.6h4.1l3.4 3.4v7.4a1.5 1.5 0 0 1-1.5 1.5h-6a1.5 1.5 0 0 1-1.5-1.5V9.1a1.5 1.5 0 0 1 1.5-1.5z"/><path d="M15.9 7.7v3.5h3.5"/></svg>ملزمة لكل حصة</li>
+          <li class="fact-pill fact-pill--grade"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3.6 17.4l4.7-4.9 3.2 3 5.2-6.2"/><path d="M13.1 9.3h3.7v3.7"/><path d="M3.6 20.4h16.8"/></svg>متابعة أسبوعية</li>
         </ul>
       </div>
     </div>
@@ -275,8 +280,8 @@ html[data-theme="dark"] body[data-page="home"] .brand--footer .brand-name{
   <!-- ============ TICKER ============ -->
   <div class="ticker" aria-hidden="true">
     <div class="ticker-track">
-      <span>شرح منظم</span><i>✦</i><span>متابعة مستمرة</span><i>✦</i><span>امتحانات وتقييم</span><i>✦</i><span>ملازم وملفات</span><i>✦</i><span>حضور ودرجات</span><i>✦</i><span>محتوى في أي وقت</span><i>✦</i>
-      <span>شرح منظم</span><i>✦</i><span>متابعة مستمرة</span><i>✦</i><span>امتحانات وتقييم</span><i>✦</i><span>ملازم وملفات</span><i>✦</i><span>حضور ودرجات</span><i>✦</i><span>محتوى في أي وقت</span><i>✦</i>
+      <span>رسم قبل الكلام</span><i>✦</i><span>متابعة أسبوعية</span><i>✦</i><span>امتحان بعد كل فكرة</span><i>✦</i><span>ملزمة لكل حصة</span><i>✦</i><span>حضور ودرجات</span><i>✦</i><span>بنك أسئلة</span><i>✦</i>
+      <span>رسم قبل الكلام</span><i>✦</i><span>متابعة أسبوعية</span><i>✦</i><span>امتحان بعد كل فكرة</span><i>✦</i><span>ملزمة لكل حصة</span><i>✦</i><span>حضور ودرجات</span><i>✦</i><span>بنك أسئلة</span><i>✦</i>
     </div>
   </div>
 
@@ -287,13 +292,13 @@ html[data-theme="dark"] body[data-page="home"] .brand--footer .brand-name{
       <div class="stages-head" data-reveal>
         <div>
           <span class="eyebrow">المراحل والصفوف</span>
-          <h2>بنشرح لمين؟</h2>
+          <h2>المراحل عندنا</h2>
         </div>
-        <p>المراحل اللي بيشرحها الأستاذ محمد الصاوي، ولكل مرحلة ملازمها وامتحاناتها ومتابعتها.</p>
+        <p>لكل مرحلة منهجها وملزمتها وامتحاناتها، والشرح مبني على اللي الطالب بيدرسه فعلًا.</p>
       </div>
       <ol class="stage-list">
         <li class="stage-card" data-reveal>
-          <span class="stage-photo"><img src="assets/biology/stage-1.webp" alt="أدوات معمل علوم" width="720" height="450" loading="lazy" decoding="async"></span>
+          <span class="stage-photo"><img src="assets/sawy-stage-1.jpg" alt="أ. محمد الصاوي" width="720" height="450" loading="lazy" decoding="async"></span>
           <span class="stage-num">01</span>
           <span class="stage-body">
             <b>أولى ثانوي</b>
@@ -301,7 +306,7 @@ html[data-theme="dark"] body[data-page="home"] .brand--footer .brand-name{
           </span>
         </li>
         <li class="stage-card" data-reveal>
-          <span class="stage-photo"><img src="assets/sawy-stage-2.jpg" alt="أ. محمد الصاوي في معمل الأحياء" width="720" height="450" loading="lazy" decoding="async"></span>
+          <span class="stage-photo"><img src="assets/sawy-stage-2.jpg" alt="أ. محمد الصاوي — بوستر مراجعة" width="720" height="450" loading="lazy" decoding="async"></span>
           <span class="stage-num">02</span>
           <span class="stage-body">
             <b>تانية ثانوي</b>
@@ -317,7 +322,7 @@ html[data-theme="dark"] body[data-page="home"] .brand--footer .brand-name{
           </span>
         </li>
         <li class="stage-card" data-reveal>
-          <span class="stage-photo"><img src="assets/sawy-stage-4.jpg" alt="قاعة شرح مليانة طلبة" width="720" height="450" loading="lazy" decoding="async"></span>
+          <span class="stage-photo"><img src="assets/sawy-stage-4.jpg" alt="أ. محمد الصاوي" width="720" height="450" loading="lazy" decoding="async"></span>
           <span class="stage-num">04</span>
           <span class="stage-body">
             <b>المرحلة الإعدادية</b>
@@ -328,7 +333,7 @@ html[data-theme="dark"] body[data-page="home"] .brand--footer .brand-name{
       <figure class="hall-band" data-reveal>
         <img src="assets/hall.jpg" alt="قاعة محاضرات مليانة طلبة، وأ. محمد الصاوي واقف بيشرح على السبورة"
              width="1220" height="686" loading="lazy" decoding="async">
-        <figcaption>من قاعة المحاضرات</figcaption>
+        <figcaption>من القاعة</figcaption>
       </figure>
       <p class="stages-note" data-reveal>
         اختار مرحلتك أثناء التسجيل، والمجموعات المتاحة فعليًا بتظهر في <a href="#groups">قسم المجموعات</a>.
@@ -344,11 +349,11 @@ html[data-theme="dark"] body[data-page="home"] .brand--footer .brand-name{
     <span class="ghost-word ghost-word--dark" aria-hidden="true">WHY</span>
     <div class="container why-grid">
       <div class="why-copy" data-reveal>
-        <span class="eyebrow eyebrow--light">فلسفة الشرح</span>
-        <h2>مش مجرد شرح…<br><em>دي رحلة فهم وتفوّق</em></h2>
-        <p>منصة أ. محمد الصاوي بتجمع كل اللي تحتاجه في مكان واحد: شرح واضح، ملفات منظمة، امتحانات تقيس مستواك، ومتابعة للحضور والدرجات؛ علشان تعرف أنت فين وإيه الخطوة الجاية.</p>
-        <p>المنصة مش بديل عن الحصة، لكنها المكان اللي بيكمّلها: كل حاجة اتشرحت بترجع لها وقت ما تحتاجها، مرتبة حسب مجموعتك وموضوعات المنهج، ومربوطة بمستواك الحقيقي.</p>
-        <blockquote class="pull-quote">افهم قبل ما تحفظ.</blockquote>
+        <span class="eyebrow eyebrow--light">المنصة بتعمل إيه</span>
+        <h2>المنصة مش بديل الحصة…<br><em>بس بتكمّلها</em></h2>
+        <p>كل حاجة اتشرحت في الحصة موجودة هنا: الملزمة، والرسم، والامتحان، ودرجتك. ترجع لها وقت ما تحتاجها، من الموبايل أو الكمبيوتر.</p>
+        <p>وترتيبها حسب مجموعتك وموضوعات المنهج، مش مكتبة مفتوحة تلف فيها وتتوه. اللي خدته في الحصة هو اللي هتلاقيه.</p>
+        <blockquote class="pull-quote">نبدأ من الصورة.</blockquote>
       </div>
 
       <div class="why-visual" data-reveal>
@@ -357,21 +362,21 @@ html[data-theme="dark"] body[data-page="home"] .brand--footer .brand-name{
             <span class="flow-num">01</span>
             <div>
               <b>الفكرة</b>
-              <small>نبدأ من الظاهرة نفسها: إيه اللي بيحصل وليه.</small>
+              <small>شكل واضح الأول، وبعده الاسم والوظيفة.</small>
             </div>
           </li>
           <li>
             <span class="flow-num">02</span>
             <div>
               <b>الشرح</b>
-              <small>بعد ما نفهم، الشرح بيبني على الفهم مش على الحفظ.</small>
+              <small>نقسّم الفكرة لأجزاء صغيرة، وكل جزء بسؤاله.</small>
             </div>
           </li>
           <li>
             <span class="flow-num">03</span>
             <div>
               <b>التطبيق</b>
-              <small>نطبّق على أسئلة وامتحانات لحد ما الفكرة تثبت.</small>
+              <small>بنعيدها في امتحان قصير، واللي بيغلط بنرجعه معاه.</small>
             </div>
           </li>
         </ol>
@@ -392,55 +397,55 @@ html[data-theme="dark"] body[data-page="home"] .brand--footer .brand-name{
     <div class="container">
       <div class="section-heading" data-reveal>
         <span class="eyebrow">ابدأ من هنا</span>
-        <h2>تلات خطوات وتبقى جوّه المنصة</h2>
-        <p>من غير تعقيد: سجّل، ابدأ الشرح، وتابع مستواك أول بأول.</p>
+        <h2>تلات خطوات وتكون معانا</h2>
+        <p>من غير لف ودوران: حساب، ومحتوى، ومتابعة.</p>
         <span class="divider" aria-hidden="true"></span>
       </div>
       <div class="steps">
         <article class="step-card" data-reveal>
           <span class="step-ghost" aria-hidden="true">01</span>
-          <h3>سجّل حسابك</h3>
-          <p>أنشئ حسابك واختار مجموعتك أثناء التسجيل، وكل حاجة تتظبط على مستواك.</p>
+          <h3>اعمل حسابك</h3>
+          <p>اكتب اسمك ومرحلتك، واختار مجموعتك، وتبقى جوه في دقيقة.</p>
         </article>
         <article class="step-card" data-reveal>
           <span class="step-ghost" aria-hidden="true">02</span>
-          <h3>ابدأ الشرح</h3>
-          <p>المحتوى مرتب حسب مجموعتك وموضوعات المنهج، وترجع له في أي وقت.</p>
+          <h3>ادخل على مرحلتك</h3>
+          <p>الملازم والامتحانات بتاعتك في مكان واحد، بترتيب المنهج.</p>
         </article>
         <article class="step-card" data-reveal>
           <span class="step-ghost" aria-hidden="true">03</span>
-          <h3>تابع مستواك</h3>
-          <p>حضورك ودرجاتك وامتحاناتك في حسابك، تعرف أنت فين وإيه الخطوة الجاية.</p>
+          <h3>شوف نتيجتك</h3>
+          <p>حضورك ودرجتك قدامك بعد كل حصة، وتعرف إيه اللي محتاج تراجعه.</p>
         </article>
       </div>
     </div>
   </section>
 
-  <!-- ============ طريقة الشرح (السبورة) ============ -->
+  <!-- ============ جوه الحصة (السبورة) ============ -->
   <section id="method" class="section method-section">
     <span class="ghost-word ghost-word--dark" aria-hidden="true">BOARD</span>
     <div class="container method-inner">
       <div class="method-head" data-reveal>
-        <span class="eyebrow eyebrow--light">طريقة الشرح</span>
-        <h2>الشرح بيتبني <em>على السبورة</em></h2>
-        <p>مفيش حاجة بتتقال وبتخلص: الرسم، والتقسيم، والفكرة، كلهم على السبورة، وبعدهم الملزمة والامتحان.</p>
+        <span class="eyebrow eyebrow--light">جوه الحصة</span>
+        <h2>بنشرح إزاي؟ <em>على السبورة</em></h2>
+        <p>كل حصة ليها رسمها وتقسيمها: الفكرة على السبورة، وبعدها الملزمة، وبعدها سؤال يتأكد إنها وصلت.</p>
       </div>
 
       <ol class="method-list" data-reveal>
         <li>
           <span class="method-num">01</span>
-          <b>لوحة لكل فكرة</b>
-          <small>السبورة مقسومة لوحات، فوق كل لوحة عنوانها، وكل لوحة بتخلص فكرة واحدة.</small>
+          <b>فكرة واحدة في اللوحة</b>
+          <small>السبورة متقسّمة، وكل لوحة بتخلص فكرة واحدة بعنوانها، مش كلام متواصل.</small>
         </li>
         <li>
           <span class="method-num">02</span>
-          <b>الرسم جنب الشرح</b>
-          <small>الشكل مرسوم الأول بشكل واضح، وتحت كل جزء اسمه ووظيفته، مش كلام من غير رسم.</small>
+          <b>الرسم الأول</b>
+          <small>الشكل بيترسم واضح، وتحت كل جزء اسمه ووظيفته، وبعده الشرح.</small>
         </li>
         <li>
           <span class="method-num">03</span>
-          <b>الربط والأسهم</b>
-          <small>الخلية، الجهاز، أو الدورة: الأسهم بتوصل الأجزاء ببعضها وبتوريك الترتيب.</small>
+          <b>أسهم بتربط الأجزاء</b>
+          <small>الخلية، أو الجهاز، أو الدورة: السهم بيوريك مين بيجي بعد مين.</small>
         </li>
       </ol>
     </div>
@@ -451,23 +456,23 @@ html[data-theme="dark"] body[data-page="home"] .brand--footer .brand-name{
     <div class="amb" aria-hidden="true"><i></i><i></i><i></i></div>
     <div class="container">
       <div class="section-heading" data-reveal>
-        <span class="eyebrow">من السبورة</span>
-        <h2>اللي بيتكتب على السبورة</h2>
-        <p>ثلاث سبورات من شرحه، كل واحدة بتغطي موضوع كامل من المنهج، ومن تحتهم غلافين من ملازمه.</p>
+        <span class="eyebrow">من مطبوعاته</span>
+        <h2>بوسترات وملازم</h2>
+        <p>من مطبوعات الشرح اللي بتوصل للطلبة: بوستر لكل درس، وملزمة لكل مرحلة.</p>
         <span class="divider" aria-hidden="true"></span>
       </div>
       <div class="gallery-grid gallery-grid--covers">
         <figure class="gallery-card" data-reveal>
           <div class="gallery-shot"><img src="assets/sawy-poster-1.jpg" alt="بوستر مراجعة الدرس الثاني" width="720" height="900" loading="lazy" decoding="async"></div>
-          <figcaption><b>مراجعة الدرس الثاني</b><small>بوستر من مطبوعات الشرح</small></figcaption>
+          <figcaption><b>مراجعة الدرس الثاني</b><small>من مطبوعات الشرح</small></figcaption>
         </figure>
         <figure class="gallery-card" data-reveal>
           <div class="gallery-shot"><img src="assets/sawy-poster-2.jpg" alt="بوستر توزيع الهدايا" width="720" height="900" loading="lazy" decoding="async"></div>
-          <figcaption><b>توزيع الهدايا</b><small>بوستر من مطبوعات الشرح</small></figcaption>
+          <figcaption><b>توزيع الهدايا</b><small>من مطبوعات الشرح</small></figcaption>
         </figure>
         <figure class="gallery-card" data-reveal>
           <div class="gallery-shot"><img src="assets/sawy-poster-3.jpg" alt="بوستر رحلة تعليمية" width="720" height="900" loading="lazy" decoding="async"></div>
-          <figcaption><b>رحلة تعليمية</b><small>بوستر من مطبوعات الشرح</small></figcaption>
+          <figcaption><b>رحلة تعليمية</b><small>من مطبوعات الشرح</small></figcaption>
         </figure>
       </div>
 
@@ -492,9 +497,9 @@ html[data-theme="dark"] body[data-page="home"] .brand--footer .brand-name{
     <div class="amb" aria-hidden="true"><i></i><i></i><i></i></div>
     <div class="container">
       <div class="section-heading" data-reveal>
-        <span class="eyebrow">كل حاجة في مكان واحد</span>
-        <h2>اتعلم بتركيز، وتابع تقدمك</h2>
-        <p>أدوات بسيطة تساعدك تذاكر بانتظام وتعرف مستواك باستمرار.</p>
+        <span class="eyebrow">أدوات بتسهّل المذاكرة</span>
+        <h2>المذاكرة بقت أهدى</h2>
+        <p>حاجات صغيرة بتفرق: تعرف تحضر إيه، وتذاكر منه إيه، ونتيجتك كام.</p>
         <span class="divider" aria-hidden="true"></span>
       </div>
       <div class="feature-grid">
@@ -502,43 +507,43 @@ html[data-theme="dark"] body[data-page="home"] .brand--footer .brand-name{
           <span class="feature-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4-8 4-8-4 8-4z"/><path d="M4 12l8 4 8-4"/><path d="M4 17l8 4 8-4"/></svg>
           </span>
-          <h3>شرح منظم</h3>
-          <p>محتوى مرتب حسب مجموعتك وموضوعات المنهج، مش مبعتر.</p>
+          <h3>محتوى مرتب</h3>
+          <p>منهجك مقسّم بالترتيب، مش مبعتر على الجروب.</p>
         </article>
         <article class="feature-card" data-reveal>
           <span class="feature-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/><path d="M10 13h5M10 17h5"/></svg>
           </span>
-          <h3>ملازم وملفات</h3>
-          <p>كل الملفات المسموح بها متاحة لك في حسابك، جاهزة للتحميل.</p>
+          <h3>ملف الحصة</h3>
+          <p>ملف الحصة جاهز للتحميل قبل ما تحتاجه.</p>
         </article>
         <article class="feature-card" data-reveal>
           <span class="feature-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 11h18"/><path d="M9 16l2 2 4-4"/></svg>
           </span>
           <h3>حضور ومتابعة</h3>
-          <p>تابع حضورك ودرجاتك واعرف تقدمك أولاً بأول.</p>
+          <p>حضرت ولا لأ، ودرجتك كام، قدامك على طول.</p>
         </article>
         <article class="feature-card" data-reveal>
           <span class="feature-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
           </span>
-          <h3>امتحانات وتقييم</h3>
-          <p>تدريب مستمر يوريك نقاط القوة وإيه اللي محتاج مراجعة.</p>
+          <h3>امتحان قصير</h3>
+          <p>أسئلة قصيرة تقيس فهمك، مش حفظك.</p>
         </article>
         <article class="feature-card" data-reveal>
           <span class="feature-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v5a4 4 0 01-8 0V4z"/><path d="M16 5h3v2a3 3 0 01-3 3M8 5H5v2a3 3 0 003 3"/><path d="M12 13v4M9 21h6M10 21c0-2 1-3 2-4 1 1 2 2 2 4"/></svg>
           </span>
           <h3>نقاط ولوحة شرف</h3>
-          <p>نقاط XP وترتيب بين زمايلك، والجهد بيبان مش بيتنسى.</p>
+          <p>كل حصة وكل امتحان بيتحسبلك، والترتيب بيبان.</p>
         </article>
         <article class="feature-card feature-card--soon" data-reveal>
           <span class="feature-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 01-8 8H8l-4 3v-6a8 8 0 018-8h1"/><path d="M8 11h8M8 15h5"/></svg>
           </span>
           <h3>اسأل الصاوي <span class="soon-badge">قيد التطوير</span></h3>
-          <p>تبعت سؤالك والدكتور يرد بنفسه، من غير ما تسيب المنصة.</p>
+          <p>سؤالك يوصله، وهو بيرد عليك بنفسه.</p>
         </article>
       </div>
     </div>
@@ -559,7 +564,7 @@ html[data-theme="dark"] body[data-page="home"] .brand--footer .brand-name{
       </div>
       <p class="groups-note" data-reveal>
         <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg>
-        <span data-site="prices-note">مش لاقي مجموعتك؟ سجّل حسابك واختار «بدون مجموعة»، ونتواصل معاك لتحديد المجموعة المناسبة.</span>
+        <span data-site="prices-note">مش لاقي مجموعتك؟ اعمل حسابك واختار «بدون مجموعة»، ونتواصل معاك لتحديد المجموعة المناسبة.</span>
       </p>
     </div>
   </section>
@@ -569,8 +574,8 @@ html[data-theme="dark"] body[data-page="home"] .brand--footer .brand-name{
     <div class="container cta-inner" data-reveal>
       <div>
         <span class="eyebrow eyebrow--light">جاهز تبدأ؟</span>
-        <h2>خطوتك الأولى نحو فهم الأحياء</h2>
-        <p>أنشئ حسابك وتابع مجموعتك وكل تفاصيل رحلتك التعليمية.</p>
+        <h2>أول خلية… وأول خطوة</h2>
+        <p>اعمل حسابك، واختار مرحلتك، وابدأ من أول درس.</p>
       </div>
       <div class="cta-actions">
         <a class="btn btn-gold btn-lg" href="register.html">سجّل دلوقتي
@@ -591,7 +596,7 @@ html[data-theme="dark"] body[data-page="home"] .brand--footer .brand-name{
       <span class="brand-mark brand-mark--logo"><img src="assets/logo-tile.svg?v=20261226n" alt="الصاوي" width="43" height="43"></span>
       <span class="brand-text">
         <b class="brand-name">الصاوي</b>
-        <small class="brand-sub">أ. محمد الصاوي · الأحياء أسهل مما تتخيل</small>
+        <small class="brand-sub">أ. محمد الصاوي · من أول خلية لحد آخر فهم</small>
       </span>
     </a>
     <nav class="footer-links" aria-label="روابط سريعة">
@@ -718,10 +723,6 @@ html[data-theme="dark"] body[data-page="home"] .brand--footer .brand-name{
   }
 })();
 </script>
-  <div class="install-prompt" id="install-prompt" hidden>
-    <div class="install-prompt__copy"><b>ثبّت المنصة على شاشتك</b><small>تفتح على طول، وتشتغل من غير نت.</small></div>
-    <button class="btn btn-gold btn-sm" id="install-yes" type="button">تثبيت</button>
-    <button class="install-prompt__x" id="install-no" type="button" aria-label="مش دلوقتي">✕</button>
   </div>
   
   <script src="assets/site-auth.js?v=20261225l" defer></script>
@@ -770,7 +771,7 @@ html[data-theme="dark"] body[data-page="home"] .brand--footer .brand-name{
       var dark = root.getAttribute("data-theme") === "dark";
       btn.setAttribute("aria-checked", dark ? "true" : "false");
       btn.setAttribute("aria-label", dark ? "الوضع النهاري" : "الوضع الليلي");
-      if (meta) meta.setAttribute("content", dark ? "#08131F" : "#102b46");
+      if (meta) meta.setAttribute("content", dark ? "#0d1a14" : "#14503a");
     }
     sync();
     btn.addEventListener("click", function () {
