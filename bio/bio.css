@@ -46,7 +46,7 @@
 }
 .bio-eyebrow i {
   width: 7px; height: 7px; border-radius: 50%;
-  background: var(--bio-gold);
+  background: #C6D122;
   display: inline-block;
 }
 
@@ -177,7 +177,7 @@
 .bio-tab:hover { background: rgba(231, 237, 182, .16); }
 .bio-tab[aria-selected="true"],
 .bio-tab.is-on {
-  background: var(--bio-gold);
+  background: #C6D122;
   border-color: var(--bio-gold);
   color: #1C2413;
 }
@@ -220,6 +220,8 @@
 }
 .bio-label {
   position: absolute;
+  left: 0;
+  top: 0;
   transform: translate(-50%, -50%);
   white-space: nowrap;
   font-size: 11px;
@@ -232,12 +234,11 @@
   border: 1px solid rgba(231, 237, 182, .34);
   box-shadow: 0 4px 12px rgba(0, 0, 0, .35);
   opacity: 0;
-  transition: opacity .16s;
   will-change: transform, opacity;
 }
 .bio-label.is-vis { opacity: 1; }
 .bio-label.is-hot {
-  background: var(--bio-gold);
+  background: #C6D122;
   color: #1C2413;
   border-color: #E7EDB6;
   font-size: 11.5px;
@@ -336,6 +337,13 @@
 }
 .bio-fig figcaption b { font-size: 14px; font-weight: 900; }
 .bio-fig figcaption span { font-size: 11px; color: #5F6D4E; }
+.bio-fig img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  background: #fff;
+}
 .bio-fig svg {
   display: block;
   width: 100%;
@@ -366,10 +374,9 @@
 .bio-gal__card video {
   display: block;
   width: 100%;
-  height: 100%;
-  object-fit: cover;
+  height: auto;
 }
-.bio-gal__card img { aspect-ratio: 4 / 5; }
+.bio-gal__card img { aspect-ratio: 4 / 5; object-fit: cover; }
 .bio-gal__card figcaption {
   position: absolute;
   inset: auto 0 0;
@@ -520,4 +527,19 @@
 }
 @media (min-width: 980px) {
   .bio-gal--port { grid-template-columns: repeat(3, 1fr); }
+}
+
+.bio-credit {
+  margin: 10px 0 0;
+  font-size: 11.5px;
+  line-height: 1.7;
+  color: #6B7355;
+}
+.bio-credit a { color: #55601F; text-decoration: underline; text-underline-offset: 2px; }
+
+.bio-stage__note {
+  margin: 8px 2px 0;
+  font-size: 11.5px;
+  line-height: 1.7;
+  color: #6B7355;
 }

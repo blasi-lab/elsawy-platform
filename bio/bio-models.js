@@ -55,7 +55,7 @@ export function buildBody(T) {
   const labels = [];
 
   function addPart(def) {
-    const p = { id: def.id, label: def.label, muscle: def.muscle, bone: def.bone, layer: 'skin', objs: {} };
+    const p = { id: def.id, label: def.label, muscle: def.muscleName, bone: def.boneName, layer: 'skin', objs: {} };
     ['skin', 'muscle', 'bone'].forEach((k) => {
       const o = def[k];
       if (!o) return;
@@ -78,7 +78,7 @@ export function buildBody(T) {
   headBone.add(ell(T, BONE, 0.072, 0.092, 0.077, 0, 1.604, -0.002));
   headBone.add(box(T, BONE, 0.075, 0.026, 0.062, 0, 1.516, 0.018));
   headBone.add(box(T, BONE, 0.052, 0.014, 0.03, 0, 1.556, 0.062));
-  addPart({ id: 'head', label: 'الرأس', muscle: 'عضلات الوجه والمضغ', bone: 'الجمجمة', skin: headSkin, muscle: headMuscle, bone: headBone });
+  addPart({ id: 'head', label: 'الرأس', muscleName: 'عضلات الوجه والمضغ', boneName: 'الجمجمة', skin: headSkin, muscle: headMuscle, bone: headBone });
   labels.push({ p: [0, 1.735, 0], n: [0, 1, 0.2], text: 'الرأس', part: 'head' });
 
   /* ------------------------------- الرقبة ------------------------------ */
@@ -86,7 +86,7 @@ export function buildBody(T) {
   const neckMuscle = capsule(T, MUSCLE, 0.042, 0.072); neckMuscle.position.set(0, 1.487, 0.004);
   const neckBone = new T.Group();
   for (let i = 0; i < 4; i++) neckBone.add(box(T, BONE, 0.042, 0.016, 0.036, 0, 1.442 + i * 0.026, 0.004));
-  addPart({ id: 'neck', label: 'الرقبة', muscle: 'العضلة القصية الترقوية الحلمية', bone: 'فقرات العنق', skin: neckSkin, muscle: neckMuscle, bone: neckBone });
+  addPart({ id: 'neck', label: 'الرقبة', muscleName: 'العضلة القصية الترقوية الحلمية', boneName: 'فقرات العنق', skin: neckSkin, muscle: neckMuscle, bone: neckBone });
   labels.push({ p: [0.075, 1.49, 0.02], n: [1, 0, 0.25], text: 'الرقبة', part: 'neck' });
 
   /* ------------------------------- الصدر ------------------------------- */
@@ -111,7 +111,7 @@ export function buildBody(T) {
   clav.rotation.z = Math.PI / 2; clav.rotation.y = 0.35; clav.position.set(0.075, 1.44, 0.05);
   const clav2 = clav.clone(); clav2.position.x = -0.075; clav2.rotation.y = -0.35;
   chestBone.add(clav, clav2);
-  addPart({ id: 'chest', label: 'الصدر', muscle: 'العضلة الصدرية الكبرى', bone: 'القص والأضلاع', skin: chestSkin, muscle: chestMuscle, bone: chestBone });
+  addPart({ id: 'chest', label: 'الصدر', muscleName: 'العضلة الصدرية الكبرى', boneName: 'القص والأضلاع', skin: chestSkin, muscle: chestMuscle, bone: chestBone });
   labels.push({ p: [-0.17, 1.315, 0.03], n: [-1, 0.1, 0.2], text: 'الصدر', part: 'chest' });
 
   /* ------------------------------- البطن ------------------------------- */
@@ -125,7 +125,7 @@ export function buildBody(T) {
   }
   const abdBone = new T.Group();
   for (let i = 0; i < 5; i++) abdBone.add(box(T, BONE, 0.05, 0.017, 0.042, 0, 1.11 - i * 0.035, -0.03));
-  addPart({ id: 'abdomen', label: 'البطن', muscle: 'العضلة المستقيمة البطنية', bone: 'فقرات أسفل الظهر', skin: abdSkin, muscle: abdMuscle, bone: abdBone });
+  addPart({ id: 'abdomen', label: 'البطن', muscleName: 'العضلة المستقيمة البطنية', boneName: 'فقرات أسفل الظهر', skin: abdSkin, muscle: abdMuscle, bone: abdBone });
   labels.push({ p: [0.15, 1.035, 0.02], n: [1, 0, 0.25], text: 'البطن', part: 'abdomen' });
 
   /* ------------------------------- الحوض ------------------------------- */
@@ -138,7 +138,7 @@ export function buildBody(T) {
   const il1 = box(T, BONE, 0.02, 0.085, 0.075, 0.085, 0.9, -0.005); il1.rotation.z = 0.32;
   const il2 = box(T, BONE, 0.02, 0.085, 0.075, -0.085, 0.9, -0.005); il2.rotation.z = -0.32;
   pelBone.add(il1, il2);
-  addPart({ id: 'pelvis', label: 'الحوض', muscle: 'عضلات الحوض', bone: 'عظم الحوض', skin: pelSkin, muscle: pelMuscle, bone: pelBone });
+  addPart({ id: 'pelvis', label: 'الحوض', muscleName: 'عضلات الحوض', boneName: 'عظم الحوض', skin: pelSkin, muscle: pelMuscle, bone: pelBone });
   labels.push({ p: [-0.155, 0.878, 0.02], n: [-1, 0, 0.25], text: 'الحوض', part: 'pelvis' });
 
   /* --------------------------- الأطراف العلوية -------------------------- */
@@ -169,9 +169,9 @@ export function buildBody(T) {
     for (let f = 0; f < 4; f++) handBone.add(box(T, BONE, 0.008, 0.05, 0.008, s * (0.19 + f * 0.009), 0.833, 0.006));
     handBone.add(box(T, BONE, 0.03, 0.038, 0.012, s * 0.204, 0.892, 0.006));
   });
-  addPart({ id: 'upperarm', label: 'العضد', muscle: 'العضلة ذات الرأسين العضدية', bone: 'عظم العضد', skin: armSkin, muscle: armMuscle, bone: armBone });
-  addPart({ id: 'forearm', label: 'الساعد', muscle: 'عضلات الساعد', bone: 'الكعبرة والزند', skin: foreSkin, muscle: foreMuscle, bone: foreBone });
-  addPart({ id: 'hand', label: 'الكف', muscle: 'عضلات راحة اليد', bone: 'الرسغ والسنع والسلاميات', skin: handSkin, muscle: handMuscle, bone: handBone });
+  addPart({ id: 'upperarm', label: 'العضد', muscleName: 'العضلة ذات الرأسين العضدية', boneName: 'عظم العضد', skin: armSkin, muscle: armMuscle, bone: armBone });
+  addPart({ id: 'forearm', label: 'الساعد', muscleName: 'عضلات الساعد', boneName: 'الكعبرة والزند', skin: foreSkin, muscle: foreMuscle, bone: foreBone });
+  addPart({ id: 'hand', label: 'الكف', muscleName: 'عضلات راحة اليد', boneName: 'الرسغ والسنع والسلاميات', skin: handSkin, muscle: handMuscle, bone: handBone });
   labels.push({ p: [0.255, 1.245, 0], n: [1, 0, 0.15], text: 'العضد', part: 'upperarm' });
   labels.push({ p: [0.26, 1.0, 0], n: [1, 0, 0.15], text: 'الساعد', part: 'forearm' });
   labels.push({ p: [0.235, 0.858, 0.02], n: [1, 0, 0.3], text: 'الكف', part: 'hand' });
@@ -208,9 +208,9 @@ export function buildBody(T) {
     ftBone.add(box(T, BONE, 0.055, 0.028, 0.05, s * 0.085, 0.042, -0.012));
     for (let f = 0; f < 4; f++) ftBone.add(box(T, BONE, 0.01, 0.012, 0.05, s * (0.062 + f * 0.014), 0.032, 0.055));
   });
-  addPart({ id: 'thigh', label: 'الفخذ', muscle: 'العضلة الرباعية الفخذية', bone: 'عظم الفخذ', skin: thSkin, muscle: thMuscle, bone: thBone });
-  addPart({ id: 'shin', label: 'الساق', muscle: 'عضلة السمانة', bone: 'الظنبوب والشظية', skin: shSkin, muscle: shMuscle, bone: shBone });
-  addPart({ id: 'foot', label: 'القدم', muscle: 'عضلات القدم', bone: 'الرصغ والمشط والسلاميات', skin: ftSkin, muscle: ftMuscle, bone: ftBone });
+  addPart({ id: 'thigh', label: 'الفخذ', muscleName: 'العضلة الرباعية الفخذية', boneName: 'عظم الفخذ', skin: thSkin, muscle: thMuscle, bone: thBone });
+  addPart({ id: 'shin', label: 'الساق', muscleName: 'عضلة السمانة', boneName: 'الظنبوب والشظية', skin: shSkin, muscle: shMuscle, bone: shBone });
+  addPart({ id: 'foot', label: 'القدم', muscleName: 'عضلات القدم', boneName: 'الرصغ والمشط والسلاميات', skin: ftSkin, muscle: ftMuscle, bone: ftBone });
   labels.push({ p: [-0.16, 0.69, 0], n: [-1, 0, 0.15], text: 'الفخذ', part: 'thigh' });
   labels.push({ p: [-0.16, 0.325, 0], n: [-1, 0, 0.15], text: 'الساق', part: 'shin' });
   labels.push({ p: [-0.055, 0.045, 0.13], n: [-0.2, 0.2, 1], text: 'القدم', part: 'foot' });

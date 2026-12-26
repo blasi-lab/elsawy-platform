@@ -91,10 +91,15 @@ class Viewer {
     this.scene.add(this.model.group);
     this.parts = this.model.parts || {};
     this.activeId = null;
-    this.buildLabels();
-    this.fit();
-    if (this.readout) updateReadout(this.readout, null, kind);
-    this.dirty = true;
+    const ready = () => {
+      this.parts = this.model.parts || {};
+      if (this.model.rotY0 !== undefined) this.rotY = this.model.rotY0;
+      this.buildLabels();
+      this.fit();
+      if (this.readout) updateReadout(this.readout, null, this.kind);
+      this.dirty = true;
+    };
+    if (this.model.pending) this.model.onReady = ready; else ready();
   }
 
   buildLabels() {
@@ -224,7 +229,9 @@ class Viewer {
 
   cycle(id) {
     const p = this.parts[id];
-    const order = ['skin', 'muscle', 'bone'];
+    const order = (p.layerOrder && p.layerOrder.length ? p.layerOrder : ['skin', 'muscle', 'bone'])
+      .filter((k) => p.objs[k]);
+    if (!order.length) return;
     const next = order[(order.indexOf(p.layer) + 1) % order.length];
     this.setLayer(id, next);
   }
@@ -232,6 +239,7 @@ class Viewer {
   setLayer(id, layer) {
     const p = this.parts[id];
     if (!p) return;
+    if (!p.objs[layer]) layer = (p.layerOrder && p.layerOrder[0]) || layer;
     p.layer = layer;
     for (const k of ['skin', 'muscle', 'bone']) if (p.objs[k]) p.objs[k].visible = k === layer;
     this.activeId = id;
@@ -282,6 +290,7 @@ class Viewer {
       v.project(this.camera);
       const on = facing > 0.1 && v.z < 1;
       l.el.classList.toggle('is-vis', on);
+      l.el.style.opacity = on ? '1' : '0';
       if (!on) continue;
       l.el.style.transform = `translate(-50%,-50%) translate(${((v.x + 1) / 2) * w}px, ${((-v.y + 1) / 2) * h}px)`;
     }
@@ -326,11 +335,17 @@ const MODELS = {};
 const instances = [];
 
 async function boot() {
-  const { buildBody, buildCell, buildDNA, buildHeart } = await import('./bio-models.js');
-  MODELS.body = buildBody;
+  const { buildCell, buildDNA } = await import('./bio-models.js');
+  const { makeBody, makeHeart, loadGLB } = await import('./bio-real.js');
+  const u = (f) => new URL(f, import.meta.url).href;
+  const bodyP = loadGLB(u('./body.glb'));
+  const heartP = loadGLB(u('./heart.glb'));
+  const bodyMeta = fetch(u('./body-regions.json')).then((r) => r.json());
+  const heartMeta = fetch(u('./heart-parts.json')).then((r) => r.json());
   MODELS.cell = buildCell;
   MODELS.dna = buildDNA;
-  MODELS.heart = buildHeart;
+  MODELS.body = makeBody(null, bodyP, bodyMeta);
+  MODELS.heart = makeHeart(null, heartP, heartMeta);
 
   document.querySelectorAll('[data-bio3d]').forEach((root) => {
     const v = new Viewer(root);

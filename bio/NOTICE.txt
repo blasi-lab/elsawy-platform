@@ -1,0 +1,20 @@
+3D anatomy models in this folder
+================================
+body.glb, heart.glb and the region anchor files were built from BodyParts3D
+(BodyParts3D ver. 3.0 and 4.0 polygon mesh data).
+
+Source: BodyParts3D, (c) Database Center for Life Science (DBCLS),
+Research Organization of Information and Systems.
+Project site: https://lifesciencedb.jp/bp3d/
+Data archive: https://dbarchive.biosciencedbc.jp/en/bodyparts3d/
+Licence: Creative Commons Attribution 4.0 International (CC BY 4.0)
+Licence page (read 26 December 2026):
+https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html
+
+Changes made: original OBJ meshes were selected per anatomical part,
+quadric-decimated, converted to glTF 2.0 binary (GLB), grouped by body
+region, and given simplified flat materials. Geometry was not otherwise
+altered. No endorsement by DBCLS is implied.
+
+three.js r160 (MIT) and its GLTFLoader / BufferGeometryUtils examples
+are included unmodified except for import paths.
