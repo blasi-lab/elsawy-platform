@@ -369,3 +369,32 @@ html[data-theme="dark"] body[data-page="home"] .loading-card{background:#1B2214!
 html[data-theme="dark"] body[data-page="home"] .hall-band figcaption{background:#1B2214;color:#AEB9A0}
 html[data-theme="dark"] body[data-page="home"] .install-prompt{background:#1B2214;color:#EFF3E2}
 html[data-theme="dark"] body[data-page="home"] .theme-toggle{background:#222A1A;border-color:#3A4630}
+
+/* ---------- منع زخارف الأقسام من التسرب على القسم اللي فوقها ---------- */
+body[data-page="home"] .section{overflow:hidden}
+body[data-page="home"] .amb{inset-block:0}
+
+/* ---------- صورة الهيرو مقطوعة على الزيتوني زي المرجع ---------- */
+body[data-page="home"] .brand-anim__media{align-self:end;align-items:flex-end;margin-block-end:calc(-1 * clamp(30px,5vw,54px))}
+body[data-page="home"] .brand-anim__media .hero-figure{
+  width:auto;height:auto;max-width:100%;max-height:min(620px,74vh);
+  object-fit:contain;object-position:bottom;border-radius:0;box-shadow:none;
+  filter:drop-shadow(0 26px 34px rgba(0,0,0,.42));
+}
+@media (max-width:1000px){
+  body[data-page="home"] .brand-anim__media{margin-block-end:calc(-1 * clamp(30px,5vw,54px))}
+  body[data-page="home"] .brand-anim__media .hero-figure{max-height:min(430px,52vh)}
+}
+
+/* ---------- زخارف الأقسام: تتلاشى عند الحدود، ومن غير حروف لاتينية سايبة ---------- */
+body[data-page="home"] .amb{
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 9%,#000 91%,transparent 100%);
+  mask-image:linear-gradient(to bottom,transparent 0,#000 9%,#000 91%,transparent 100%);
+}
+body[data-page="home"] .amb::after{display:none}
+
+/* الصورة المقطوعة: من غير كارت ولا ظل مستطيل (تغليب على قواعد الكارت القديمة) */
+body[data-page="home"] .brand-anim__media .hero-figure{
+  border-radius:0!important;box-shadow:none!important;
+  background:transparent!important;object-fit:contain!important;object-position:bottom center!important;
+}
