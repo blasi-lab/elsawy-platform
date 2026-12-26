@@ -27,7 +27,7 @@ insert into public.site_content (key, value, kind, label) values
  ('hero_sub','مع أ. محمد الصاوي، افهم قبل ما تحفظ. شرح منظم، ملازم، امتحانات، ومتابعة مستمرة لمسنواتك خطوة بخطوة.','text','الوصف تحت العنوان'),
  ('hero_cta','ابدأ رحلتك','text','نص زر البداية'),
  ('hero_video','','media','فيديو الهيرو (اختياري)'),
- ('hero_poster','assets/mahmoud-3.jpg','image','صورة الهيرو')
+ ('hero_poster','assets/sawy-1.jpg','image','صورة الهيرو')
 on conflict (key) do nothing;
 
 insert into storage.buckets (id, name, public) values ('site','site',true) on conflict (id) do nothing;
