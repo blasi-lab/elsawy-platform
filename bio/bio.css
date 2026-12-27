@@ -556,3 +556,18 @@
 .bio-fig figcaption b{font-size:12px}
 .bio-fig figcaption span{display:none}
 .bio-key{display:none!important}
+
+/* ---------- الرسومات: صفوف نظيفة، صورة مصغّرة والاسم كامل ---------- */
+.bio-figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.bio-fig{display:flex;flex-direction:column;padding:10px;border-radius:14px}
+.bio-fig img{width:100%;max-width:none;height:auto;border-radius:10px;background:#fff}
+.bio-fig figcaption{padding:8px 2px 2px;display:block;text-align:center}
+.bio-fig figcaption b{font-size:13px;line-height:1.4}
+.bio-fig figcaption span{display:none}
+@media(max-width:600px){
+  .bio-figs{grid-template-columns:1fr;gap:8px}
+  .bio-fig{display:grid;grid-template-columns:72px minmax(0,1fr);align-items:center;gap:12px;padding:8px 12px;border-radius:12px}
+  .bio-fig img{width:72px;height:72px;object-fit:contain}
+  .bio-fig figcaption{padding:0;text-align:start}
+  .bio-fig figcaption b{font-size:14px}
+}
