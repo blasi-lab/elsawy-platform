@@ -19,6 +19,8 @@
 .model-credit{font-size:10px;color:var(--muted);margin:5px 0 0;line-height:1.8}
 .model-credit a{color:#33501F;font-weight:800}
 .models-grid{display:grid;gap:14px}
+.more-models{margin:2px 0 16px}
+.more-toggle{width:100%}
 @media(min-width:720px){.models-grid{grid-template-columns:1fr 1fr}}
 .lesson-body h2{font-size:16px;color:var(--navy);margin:0 0 8px}
 .lesson-body p{font-size:12.5px;color:#4A553D;line-height:2.1;margin:0 0 10px}
@@ -28,8 +30,8 @@
 
   <section class="panel page-head">
     <span class="eyebrow">مختبر التشريح</span>
-    <h1>خمسة موديلات تلفّها بصباعك</h1>
-    <p>القلب فوق، وتحته المخ والرئتين والخلية والهيكل — كلهم في نفس الصفحة. مفيش موديل بيتحمّل غير لما تدوس عليه، ولو مش اشتغل بتفضل صورته مكانه.</p>
+    <h1>لفّ القلب بصباعك</h1>
+    <p>ده الموديل الأساسي. مفيش حاجة بتتحمّل غير لما تدوس عليها، ولو مش اشتغلت بتفضل صورتها مكانها. تحت في باقي الموديلات.</p>
   </section>
 
   <section class="panel model-card model-card--hero">
@@ -41,7 +43,11 @@
     <p class="model-credit">«Realistic Human Heart» — <a href="https://sketchfab.com/neshallads" target="_blank" rel="noopener">neshallads</a> — CC BY 4.0 — <a href="https://sketchfab.com/3d-models/realistic-human-heart-3f8072336ce94d18b3d0d055a1ece089" target="_blank" rel="noopener">Sketchfab</a></p>
   </section>
 
-  <div class="models-grid">
+  <div class="more-models" id="more-models" hidden>
+    <button class="btn btn-outline btn-full more-toggle" id="more-toggle" type="button" aria-expanded="false" aria-controls="models-grid">شوف باقي الموديلات (4)</button>
+  </div>
+
+  <div class="models-grid" id="models-grid" hidden>
 
     <section class="panel model-card">
       <div class="model-card__top"><h2>المخ: مناطقه</h2><span>موديل 2</span></div>
@@ -87,6 +93,22 @@
   </section>
 
 </main>
+<script>
+(function () {
+  "use strict";
+  var more = document.getElementById("more-models");
+  var grid = document.getElementById("models-grid");
+  var toggle = document.getElementById("more-toggle");
+  if (more) more.hidden = false;
+  if (toggle && grid) {
+    toggle.addEventListener("click", function () {
+      grid.hidden = false;
+      more.hidden = true;
+      grid.scrollIntoView({ block: "start", behavior: "smooth" });
+    });
+  }
+})();
+</script>
 <script>
 (function () {
   "use strict";
