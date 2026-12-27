@@ -1,0 +1,93 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>درس القلب | أ. محمد الصاوي</title><meta name="description" content="درس القلب: التركيب ودورة الدم — موديل ثلاثي الأبعاد تلفّه بصباعك، مع ملخص وأهداف الدرس."><meta name="robots" content="index,follow"><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css?v=20261226i"><link rel="stylesheet" href="olive.css?v=20261228d"><link rel="icon" type="image/svg+xml" href="assets/logo-tile.svg?v=20261228f"><link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=20261228f"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=20261228f"><meta name="theme-color" content="#466732"><style>
+.lesson-page{padding-block:28px 60px}
+.lesson-head{margin-bottom:18px}
+.lesson-head h1{font-size:clamp(22px,5.6vw,30px);color:var(--navy);margin:6px 0 8px;line-height:1.4}
+.lesson-head p{margin:0;color:#4A553D;font-size:13px;line-height:2}
+.lesson-goals{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.lesson-goals li{font-size:12.5px;color:#4A553D;line-height:1.9;padding-right:20px;position:relative}
+.lesson-goals li:before{content:"";position:absolute;right:0;top:9px;width:9px;height:9px;border-radius:50%;background:var(--gold)}
+.model-stage{position:relative;width:100%;aspect-ratio:4/3;border-radius:16px;overflow:hidden;background:#10140C;border:1px solid var(--line)}
+.model-stage__poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.model-stage__play{position:absolute;inset:auto 0 0;padding:16px;display:flex;justify-content:center;background:linear-gradient(transparent,rgba(16,20,12,.82))}
+.model-stage iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.model-stage.is-loading .model-stage__play{display:none}
+.model-stage.is-loading:after{content:"بيحمّل الموديل…";position:absolute;inset:auto 0 12px;text-align:center;color:#E7EDB6;font-size:11px;font-weight:800}
+.model-stage.is-failed .model-stage__play{display:none}
+.model-note{font-size:11px;color:var(--muted);margin:9px 0 0;line-height:1.9}
+.model-credit{font-size:10.5px;color:var(--muted);margin:6px 0 0;line-height:1.9}
+.model-credit a{color:#33501F;font-weight:800}
+.lesson-body h2{font-size:16px;color:var(--navy);margin:0 0 8px}
+.lesson-body p{font-size:12.5px;color:#4A553D;line-height:2.1;margin:0 0 10px}
+</style></head><body data-page="lesson" class="dashboard-page">
+<header class="dash-header"><a class="brand" href="index.html"><span class="brand-mark brand-mark--logo"><img src="assets/logo-tile.svg?v=20261228f" alt="" width="43" height="43" aria-hidden="true"></span><span>أ. محمد الصاوي<small>درس القلب</small></span></a><div class="user-menu"><a class="btn btn-ghost btn-sm" href="index.html">رجوع للمنصة</a></div></header>
+<main class="container dashboard lesson-page">
+
+  <section class="panel lesson-head">
+    <span class="eyebrow">درس · أحياء</span>
+    <h1>القلب: التركيب ودورة الدم</h1>
+    <p>القلب عضلة جوفاء من أربع حجرات، بيضخ الدم في دورة مغلقة: الرئة تاخد الدم وتعيده مؤكسج، والجسم ياخده ويرجّعه. الموديل تحت بيلف بصباعك عشان تشوف الحجرات والأوعية من كل ناحية.</p>
+    <ul class="lesson-goals">
+      <li>تسمية الحجرات الأربع والصمامات اللي بينها.</li>
+      <li>تتبّع مسار الدم في الدورة الصغرى (الرئوية) والدورة الكبرى (الجسمية).</li>
+      <li>الفرق بين الشريان والوريد في التركيب والوظيفة.</li>
+    </ul>
+  </section>
+
+  <section class="panel">
+    <div class="panel-heading"><div><span class="eyebrow">موديل 3D</span><h2>لفّ القلب بصباعك</h2></div></div>
+    <div class="model-stage" id="model-stage" data-src="https://sketchfab.com/models/3f8072336ce94d18b3d0d055a1ece089/embed?autospin=0&ui_theme=dark&ui_infos=0&ui_stop=0&ui_controls=1&ui_annotations=0">
+      <img class="model-stage__poster" id="model-poster" src="assets/3d/heart-poster-720.jpg" alt="صورة غلاف لموديل القلب ثلاثي الأبعاد" width="720" height="720" decoding="async">
+      <div class="model-stage__play"><button class="btn btn-gold" id="model-play" type="button">شغّل الموديل ولفّه</button></div>
+    </div>
+    <p class="model-note">الموديل مش بيتحمّل غير لما تدوس الزرار، فالصفحة خفيفة على النت الضعيف. لو مش اشتغل، صورة القلب فوق بتفضل مكانه.</p>
+    <p class="model-credit">الموديل: «Realistic Human Heart» — <a href="https://sketchfab.com/neshallads" target="_blank" rel="noopener">neshallads</a>، ترخيص CC BY 4.0، <a href="https://sketchfab.com/3d-models/realistic-human-heart-3f8072336ce94d18b3d0d055a1ece089" target="_blank" rel="noopener">الصفحة على Sketchfab</a>.</p>
+  </section>
+
+  <section class="panel lesson-body">
+    <h2>ملخص الدرس</h2>
+    <p>الحجرات: أذين أيمن وأذين أيسر فوق، وبطين أيمن وبطين أيسر تحت. الدم الفقير بالأكسجين بيرجع للأذين الأيمن من الجسم، وينزل للبطين الأيمن، ويطلع للرئة عبر الشريان الرئوي. الدم المؤكسج بيرجع من الرئة للأذين الأيسر، وينزل للبطين الأيسر، ويطلع للأورطى لكل الجسم.</p>
+    <p>الصمامات بتخلي الدم يمشي في اتجاه واحد: الصمام المِترالي بين الأذين الأيسر والبطين الأيسر، والصمام الثلاثي بين الأيمن، والصمامات الهلالية عند مخارج الشريان الرئوي والأورطى.</p>
+  </section>
+
+</main>
+<script>
+(function () {
+  "use strict";
+  var stage = document.getElementById("model-stage");
+  var btn = document.getElementById("model-play");
+  if (!stage || !btn) return;
+  var loaded = false;
+  btn.addEventListener("click", function () {
+    if (loaded) return;
+    loaded = true;
+    stage.classList.add("is-loading");
+    var frame = document.createElement("iframe");
+    frame.src = stage.getAttribute("data-src");
+    frame.title = "موديل القلب ثلاثي الأبعاد";
+    frame.loading = "lazy";
+    frame.allow = "autoplay; fullscreen; xr-spatial-tracking";
+    frame.setAttribute("allowfullscreen", "");
+    frame.setAttribute("mozallowfullscreen", "");
+    frame.setAttribute("webkitallowfullscreen", "");
+    var ok = false;
+    frame.addEventListener("load", function () {
+      ok = true;
+      stage.classList.remove("is-loading");
+    });
+    frame.addEventListener("error", function () {
+      stage.classList.remove("is-loading");
+      stage.classList.add("is-failed");
+    });
+    stage.appendChild(frame);
+    setTimeout(function () {
+      if (!ok) {
+        stage.classList.remove("is-loading");
+        stage.classList.add("is-failed");
+        if (frame.parentNode) frame.parentNode.removeChild(frame);
+      }
+    }, 12000);
+  });
+})();
+</script>
+<script src="assets/site-auth.js?v=20261225l" defer></script>
+</body></html>
