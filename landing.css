@@ -1512,3 +1512,14 @@ body[data-page="home"] .stage-group .stage-grades li span{font-size:12px}
   body[data-page="home"] .stage-group .stage-grades li b{font-size:16px;line-height:1.5}
   body[data-page="home"] .stage-group .stage-grades li span{font-size:12.5px}
 }
+
+/* ---------- الهيدر مايفضلش شفاف: المحتوى ميبانش من وراه ---------- */
+body[data-page="home"] .site-header{background:#F7F8EF;-webkit-backdrop-filter:none;backdrop-filter:none}
+html[data-theme="dark"] body[data-page="home"] .site-header{background:#141A0E}
+
+/* ---------- أي قفزة لمكان توقف تحت الهيدر ---------- */
+body[data-page="home"] [id]{scroll-margin-top:92px}
+body[data-page="home"] .hero-stage-wrap{padding-top:10px}
+
+/* ---------- شيبس أسفل الصور ---------- */
+.bio-chips--bottom{margin-top:18px;justify-content:center}
