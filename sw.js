@@ -3,28 +3,53 @@
    القاعدة: مفيش صفحة ولا ستايل قديم بعد أي نشر.
    كل الطلبات بتروح للنت الأول، والكاش بديل بس لما النت يقطع.
    ============================================================ */
-const VERSION = "20261227a";
+const VERSION = "20261227b";
 const CACHE = "sawy-shell-" + VERSION;
+
+/* القشرة: كل صفحة، كل ستايل، كل سكربت، أيقونات التثبيت، وموديلات مختبر الأحياء.
+   لو ملف منهم مش موجود، التثبيت بيكمل والباقي بيتخزن. */
 const SHELL = [
   "./",
   "./index.html",
   "./login.html",
   "./register.html",
-  "./style.css?v=20261226b",
-  "./landing.css?v=20261226d",
   "./student.html",
   "./teacher.html",
   "./secretary.html",
   "./parent.html",
   "./app.html",
+  "./offline.html",
+  "./style.css",
+  "./landing.css",
+  "./olive.css",
   "./student-dash.css",
   "./student-dash.js",
-  "./assets/site-auth.js?v=20261225i",
+  "./app.js",
+  "./assets/site-auth.js",
   "./manifest.webmanifest",
   "./assets/logo-192.png",
   "./assets/logo-512.png",
+  "./assets/logo-180.png",
+  "./assets/logo-maskable-512.png",
   "./assets/logo-tile.svg",
-  "./assets/logo-maskable-512.png"
+  "./assets/favicon-48.png",
+  "./assets/hero-cut.png",
+  "./bio/bio.css",
+  "./bio/bio3d.js",
+  "./bio/bio-real.js",
+  "./bio/bio-models.js",
+  "./bio/bio-models2.js",
+  "./bio/bio-models3.js",
+  "./bio/three.module.min.js",
+  "./bio/GLTFLoader.js",
+  "./bio/BufferGeometryUtils.js",
+  "./bio/body.glb",
+  "./bio/heart.glb",
+  "./bio/body-regions.json",
+  "./bio/heart-parts.json",
+  "./bio/svg-cell.svg",
+  "./bio/svg-dna.svg",
+  "./bio/svg-heart.svg"
 ];
 
 self.addEventListener("install", (e) => {
@@ -65,10 +90,13 @@ self.addEventListener("fetch", (e) => {
       if (fresh && fresh.ok) { cache.put(req, fresh.clone()).catch(() => {}); }
       return fresh;
     } catch (err) {
-      const hit = await cache.match(req, { ignoreSearch: !isFresh(url) });
+      /* أي إصدار في الرابط (؟v=) ميفرقش وقت الانقطاع: بنطابق بنفس المسار */
+      const hit = await cache.match(req, { ignoreSearch: true });
       if (hit) return hit;
       if (req.mode === "navigate") {
-        const shell = (await cache.match("./index.html")) || (await cache.match("./"));
+        const offline = await cache.match("./offline.html", { ignoreSearch: true });
+        if (offline) return offline;
+        const shell = (await cache.match("./index.html", { ignoreSearch: true })) || (await cache.match("./", { ignoreSearch: true }));
         if (shell) return shell;
       }
       throw err;
