@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Outfit:wght@300;500;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=20261227e">
-<link rel="stylesheet" href="landing.css?v=20261226f">
+<link rel="stylesheet" href="landing.css?v=20261227g">
 <link rel="stylesheet" href="olive.css?v=20261227d">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/logo-180.png?v=20261227c"><link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png?v=20261227c"><link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=20261227c"><link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png?v=20261227c">
@@ -245,8 +245,13 @@ html[data-theme="dark"] body[data-page="home"] .brand--footer .brand-name{
   </div>
 
 <section class="brand-anim" aria-label="مقدمة المنصة">
+  <div class="living-bg" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
   <div class="container brand-anim__grid brand-anim__grid--copy-only">
     <div class="brand-anim__copy">
+      <div class="hero-stage" id="hero-stage" hidden>
+        <img class="hero-stage__poster" alt="" decoding="async">
+        <video class="hero-stage__video" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+      </div>
 <div class="hero-copy">
         <span class="hero-brand">
           <b>الصاوي</b>
@@ -295,6 +300,10 @@ html[data-theme="dark"] body[data-page="home"] .brand--footer .brand-name{
 
     <!-- 1) البوستر -->
     <div class="bio-hero bio-hero--copy-only">
+      <div class="hero-stage hero-stage--wide" id="bio-stage" hidden>
+        <img class="hero-stage__poster" alt="" decoding="async">
+        <video class="hero-stage__video" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+      </div>
       <div class="bio-hero__copy">
         <span class="bio-eyebrow"><i></i>مختبر الأحياء</span>
         <h2 id="bio-title">شوف الجسم من جوه،<br><em>بإيدك</em></h2>
@@ -868,7 +877,17 @@ html[data-theme="dark"] body[data-page="home"] .brand--footer .brand-name{
 </script>
   </div>
   
-  <script src="assets/site-auth.js?v=20261225l" defer></script>
+  <script>
+/* صور وحركة الافتتاحية: مكان واحد بس. سيب القيمة فاضية = العنصر مخفي ومفيش فراغ.
+   heroPoster / bioPoster : صورة ثابتة (webp) بتظهر أول حاجة.
+   heroVideo / bioVideo   : نفس المقاس، بتبدل مكان الصورة لما تكون موجودة ومسموح تشتغل. */
+window.SAWY_STILLS = {
+  heroPoster: "", heroVideo: "",
+  bioPoster: "",  bioVideo: ""
+};
+</script>
+<script src="stills.js?v=20261227a" defer></script>
+<script src="assets/site-auth.js?v=20261225l" defer></script>
   <script>
   (function () {
     if (!('serviceWorker' in navigator)) return;

@@ -1373,3 +1373,65 @@ html[data-theme="dark"] body[data-page="home"] .feature-card--soon{background:#1
 
 /* نسخة الصاوي: مفيش فيديو حصة، فالصورة الشخصية هي اللي بتظهر دايمًا */
 .lesson-still{display:block!important}
+
+/* ==========================================================================
+   خلفية حية: حركة هادية مستمرة جوه الصفحة نفسها (مش فيديو، مش صورة)
+   طبقات ناعمة خارج التركيز بتتحرك ببطء + شبكة أغشية خفيفة.
+   كله transform/opacity على طبقات كومبوزيتور، بيتوقف لما التاب يخفى،
+   وبيتقفل خالص لو المستخدم طالب تقليل الحركة.
+   ========================================================================== */
+body[data-page="home"] .living-bg{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;contain:paint}
+body[data-page="home"] .living-bg i{
+  position:absolute;display:block;border-radius:50%;filter:blur(52px);opacity:.62;
+  will-change:transform;animation:cellDrift 74s ease-in-out infinite alternate;
+}
+body[data-page="home"] .living-bg i:nth-child(1){width:340px;height:340px;inset-inline-start:-70px;top:-50px;background:radial-gradient(circle,rgba(198,209,34,.30),rgba(198,209,34,0) 70%);animation-duration:74s}
+body[data-page="home"] .living-bg i:nth-child(2){width:430px;height:430px;inset-inline-end:-100px;top:16%;background:radial-gradient(circle,rgba(70,103,50,.24),rgba(70,103,50,0) 70%);animation-duration:96s;animation-delay:-18s}
+body[data-page="home"] .living-bg i:nth-child(3){width:300px;height:300px;inset-inline-start:24%;bottom:-80px;background:radial-gradient(circle,rgba(231,237,182,.60),rgba(231,237,182,0) 70%);animation-duration:120s;animation-delay:-42s}
+body[data-page="home"] .living-bg i:nth-child(4){width:230px;height:230px;inset-inline-end:16%;bottom:-50px;background:radial-gradient(circle,rgba(198,209,34,.24),rgba(198,209,34,0) 70%);animation-duration:88s;animation-delay:-8s}
+@keyframes cellDrift{
+  0%{transform:translate3d(0,0,0) scale(1)}
+  50%{transform:translate3d(20px,-28px,0) scale(1.07)}
+  100%{transform:translate3d(-16px,22px,0) scale(.95)}
+}
+html.anim-paused body[data-page="home"] .living-bg i{animation-play-state:paused}
+html[data-theme="dark"] body[data-page="home"] .living-bg i:nth-child(1){background:radial-gradient(circle,rgba(198,209,34,.20),rgba(198,209,34,0) 70%)}
+html[data-theme="dark"] body[data-page="home"] .living-bg i:nth-child(2){background:radial-gradient(circle,rgba(231,237,182,.10),rgba(231,237,182,0) 70%)}
+html[data-theme="dark"] body[data-page="home"] .living-bg i:nth-child(3){background:radial-gradient(circle,rgba(198,209,34,.12),rgba(198,209,34,0) 70%)}
+html[data-theme="dark"] body[data-page="home"] .living-bg i:nth-child(4){background:radial-gradient(circle,rgba(231,237,182,.08),rgba(231,237,182,0) 70%)}
+
+/* ==========================================================================
+   مكان الافتتاحية: صورة ثابتة دلوقتي، وفيديو بينبض مكانها بعدين.
+   مفيش صورة = العنصر مخفي (hidden) ومش سايب فراغ. الملفات في assets/stills/.
+   ========================================================================== */
+body[data-page="home"] .hero-stage{
+  position:relative;display:block;margin:0 0 20px;border-radius:18px;overflow:hidden;
+  background:#E7EDB6;aspect-ratio:4/5;max-height:46vh;
+  opacity:0;transition:opacity .5s ease;
+}
+body[data-page="home"] .hero-stage.is-on{opacity:1}
+body[data-page="home"] .hero-stage[hidden]{display:none}
+body[data-page="home"] .hero-stage__poster{display:block;width:100%;height:100%;object-fit:cover;object-position:center 45%}
+body[data-page="home"] .hero-stage__video{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  opacity:0;transition:opacity .7s ease;pointer-events:none;
+}
+body[data-page="home"] .hero-stage__video.is-playing{opacity:1}
+body[data-page="home"] .hero-stage--wide{aspect-ratio:16/9;max-height:340px;margin-bottom:22px}
+html[data-theme="dark"] body[data-page="home"] .hero-stage{background:#1C2413}
+
+@media (min-width:900px){
+  body[data-page="home"] .hero-stage{aspect-ratio:16/9;max-height:430px}
+  body[data-page="home"] .hero-stage--wide{max-height:380px}
+}
+@media (max-width:520px){
+  body[data-page="home"] .living-bg i{filter:blur(38px)}
+  body[data-page="home"] .living-bg i:nth-child(2){width:340px;height:340px}
+  body[data-page="home"] .living-bg i:nth-child(4){display:none}
+  body[data-page="home"] .hero-stage{max-height:44vh;margin-bottom:16px}
+}
+@media (prefers-reduced-motion:reduce){
+  body[data-page="home"] .living-bg i{animation:none}
+  body[data-page="home"] .hero-stage,body[data-page="home"] .hero-stage__video{transition:none}
+  body[data-page="home"] .hero-stage__video{display:none}
+}

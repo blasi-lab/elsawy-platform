@@ -3,7 +3,7 @@
    القاعدة: مفيش صفحة ولا ستايل قديم بعد أي نشر.
    كل الطلبات بتروح للنت الأول، والكاش بديل بس لما النت يقطع.
    ============================================================ */
-const VERSION = "20261227f";
+const VERSION = "20261227g";
 const CACHE = "sawy-shell-" + VERSION;
 
 /* القشرة: كل صفحة، كل ستايل، كل سكربت، أيقونات التثبيت، وموديلات مختبر الأحياء.
@@ -25,6 +25,7 @@ const SHELL = [
   "./student-dash.css",
   "./student-dash.js",
   "./app.js",
+  "./stills.js",
   "./assets/site-auth.js",
   "./manifest.webmanifest",
   "./assets/logo-192.png",
