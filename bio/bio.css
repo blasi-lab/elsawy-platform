@@ -546,3 +546,13 @@
 
 /* مختبر الأحياء من غير بوستر: عمود واحد */
 .bio-hero--copy-only { grid-template-columns: 1fr; }
+
+
+/* ===== الرسومات: مصغّرة، من غير أرقام ولا مفاتيح (طلب المستخدم) ===== */
+.bio-figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.bio-fig{padding:10px 8px 6px;border-radius:14px}
+.bio-fig img,.bio-fig svg{width:100%;max-width:120px;margin-inline:auto;display:block}
+.bio-fig figcaption{padding:6px 0 2px;justify-content:center;text-align:center;flex-wrap:wrap}
+.bio-fig figcaption b{font-size:12px}
+.bio-fig figcaption span{display:none}
+.bio-key{display:none!important}
