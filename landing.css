@@ -1575,7 +1575,7 @@ html[data-theme="dark"] body[data-page="home"] .method-board figcaption{backgrou
 }
 
 /* ---------- بلوك البراند في الهيرو: صورة الأستاذ لوحدها ---------- */
-body[data-page="home"] .hero-brand--photo{display:flex;align-items:center;gap:11px;padding-inline-start:0}
+body[data-page="home"] .hero-brand--photo{display:flex;flex-direction:row;align-items:center;gap:11px;padding-inline-start:0}
 body[data-page="home"] .hero-brand--photo::before{display:none}
 body[data-page="home"] .hero-brand__photo{width:56px;height:56px;border-radius:50%;object-fit:cover;object-position:center 16%;background:#F7F8EF;border:2px solid rgba(231,237,182,.55);box-shadow:0 10px 22px rgba(0,0,0,.28);flex:0 0 auto}
 body[data-page="home"] .hero-brand--photo .hero-brand__text{display:flex;flex-direction:column;line-height:1.25}
