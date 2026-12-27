@@ -10,6 +10,16 @@ begin
   end if;
 end $$;
 
+create or replace function public.is_staff() returns boolean
+language sql stable security definer set search_path = public as $$
+  select exists(select 1 from public.profiles where id = auth.uid() and role in ('teacher','secretary'));
+$$;
+
+create or replace function public.is_secretary() returns boolean
+language sql stable security definer set search_path = public as $$
+  select exists(select 1 from public.profiles where id = auth.uid() and role = 'secretary');
+$$;
+
 create or replace function public.handle_new_user() returns trigger language plpgsql security definer set search_path=public as $$ begin insert into public.profiles(id,name,phone,email,role) values(new.id,coalesce(new.raw_user_meta_data->>'name',''),new.raw_user_meta_data->>'phone',new.email,'student') on conflict(id) do nothing; return new; end; $$;
 
 create or replace function public.is_teacher() returns boolean language sql stable security definer set search_path=public as $$ select exists(select 1 from public.profiles where id=auth.uid() and role='teacher'); $$;

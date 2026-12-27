@@ -30,7 +30,71 @@ create table if not exists public.grades(id uuid primary key default gen_random_
 
 create table if not exists public.student_points(id uuid primary key default gen_random_uuid(),student_id uuid not null references public.profiles(id) on delete cascade,xp integer not null check(xp>0),reason text not null,awarded_by uuid references public.profiles(id),created_at timestamptz not null default now());
 
-create or replace view public.student_leaderboard as select p.id student_id,p.name,coalesce(sum(sp.xp),0)::integer xp,rank() over(order by coalesce(sum(sp.xp),0) desc)::integer rank from public.profiles p left join public.student_points sp on sp.student_id=p.id where p.role='student' group by p.id,p.name;
+create table if not exists public.parent_students (
+  id uuid primary key default gen_random_uuid(),
+  parent_id uuid not null references public.profiles(id) on delete cascade,
+  student_id uuid not null references public.profiles(id) on delete cascade,
+  relation text,
+  created_at timestamptz not null default now(),
+  unique (parent_id, student_id)
+);
+
+create table if not exists public.staff_shifts (
+  id uuid primary key default gen_random_uuid(),
+  profile_id uuid not null references public.profiles(id) on delete cascade,
+  work_date date not null default current_date,
+  check_in timestamptz,
+  check_out timestamptz,
+  note text,
+  is_demo boolean not null default false,
+  created_at timestamptz not null default now(),
+  unique (profile_id, work_date)
+);
+
+create table if not exists public.staff_targets (
+  id uuid primary key default gen_random_uuid(),
+  profile_id uuid not null references public.profiles(id) on delete cascade,
+  month text not null,
+  target_students integer not null default 0,
+  target_payments numeric(10,2) not null default 0,
+  target_sessions integer not null default 0,
+  bonus_amount numeric(10,2) not null default 0,
+  override_students integer,
+  override_payments numeric(10,2),
+  override_sessions integer,
+  override_bonus numeric(10,2),
+  is_demo boolean not null default false,
+  created_at timestamptz not null default now(),
+  unique (profile_id, month)
+);
+
+create table if not exists public.site_content (
+  key text primary key,
+  value text,
+  kind text not null default 'text',
+  label text,
+  updated_by uuid references public.profiles(id),
+  updated_at timestamptz not null default now()
+);
+
+create table if not exists public.settings (
+  key text primary key,
+  value text,
+  updated_by uuid references public.profiles(id),
+  updated_at timestamptz not null default now()
+);
+
+create table if not exists public.audit_log (
+  id bigserial primary key,
+  table_name text not null,
+  row_id text,
+  action text not null,
+  changed_by uuid,
+  changed_by_email text,
+  changed_at timestamptz not null default now(),
+  before jsonb,
+  after jsonb
+);
 
 alter table public.profiles enable row level security;
 
@@ -68,55 +132,11 @@ alter table public.profiles
   add constraint profiles_role_check
   check (role in ('teacher', 'student', 'secretary', 'parent'));
 
-create table if not exists public.parent_students (
-  id uuid primary key default gen_random_uuid(),
-  parent_id uuid not null references public.profiles(id) on delete cascade,
-  student_id uuid not null references public.profiles(id) on delete cascade,
-  relation text,
-  created_at timestamptz not null default now(),
-  unique (parent_id, student_id)
-);
-
-create index if not exists parent_students_parent_idx on public.parent_students (parent_id);
-
-create index if not exists parent_students_student_idx on public.parent_students (student_id);
-
 alter table public.parent_students enable row level security;
 
 alter table public.enrollments add column if not exists registered_by uuid references public.profiles(id);
 
-create table if not exists public.staff_shifts (
-  id uuid primary key default gen_random_uuid(),
-  profile_id uuid not null references public.profiles(id) on delete cascade,
-  work_date date not null default current_date,
-  check_in timestamptz,
-  check_out timestamptz,
-  note text,
-  is_demo boolean not null default false,
-  created_at timestamptz not null default now(),
-  unique (profile_id, work_date)
-);
-
-create index if not exists staff_shifts_date_idx on public.staff_shifts (work_date desc);
-
 alter table public.staff_shifts enable row level security;
-
-create table if not exists public.staff_targets (
-  id uuid primary key default gen_random_uuid(),
-  profile_id uuid not null references public.profiles(id) on delete cascade,
-  month text not null,
-  target_students integer not null default 0,
-  target_payments numeric(10,2) not null default 0,
-  target_sessions integer not null default 0,
-  bonus_amount numeric(10,2) not null default 0,
-  override_students integer,
-  override_payments numeric(10,2),
-  override_sessions integer,
-  override_bonus numeric(10,2),
-  is_demo boolean not null default false,
-  created_at timestamptz not null default now(),
-  unique (profile_id, month)
-);
 
 alter table public.staff_targets enable row level security;
 
@@ -127,6 +147,55 @@ alter table public.groups add column if not exists capacity int;
 alter table public.groups drop constraint if exists groups_capacity_check;
 
 alter table public.groups add constraint groups_capacity_check check (capacity is null or capacity > 0);
+
+alter table public.site_content enable row level security;
+
+alter table public.profiles add column if not exists qr_code text;
+
+alter table public.profiles alter column qr_code set default ('STU-' || upper(substr(replace(gen_random_uuid()::text, '-', ''), 1, 10)));
+
+alter table public.profiles alter column qr_code set not null;
+
+alter table public.payments add column if not exists status text not null default 'paid';
+
+do $$
+begin
+  if not exists (select 1 from pg_constraint where conname = 'payments_status_check') then
+    alter table public.payments add constraint payments_status_check check (status in ('paid', 'unpaid'));
+  end if;
+end $$;
+
+alter table public.payments alter column paid_at drop not null;
+
+alter table public.profiles     add column if not exists is_demo boolean not null default false;
+
+alter table public.groups       add column if not exists is_demo boolean not null default false;
+
+alter table public.enrollments  add column if not exists is_demo boolean not null default false;
+
+alter table public.sessions     add column if not exists is_demo boolean not null default false;
+
+alter table public.attendance   add column if not exists is_demo boolean not null default false;
+
+alter table public.grades       add column if not exists is_demo boolean not null default false;
+
+alter table public.payments     add column if not exists is_demo boolean not null default false;
+
+alter table public.settings enable row level security;
+
+alter table public.audit_log enable row level security;
+
+create index if not exists parent_students_parent_idx on public.parent_students (parent_id);
+
+create index if not exists parent_students_student_idx on public.parent_students (student_id);
+
+create index if not exists staff_shifts_date_idx on public.staff_shifts (work_date desc);
+
+create unique index if not exists profiles_qr_code_key on public.profiles (qr_code);
+
+create index if not exists audit_log_time_idx on public.audit_log (changed_at desc);
+
+create or replace view public.student_leaderboard as select p.id student_id,p.name,coalesce(sum(sp.xp),0)::integer xp,rank() over(order by coalesce(sum(sp.xp),0) desc)::integer rank from public.profiles p left join public.student_points sp on sp.student_id=p.id where p.role='student' group by p.id,p.name;
 
 create or replace view public.student_balances
 with (security_invoker = true) as
@@ -174,79 +243,12 @@ select g.id as group_id,
        (select max(s.date) from public.sessions s where s.group_id = g.id) as last_session
   from public.groups g;
 
-create table if not exists public.site_content (
-  key text primary key,
-  value text,
-  kind text not null default 'text',
-  label text,
-  updated_by uuid references public.profiles(id),
-  updated_at timestamptz not null default now()
-);
-
-alter table public.site_content enable row level security;
-
 insert into storage.buckets (id, name, public) values ('site','site',true) on conflict (id) do nothing;
-
-alter table public.profiles add column if not exists qr_code text;
-
-alter table public.profiles alter column qr_code set default ('STU-' || upper(substr(replace(gen_random_uuid()::text, '-', ''), 1, 10)));
-
-alter table public.profiles alter column qr_code set not null;
-
-create unique index if not exists profiles_qr_code_key on public.profiles (qr_code);
-
-alter table public.payments add column if not exists status text not null default 'paid';
-
-do $$
-begin
-  if not exists (select 1 from pg_constraint where conname = 'payments_status_check') then
-    alter table public.payments add constraint payments_status_check check (status in ('paid', 'unpaid'));
-  end if;
-end $$;
-
-alter table public.payments alter column paid_at drop not null;
-
-alter table public.profiles     add column if not exists is_demo boolean not null default false;
-
-alter table public.groups       add column if not exists is_demo boolean not null default false;
-
-alter table public.enrollments  add column if not exists is_demo boolean not null default false;
-
-alter table public.sessions     add column if not exists is_demo boolean not null default false;
-
-alter table public.attendance   add column if not exists is_demo boolean not null default false;
-
-alter table public.grades       add column if not exists is_demo boolean not null default false;
-
-alter table public.payments     add column if not exists is_demo boolean not null default false;
-
-create table if not exists public.settings (
-  key text primary key,
-  value text,
-  updated_by uuid references public.profiles(id),
-  updated_at timestamptz not null default now()
-);
-
-alter table public.settings enable row level security;
-
-create table if not exists public.audit_log (
-  id bigserial primary key,
-  table_name text not null,
-  row_id text,
-  action text not null,
-  changed_by uuid,
-  changed_by_email text,
-  changed_at timestamptz not null default now(),
-  before jsonb,
-  after jsonb
-);
-
-create index if not exists audit_log_time_idx on public.audit_log (changed_at desc);
-
-alter table public.audit_log enable row level security;
 
 insert into storage.buckets (id, name, public) values ('materials','materials',false)
 on conflict (id) do update set public = false;
+
+update public.profiles set qr_code = 'STU-' || upper(substr(replace(gen_random_uuid()::text,'-',''),1,10)) where qr_code is null;
 
 
 -- تحقق سريع: المفروض 15 جدول و3 واجهات

@@ -100,6 +100,22 @@ grant execute on function public.ensure_profile() to authenticated;
 
 grant execute on function public.get_leaderboard(integer) to authenticated;
 
+grant usage on schema public to anon, authenticated;
+
+grant select, insert, update, delete on all tables in schema public to authenticated;
+
+grant usage, select on all sequences in schema public to authenticated;
+
+grant execute on all functions in schema public to authenticated;
+
+grant select on public.groups to anon;
+
+grant select on public.site_content to anon;
+
+alter default privileges in schema public grant all on tables to authenticated;
+
+alter default privileges in schema public grant usage, select on sequences to authenticated;
+
 
 -- التحقق النهائي: الجداول والواجهات والدوال
 select
