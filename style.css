@@ -1345,3 +1345,6 @@ body.dashboard-page input.score-input{
 }
 body.dashboard-page input.score-input:focus{outline:0;border-color:var(--gold);box-shadow:0 0 0 3px rgba(198,209,34,.22)}
 body.dashboard-page:is([data-theme="dark"],[data-theme="dark"] *) input.score-input{background:#10140C;border-color:rgba(231,237,182,.18);color:#F7F8EF}
+
+/* أي عنصر عليه hidden يفضل مخفي مهما كان display */
+[hidden]{display:none!important}
