@@ -279,6 +279,8 @@ class Viewer {
       let want = layer;
       /* في طبقة العضلات: المنطقة اللي مفيهاش عضلات بتعرض عظمها بدل فراغ */
       if (layer === 'muscle' && p.muscleThin && p.objs.bone) want = 'bone';
+      /* الرأس: عظم في طبقة العظام، وشكل ناعم في طبقة العضلات */
+      if (p.byLayer && p.byLayer[layer]) want = p.byLayer[layer];
       if (!p.objs[want]) want = p.objs.bone ? 'bone' : (p.objs.muscle ? 'muscle' : 'skin');
       p.layer = want;
       for (const k of ['skin', 'muscle', 'bone']) {
@@ -392,12 +394,13 @@ async function boot() {
   const { makeBody, makeHeart, loadGLB } = await import('./bio-real.js');
   const u = (f) => new URL(f, import.meta.url).href;
   const bodyP = loadGLB(u('./body.glb'));
+  const skullP = loadGLB(u('./skull.glb')).catch(() => null);
   const heartP = loadGLB(u('./heart.glb'));
   const bodyMeta = fetch(u('./body-regions.json')).then((r) => r.json());
   const heartMeta = fetch(u('./heart-parts.json')).then((r) => r.json());
   MODELS.cell = buildCell;
   MODELS.dna = buildDNA;
-  MODELS.body = makeBody(null, bodyP, bodyMeta);
+  MODELS.body = makeBody(null, bodyP, bodyMeta, skullP);
   MODELS.heart = makeHeart(null, heartP, heartMeta);
 
   document.querySelectorAll('[data-bio3d]').forEach((root) => {

@@ -18,7 +18,7 @@ export async function loadGLB(url) {
 
 export const REGIONS = {
   head:     { ar: 'الرأس',   muscle: null,                        bone: 'عظام الجمجمة' },
-  neck:     { ar: 'الرقبة',  muscle: 'العضلة القصية الترقوية الحلمية', bone: 'فقرات العنق' },
+  neck:     { ar: 'الرقبة',  muscle: 'عضلات الرقبة',                bone: 'فقرات العنق' },
   chest:    { ar: 'الصدر',   muscle: 'العضلة الصدرية الكبرى',      bone: 'القص والأضلاع' },
   abdomen:  { ar: 'البطن',   muscle: 'العضلة المائلة الخارجية',    bone: 'فقرات القطن' },
   pelvis:   { ar: 'الحوض',   muscle: 'العضلة الحرقفية',            bone: 'عظم الحوض والعجز' },
@@ -55,14 +55,17 @@ function mat(T, color, opacity, emissive) {
 }
 
 /* ---------- الجسم: عظام + عضلات حقيقية، إقليم ورا إقليم ---------- */
-export function makeBody(T0, gltfPromise, metaPromise) {
+export function makeBody(T0, gltfPromise, metaPromise, skullPromise) {
   return (T) => {
     T = T || T0;
     const group = new T.Group();
     const parts = {};
+    let headM = null;
     const model = { group, parts, labels: [], fit: 1.04, rotY0: -0.3, pending: true };
 
-    Promise.all([gltfPromise, metaPromise]).then(([gltf, meta]) => {
+    Promise.all([gltfPromise, metaPromise, skullPromise || Promise.resolve(null)]).then(([gltf, meta, skullGltf]) => {
+      let skullGeo = null;
+      if (skullGltf) skullGltf.scene.traverse((o) => { if (o.isMesh && !skullGeo) skullGeo = o.geometry; });
       const mats = {
         bone: mat(T, COL.bone),
         muscle: mat(T, COL.muscle, undefined, 0x2A0A08),
@@ -105,7 +108,23 @@ export function makeBody(T0, gltfPromise, metaPromise) {
           /* جمجمة البيانات مقطّعة لأجزاء مش متصلة، فمش بنعرضها: الرأس شكل مبسّط في كل الطبقات */
           if (id === 'head') return;
           (b[layer] || []).forEach((mesh) => {
+            const nm = mesh.name || '';
+            /* شريحتان رفيعتان من البيانات بيعملوا «مقبض» فوق الكتف، مش بنعرضهم */
+            if (nm === 'chest|muscles|FMA45874' || nm === 'chest|muscles|FMA45875') return;
+            if (nm === 'chest|muscles|FMA34690' || nm === 'chest|muscles|FMA34691') return;
             const m = new T.Mesh(mesh.geometry, mats[layer]);
+            /* شرائح العضد والصدر بتمد فوق خط الكتف كأطراف مدببة: بنقصّها عند خط الكتف */
+            if (layer === 'muscle' && (id === 'upperarm' || id === 'chest')) {
+              const g2 = mesh.geometry.clone();
+              const pa = g2.attributes.position;
+              let cut = false;
+              for (let i = 0; i < pa.count; i++) {
+                if (pa.getY(i) > 0.492) { pa.setY(i, 0.492); cut = true; }
+              }
+              if (cut) { pa.needsUpdate = true; g2.computeVertexNormals(); m.geometry = g2; }
+            }
+            /* العضلة القصية الترقوية الحلمية بتطلع فوق الفك كشريطين، مكانها عمود الرقبة */
+            if (nm === 'neck|muscles|FMA13408' || nm === 'neck|muscles|FMA13409') m.visible = false;
             m.userData.part = id;
             lg.add(m);
           });
@@ -120,10 +139,10 @@ export function makeBody(T0, gltfPromise, metaPromise) {
           const nb = unionB(['neck'], 'M');
           const nsz = nb ? nb.getSize(new T.Vector3()) : null;
           const topY = skullCY + hs.y * 0.57;
-          const botY = nb ? nb.min.y + nsz.y * 0.16 : skullCY - hs.y * 1.00;
-          const H = Math.max(topY - botY, 0.001);
           const jawY = skullCY - hs.y * 0.34;
-          const neckR = 0.62;
+          const botY = jawY - hs.y * 0.13;
+          const H = Math.max(topY - botY, 0.001);
+          const neckR = 0.52;
           const ss = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
           const pts = [];
           const N = 26;
@@ -144,6 +163,21 @@ export function makeBody(T0, gltfPromise, metaPromise) {
           skinG.userData.part = id;
           rg.add(skinG);
           objs.skin = skinG;
+          headM = { hs, hc, botY, topY, jawY };
+          /* الجمجمة الحقيقية في طبقة العظام: مسح NIH 3D برخصة CC BY 4.0 (تفاصيل في NOTICE.txt) */
+          if (skullGeo) {
+            const sk = new T.Group();
+            sk.userData.part = id;
+            const geo = skullGeo.clone();
+            if (!geo.attributes.normal) geo.computeVertexNormals();
+            const sm = new T.Mesh(geo, mats.bone);
+            sm.userData.part = id;
+            sm.scale.setScalar(hs.y * 0.99);
+            sm.position.set(hc.x, hc.y, hc.z);
+            sk.add(sm);
+            rg.add(sk);
+            objs.bone = sk;
+          }
         }
         group.add(rg);
         const r = REGIONS[id];
@@ -153,6 +187,8 @@ export function makeBody(T0, gltfPromise, metaPromise) {
           objs: { skin: objs.skin || null, muscle: objs.muscle || null, bone: objs.bone || null },
           layerOrder: objs.skin ? ['skin'] : (objs.muscle && objs.bone ? ['muscle', 'bone'] : [objs.muscle ? 'muscle' : 'bone'])
         };
+        /* الرأس: جمجمة في طبقة العظام، والشكل الناعم في طبقة العضلات */
+        if (id === 'head') parts[id].byLayer = { muscle: 'skin', bone: 'bone' };
         Object.keys(objs).forEach((k) => { objs[k].visible = (k === parts[id].layer); });
         /* المنطقة اللي مفيهاش عضلات كفاية (الكف والقدم) بتتعرض عظم في طبقة العضلات */
         const mB = bb[id] && bb[id].hasM ? bb[id].muscle.getSize(new T.Vector3()) : null;
@@ -175,15 +211,29 @@ export function makeBody(T0, gltfPromise, metaPromise) {
         if (parts.abdomen && parts.abdomen.objs.muscle) parts.abdomen.objs.muscle.add(m);
         else group.add(m);
       }
+      /* الرقبة: عمود عضلي ناعم من أعلى الصدر لحد الفك، بدل الشريطين الطايرين */
       const nb2 = unionB(['neck'], 'M');
       if (nb2) {
         const ns = nb2.getSize(new T.Vector3()), nc = nb2.getCenter(new T.Vector3());
-        const m = new T.Mesh(new T.CylinderGeometry(1, 1, 1, 28), mats.belly);
-        m.scale.set(ns.x * 0.27, ns.y * 1.15, ns.z * 0.29);
-        m.position.set(nc.x, nc.y + ns.y * 0.12, nc.z);
+        const y0 = nb2.min.y - ns.y * 0.04;
+        const y1 = headM ? headM.botY + headM.hs.y * 0.05 : nb2.max.y + ns.y * 0.06;
+        const h = Math.max(y1 - y0, 0.001);
+        const m = new T.Mesh(new T.CylinderGeometry(0.92, 1.06, 1, 32), mats.muscle);
+        m.scale.set(ns.x * 0.42, h, ns.z * 0.55);
+        m.position.set(nc.x, y0 + h / 2, nc.z);
         m.userData.part = 'neck';
         if (parts.neck && parts.neck.objs.muscle) parts.neck.objs.muscle.add(m);
         else group.add(m);
+      }
+      /* حشو العانة: يسدّ الفتحة بين أعلى الفخذين */
+      const pvB = unionB(['pelvis'], 'M');
+      if (pvB && parts.pelvis && parts.pelvis.objs.muscle) {
+        const ps = pvB.getSize(new T.Vector3());
+        const m = new T.Mesh(new T.SphereGeometry(1, 24, 18), mats.belly);
+        m.scale.set(ps.x * 0.30, ps.y * 0.34, ps.z * 0.42);
+        m.position.set(0, pvB.min.y + ps.y * 0.10, pvB.min.z + ps.z * 0.55);
+        m.userData.part = 'pelvis';
+        parts.pelvis.objs.muscle.add(m);
       }
       /* تكبير بسيط لكل شريحة عضلية حوالين مركزها: الأشرطة الرقيقة بتبقى كتلة من غير ما تخرج عن شكلها */
       Object.keys(parts).forEach((id) => {

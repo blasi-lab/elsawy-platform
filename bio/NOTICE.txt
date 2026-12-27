@@ -18,3 +18,18 @@ altered. No endorsement by DBCLS is implied.
 
 three.js r160 (MIT) and its GLTFLoader / BufferGeometryUtils examples
 are included unmodified except for import paths.
+
+Skull mesh
+==========
+bio/skull.glb was built from "3D-Schädel eines Menschen.stl" by martinjario,
+retrieved from Wikimedia Commons on 27 December 2026:
+https://commons.wikimedia.org/wiki/File:3D-Sch%C3%A4del_eines_Menschen.stl
+Licence: Creative Commons Attribution 4.0 International (CC BY 4.0)
+https://creativecommons.org/licenses/by/4.0/
+
+Changes made: duplicate vertices merged, normals recalculated, mesh centred on
+the origin and scaled to unit height, converted to glTF 2.0 binary (GLB).
+Geometry was not otherwise altered. No endorsement by the author is implied.
+
+A first candidate, the Visible Human Male Skull (NIH 3D entry 3DPX-012260,
+CC BY 4.0), was not used: its frontal bone has a hole through the forehead.
