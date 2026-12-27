@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Outfit:wght@300;500;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=20261228e">
-<link rel="stylesheet" href="landing.css?v=20261228q">
+<link rel="stylesheet" href="landing.css?v=20261228s">
 <link rel="stylesheet" href="olive.css?v=20261228d">
 <link rel="stylesheet" href="lab.css?v=20261228a">
 <link rel="manifest" href="manifest.webmanifest">
@@ -315,14 +315,14 @@ html[data-theme="dark"] body[data-page="home"] .brand--footer .brand-name{
         <span class="bio-eyebrow"><i></i>مختبر الأحياء</span>
         <h2 id="bio-title">شوف الجسم من جوه،<br><em>بإيدك</em></h2>
         <p>صور للخلايا والأنسجة، ورسومات بالأسماء العربي لكل جزء، تفتحها وتقفلها براحتك.</p>
-        <button class="btn btn-gold btn-sm bio-lesson-link" type="button" id="lab-open" aria-expanded="false" aria-controls="lab-inline">مختبر التشريح 3D</button>
+        <a class="btn btn-gold btn-sm bio-lesson-link" href="#lab-inline">مختبر التشريح 3D</a>
       </div>
     </div>
 
     
     
     <!-- مختبر التشريح: بيفتح هنا في نفس الصفحة -->
-    <div class="bio-block lab-inline" id="lab-inline" hidden>
+    <div class="bio-block lab-inline" id="lab-inline">
       <div class="bio-head">
         <div>
           <span class="bio-eyebrow"><i></i>مختبر التشريح 3D</span>
@@ -1013,19 +1013,11 @@ window.SAWY_STILLS = {
 <script>
 (function(){
   var lab=document.getElementById("lab-inline");
-  var open=document.getElementById("lab-open");
-  if(!lab||!open) return;
+  if(!lab) return;
   var toggle=document.getElementById("lab-toggle");
   var grid=document.getElementById("lab-grid");
   var more=document.getElementById("lab-more");
   if(more) more.hidden=false;
-  open.addEventListener("click", function(){
-    var willOpen=lab.hidden;
-    lab.hidden=!willOpen;
-    open.setAttribute("aria-expanded", willOpen?"true":"false");
-    open.textContent= willOpen?"اقفل مختبر التشريح":"مختبر التشريح 3D";
-    if(willOpen) setTimeout(function(){ lab.scrollIntoView({block:"start",behavior:"smooth"}); },60);
-  });
   if(toggle&&grid){
     toggle.addEventListener("click", function(){
       grid.hidden=false; if(more) more.hidden=true;

@@ -19,7 +19,7 @@ body[data-page="home"]{
   --hair:rgba(28,36,19,.09);
   background:#fff;
   color:var(--text);
-  overflow-x:hidden;
+  overflow-x:clip;
 }
 body[data-page="home"] .container{width:min(1160px,calc(100% - 48px))}
 
@@ -1523,3 +1523,16 @@ body[data-page="home"] .hero-stage-wrap{padding-top:10px}
 
 /* ---------- شيبس أسفل الصور ---------- */
 .bio-chips--bottom{margin-top:18px;justify-content:center}
+
+/* ---------- دارك مود: أقسام المراحل والرسومات ---------- */
+html[data-theme="dark"] body[data-page="home"] .stage-group{background:#1F2A16;border-color:rgba(231,237,182,.18)}
+html[data-theme="dark"] body[data-page="home"] .stage-group h3{color:#E7EDB6}
+html[data-theme="dark"] body[data-page="home"] .stage-group .stage-grades li{background:rgba(198,209,34,.12);border-color:rgba(198,209,34,.30)}
+html[data-theme="dark"] body[data-page="home"] .stage-group .stage-grades li b{color:#F2F5DF}
+html[data-theme="dark"] body[data-page="home"] .stage-group .stage-grades li span{color:#C6D122}
+html[data-theme="dark"] .bio-fig{background:#1F2A16;border-color:rgba(231,237,182,.18)}
+html[data-theme="dark"] .bio-fig__name{color:#F2F5DF}
+html[data-theme="dark"] .bio-fig__hint{color:#CFD9B4}
+html[data-theme="dark"] .bio-lightbox__box{background:#1F2A16}
+html[data-theme="dark"] .bio-lightbox h4{color:#E7EDB6}
+html[data-theme="dark"] .bio-lightbox ol li{color:#E7EDB6}
