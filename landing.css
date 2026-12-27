@@ -1564,7 +1564,7 @@ html[data-theme="dark"] body[data-page="home"] .method-board figcaption{backgrou
 /* ---------- الهيدر على الموبايل: صف واحد مرتّب ---------- */
 @media(max-width:600px){
   body[data-page="home"] .site-header{gap:9px;padding-inline:14px}
-  body[data-page="home"] .brand--lockup{flex-direction:row-reverse;gap:7px;min-width:0}
+  body[data-page="home"] .brand--lockup{flex-direction:row;gap:8px;min-width:0}
   body[data-page="home"] .brand--lockup .brand-photo{width:32px!important;height:32px!important;flex:0 0 32px!important;margin:0}
   body[data-page="home"] .brand-text{align-items:flex-start}
   body[data-page="home"] .brand-name{font-size:14px;line-height:1.2;white-space:nowrap}
