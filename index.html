@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Outfit:wght@300;500;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=20261227e">
-<link rel="stylesheet" href="landing.css?v=20261228k">
+<link rel="stylesheet" href="landing.css?v=20261228n">
 <link rel="stylesheet" href="olive.css?v=20261228d">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/logo-180.png?v=20261228f"><link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png?v=20261228f"><link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=20261228f"><link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png?v=20261228f">
@@ -248,7 +248,8 @@ html[data-theme="dark"] body[data-page="home"] .brand--footer .brand-name{
   <div class="living-bg" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
   <div class="container hero-stage-wrap">
     <div class="hero-stage" id="hero-stage" hidden>
-      <img class="hero-stage__poster" alt="" decoding="async">
+      <img class="hero-stage__poster" alt="موديل القلب ثلاثي الأبعاد" decoding="async">
+      <iframe class="hero-stage__embed" title="موديل القلب ثلاثي الأبعاد — Sketchfab" data-src="https://sketchfab.com/models/3f8072336ce94d18b3d0d055a1ece089/embed?autostart=1&amp;autospin=0&amp;ui_theme=dark&amp;ui_infos=0&amp;ui_stop=0&amp;ui_controls=1&amp;ui_annotations=0" loading="lazy" allow="autoplay; fullscreen; xr-spatial-tracking" allowfullscreen></iframe>
       <video class="hero-stage__video" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
     </div>
   </div>
@@ -441,8 +442,7 @@ html[data-theme="dark"] body[data-page="home"] .brand--footer .brand-name{
           <h3>المرحلة الثانوية</h3>
           <ul class="stage-grades">
             <li><b>أولى ثانوي</b><span>العلوم المتكاملة</span></li>
-            <li><b>ثانية ثانوي</b><span>الأحياء</span></li>
-            <li><b>ثالثة ثانوي</b><span>الأحياء</span></li>
+            <li><b>تالتة ثانوي</b><span>الأحياء</span></li>
           </ul>
         </section>
         <section class="stage-group" data-reveal>
@@ -904,6 +904,46 @@ window.SAWY_STILLS = {
   ov.addEventListener("click", function(e){ if(e.target===ov) close(); });
   ov.querySelector(".bio-lightbox__x").addEventListener("click", close);
   document.addEventListener("keydown", function(e){ if(e.key==="Escape"&&!ov.hidden) close(); });
+})();
+</script>
+<script>
+(function(){
+  var stage=document.getElementById("hero-stage");
+  if(!stage) return;
+  var frame=stage.querySelector(".hero-stage__embed");
+  if(!frame) return;
+  var loaded=false, timer=null;
+  function live(){
+    if(loaded) return; loaded=true;
+    var src=frame.getAttribute("data-src");
+    if(!src) return;
+    frame.addEventListener("load", function(){ stage.classList.add("is-live"); }, {once:true});
+    frame.src=src;
+  }
+  stage.addEventListener("click", live);
+  stage.addEventListener("touchstart", live, {passive:true});
+  function auto(){
+    var c=navigator.connection||{};
+    if(c.saveData) return;
+    var t=String(c.effectiveType||"").toLowerCase();
+    if(t && t!=="4g" && t!=="5g" && t!=="wifi" && t!=="ethernet") return;
+    if(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    live();
+  }
+  function onScroll(){
+    var r=stage.getBoundingClientRect();
+    if(r.top < window.innerHeight*1.2 && r.bottom > -80){ window.removeEventListener("scroll", onScroll); auto(); }
+  }
+  function schedule(){
+    if(timer) return;
+    timer=setTimeout(function(){
+      var r=stage.getBoundingClientRect();
+      if(r.top < window.innerHeight*1.2 && r.bottom > -80) auto();
+      else window.addEventListener("scroll", onScroll, {passive:true});
+    }, 2200);
+  }
+  if(document.readyState==="complete") schedule();
+  else window.addEventListener("load", schedule, {once:true});
 })();
 </script>
 </body>
