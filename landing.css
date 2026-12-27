@@ -1536,3 +1536,10 @@ html[data-theme="dark"] .bio-fig__hint{color:#CFD9B4}
 html[data-theme="dark"] .bio-lightbox__box{background:#1F2A16}
 html[data-theme="dark"] .bio-lightbox h4{color:#E7EDB6}
 html[data-theme="dark"] .bio-lightbox ol li{color:#E7EDB6}
+
+/* ---------- صورة السبورة في قسم الطريقة ---------- */
+body[data-page="home"] .method-board{margin:22px 0 0;border-radius:18px;overflow:hidden;background:#fff;border:1px solid var(--hair);box-shadow:0 24px 40px -30px rgba(32,21,16,.85)}
+body[data-page="home"] .method-board img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+body[data-page="home"] .method-board figcaption{padding:10px 14px;font-size:11.5px;font-weight:700;color:#4A553D;line-height:1.8;background:#fff}
+html[data-theme="dark"] body[data-page="home"] .method-board{background:#1F2A16;border-color:rgba(231,237,182,.18)}
+html[data-theme="dark"] body[data-page="home"] .method-board figcaption{background:#1F2A16;color:#CFD9B4}
