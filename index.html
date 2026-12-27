@@ -318,13 +318,12 @@ html[data-theme="dark"] body[data-page="home"] .brand--footer .brand-name{
         <div>
           <span class="bio-eyebrow"><i></i>موديل 3D · تفاعلي</span>
           <h3>جسم الإنسان: دوس على المنطقة</h3>
-          <p>كل لمسة بتقلّب المنطقة: جلد ← عضلات ← عظام. اسحب بإيدك تلف الموديل، وبصباعين تقرّب.</p>
+          <p>اختار الطبقة: عظام لوحدها، أو عضلات لوحدها. كل طبقة بتتعرض نضيفة من غير خلط. دوس على أي منطقة تعرف اسمها، واسحب بإيدك تلف الموديل.</p>
         </div>
       </div>
       <div class="bio-tools" role="group" aria-label="طبقات الجسم">
-        <button class="bio-tab" type="button" data-bio-set="skin" data-target="#bio-body">الجلد</button>
         <button class="bio-tab" type="button" data-bio-set="muscle" data-target="#bio-body">العضلات</button>
-        <button class="bio-tab" type="button" data-bio-set="bone" data-target="#bio-body">العظام</button>
+        <button class="bio-tab is-on" type="button" data-bio-set="bone" data-target="#bio-body">العظام</button>
         <button class="bio-tab is-on" type="button" data-bio-labels-toggle="#bio-body" aria-pressed="true">الأسماء</button>
       </div>
       <div class="bio-stage" id="bio-body" data-bio3d="body" data-readout="#bio-ro-body">
@@ -338,7 +337,7 @@ html[data-theme="dark"] body[data-page="home"] .brand--footer .brand-name{
         <div class="bio-readout__cell" data-ro="muscle"><small>العضلات</small><b>—</b></div>
         <div class="bio-readout__cell" data-ro="bone"><small>العظام</small><b>—</b></div>
       </div>
-      <p class="bio-stage__note">منطقة الرأس بتظهر بشكل خارجي مبسّط: مفيش عضلات للرأس في مجموعة البيانات المفتوحة، فمش بنخترعها.</p>
+      <p class="bio-stage__note">كل طبقة بتتعرض لوحدها. الرأس شكل مبسّط لأن جمجمة البيانات مقطّعة لأجزاء مش متصلة، ومفيش عضلات للرأس في البيانات. الكف والقدم بيتعرضوا عظم في الطبقتين لأن مفيش عضلات كفاية عليهم.</p>
     </div>
 
     <!-- 3) الخلية والـDNA والقلب -->

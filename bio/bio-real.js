@@ -17,7 +17,7 @@ export async function loadGLB(url) {
 }
 
 export const REGIONS = {
-  head:     { ar: 'الرأس',   muscle: null,                        bone: null },
+  head:     { ar: 'الرأس',   muscle: null,                        bone: 'عظام الجمجمة' },
   neck:     { ar: 'الرقبة',  muscle: 'العضلة القصية الترقوية الحلمية', bone: 'فقرات العنق' },
   chest:    { ar: 'الصدر',   muscle: 'العضلة الصدرية الكبرى',      bone: 'القص والأضلاع' },
   abdomen:  { ar: 'البطن',   muscle: 'العضلة المائلة الخارجية',    bone: 'فقرات القطن' },
@@ -102,6 +102,7 @@ export function makeBody(T0, gltfPromise, metaPromise) {
         ['muscle', 'bone'].forEach((layer) => {
           const lg = new T.Group();
           lg.visible = layer === 'muscle';
+          /* جمجمة البيانات مقطّعة لأجزاء مش متصلة، فمش بنعرضها: الرأس شكل مبسّط في كل الطبقات */
           if (id === 'head') return;
           (b[layer] || []).forEach((mesh) => {
             const m = new T.Mesh(mesh.geometry, mats[layer]);
@@ -148,12 +149,18 @@ export function makeBody(T0, gltfPromise, metaPromise) {
         const r = REGIONS[id];
         parts[id] = {
           id, label: r.ar, muscleName: r.muscle, boneName: r.bone,
-          layer: objs.skin ? 'skin' : (objs.muscle ? 'muscle' : 'bone'),
+          layer: objs.bone ? 'bone' : (objs.muscle ? 'muscle' : 'skin'),
           objs: { skin: objs.skin || null, muscle: objs.muscle || null, bone: objs.bone || null },
           layerOrder: objs.skin ? ['skin'] : (objs.muscle && objs.bone ? ['muscle', 'bone'] : [objs.muscle ? 'muscle' : 'bone'])
         };
-        Object.keys(objs).forEach((k) => { objs[k].visible = (k === parts[id].layer) || k === 'bone'; });
-        parts[id].keepBone = true;
+        Object.keys(objs).forEach((k) => { objs[k].visible = (k === parts[id].layer); });
+        /* المنطقة اللي مفيهاش عضلات كفاية (الكف والقدم) بتتعرض عظم في طبقة العضلات */
+        const mB = bb[id] && bb[id].hasM ? bb[id].muscle.getSize(new T.Vector3()) : null;
+        const bB = bb[id] && bb[id].hasB ? bb[id].bone.getSize(new T.Vector3()) : null;
+        const mV = mB ? mB.x * mB.y * mB.z : 0;
+        const bV = bB ? bB.x * bB.y * bB.z : 0;
+        parts[id].muscleThin = !mV || (bV && mV < bV * 0.35);
+        parts[id].keepBone = false;
         const a = meta[id];
         if (a) model.labels.push({ p: [0, (a.min[1] + a.max[1]) / 2, 0], n: [0, 0, 1], text: r.ar, part: id, _y: (a.min[1] + a.max[1]) / 2 });
       });
@@ -165,7 +172,8 @@ export function makeBody(T0, gltfPromise, metaPromise) {
         m.scale.set(ts.x * 0.46, ts.y * 0.62, ts.z * 0.42);
         m.position.set(tc.x, tc.y - ts.y * 0.02, tc.z - ts.z * 0.06);
         m.userData.part = 'abdomen';
-        group.add(m);
+        if (parts.abdomen && parts.abdomen.objs.muscle) parts.abdomen.objs.muscle.add(m);
+        else group.add(m);
       }
       const nb2 = unionB(['neck'], 'M');
       if (nb2) {
@@ -174,8 +182,31 @@ export function makeBody(T0, gltfPromise, metaPromise) {
         m.scale.set(ns.x * 0.27, ns.y * 1.15, ns.z * 0.29);
         m.position.set(nc.x, nc.y + ns.y * 0.12, nc.z);
         m.userData.part = 'neck';
-        group.add(m);
+        if (parts.neck && parts.neck.objs.muscle) parts.neck.objs.muscle.add(m);
+        else group.add(m);
       }
+      /* تكبير بسيط لكل شريحة عضلية حوالين مركزها: الأشرطة الرقيقة بتبقى كتلة من غير ما تخرج عن شكلها */
+      Object.keys(parts).forEach((id) => {
+        const p = parts[id];
+        if (!p.objs.muscle) return;
+        const extra = [];
+        p.objs.muscle.children.forEach((mm) => {
+          if (mm.userData.fill) return;
+          if (mm.scale.x !== 1 || mm.scale.y !== 1 || mm.scale.z !== 1) return;
+          const g = mm.geometry;
+          if (!g.boundingBox) g.computeBoundingBox();
+          const c = g.boundingBox.getCenter(new T.Vector3());
+          const s = 1.16;
+          const cl = new T.Mesh(g, mats.belly);
+          cl.scale.setScalar(s);
+          cl.position.set(c.x * (1 - s), c.y * (1 - s), c.z * (1 - s));
+          cl.userData.part = id;
+          cl.userData.fill = true;
+          extra.push(cl);
+        });
+        extra.forEach((c) => p.objs.muscle.add(c));
+      });
+
       /* ظل تلامس ناعم تحت القدمين بدل ظل حقيقي (تكلفته على الموبايل مش مستحقة) */
       const fb = unionB(['foot'], 'B');
       if (fb) {

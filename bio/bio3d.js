@@ -245,12 +245,14 @@ class Viewer {
   }
 
   cycle(id) {
+    /* اللمس بيعلّم المنطقة ويقرا اسمها بس — الطبقة بتتغيّر من الأزرار فوق */
     const p = this.parts[id];
-    const order = (p.layerOrder && p.layerOrder.length ? p.layerOrder : ['skin', 'muscle', 'bone'])
-      .filter((k) => p.objs[k]);
-    if (!order.length) return;
-    const next = order[(order.indexOf(p.layer) + 1) % order.length];
-    this.setLayer(id, next);
+    if (!p) return;
+    this.activeId = id;
+    this.dirty = true;
+    if (this.root.closest('.bio-stage')) this.root.closest('.bio-stage').classList.add('is-touched');
+    if (this.readout) updateReadout(this.readout, p, this.kind);
+    this.labels.forEach((l) => l.el.classList.toggle('is-hot', l.part === id));
   }
 
   setLayer(id, layer) {
@@ -270,7 +272,20 @@ class Viewer {
   }
 
   setAllLayers(layer) {
-    Object.keys(this.parts).forEach((id) => this.setLayer(id, layer));
+    /* طبقة واحدة نضيفة في المرة: عظام، أو عضلات، أو جلد — مفيش خلط */
+    this.mode = layer;
+    Object.keys(this.parts).forEach((id) => {
+      const p = this.parts[id];
+      let want = layer;
+      /* في طبقة العضلات: المنطقة اللي مفيهاش عضلات بتعرض عظمها بدل فراغ */
+      if (layer === 'muscle' && p.muscleThin && p.objs.bone) want = 'bone';
+      if (!p.objs[want]) want = p.objs.bone ? 'bone' : (p.objs.muscle ? 'muscle' : 'skin');
+      p.layer = want;
+      for (const k of ['skin', 'muscle', 'bone']) {
+        if (p.objs[k]) p.objs[k].visible = (k === want);
+      }
+    });
+    this.dirty = true;
   }
 
   loop() {
