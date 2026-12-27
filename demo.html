@@ -8,7 +8,7 @@
 <meta name="robots" content="noindex,follow">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=20261228e">
-<link rel="icon" type="image/svg+xml" href="assets/logo-tile.svg?v=20261228g">
+<link rel="icon" type="image/svg+xml" href="assets/logo-tile.svg?v=20261228f">
 <meta name="theme-color" content="#466732">
 <style>
   body.demo-page{background:#F1F3E6;margin:0;font-family:'Cairo',sans-serif;color:#141A0E}
@@ -81,6 +81,16 @@
     .panel td:first-child{font-weight:900;font-size:12px;color:#141A0E}
     .panel td:not(:first-child){color:#5F6D4E;font-size:10.5px}
   }
+  .demo-books{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .demo-books figure{margin:0;background:#fff;border:1px solid #E7EDB6;border-radius:12px;padding:4px}
+  .demo-books .box{display:block;aspect-ratio:4/5;border-radius:9px;overflow:hidden;background:#F1F3E6}
+  .demo-books img{display:block;width:100%;height:100%;object-fit:contain}
+  .demo-vids{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:9px}
+  .demo-vids video{display:block;width:100%;aspect-ratio:9/16;height:auto;object-fit:cover;border-radius:12px;background:#0F1409}
+  @media(min-width:700px){
+    .demo-books{grid-template-columns:repeat(4,minmax(0,1fr))}
+    .demo-vids{grid-template-columns:repeat(4,minmax(0,1fr))}
+  }
 </style>
 </head>
 <body class="demo-page">
@@ -100,7 +110,7 @@
 
 <div class="demo-wrap">
   <nav class="demo-jump" aria-label="الواجهات">
-    <a href="#ui-student">واجهة الطالب</a><a href="#ui-teacher">واجهة المدرس</a><a href="#ui-parent">واجهة ولي الأمر</a><a href="#ui-secretary">واجهة السكرتارية</a>
+    <a href="#ui-student">واجهة الطالب</a><a href="#ui-teacher">واجهة المدرس</a><a href="#ui-parent">واجهة ولي الأمر</a><a href="#ui-secretary">واجهة السكرتارية</a><a href="#ui-books">الكتب</a>
   </nav>
 
   <article class="demo-screen" id="ui-student">
@@ -427,6 +437,22 @@
         <tr><td>والد مريم سيد</td><td>مريم سيد</td><td>20 ديسمبر</td><td><span class="pill pill--ok">اتقفل</span></td></tr>
         </table></div>
       </section>
+      </div>
+    </div>
+  </article>
+
+  <article class="demo-screen" id="ui-books">
+    <div class="demo-screen__bar">
+      <span class="demo-screen__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+      <b>قسم الكتب</b>
+      <span class="ro">قراءة فقط</span>
+    </div>
+    <div class="demo-app">
+      <div class="demo-app__body">
+        <div class="panel"><h2>الكتب</h2>
+          <div class="demo-books"><figure><span class="box"><img src="assets/books/cover-1.jpg" alt="غلاف كتاب — القلب والرئتين" width="900" height="625" loading="lazy"></span></figure><figure><span class="box"><img src="assets/books/cover-2.jpg" alt="غلاف كتاب — القلب والرئتين" width="720" height="900" loading="lazy"></span></figure><figure><span class="box"><img src="assets/books/cover-3.jpg" alt="غلاف كتاب — الخلية و DNA" width="720" height="900" loading="lazy"></span></figure><figure><span class="box"><img src="assets/books/cover-4.jpg" alt="غلاف كتاب — الجمجمة والكبسولة" width="720" height="900" loading="lazy"></span></figure></div>
+          <div class="demo-vids"><video src="assets/books/v-1.mp4" poster="assets/books/v-1-poster.jpg" controls loop muted playsinline preload="none" aria-label="فيديو الكتاب 1"></video><video src="assets/books/v-2.mp4" poster="assets/books/v-2-poster.jpg" controls loop muted playsinline preload="none" aria-label="فيديو الكتاب 2"></video><video src="assets/books/v-3.mp4" poster="assets/books/v-3-poster.jpg" controls loop muted playsinline preload="none" aria-label="فيديو الكتاب 3"></video><video src="assets/books/v-4.mp4" poster="assets/books/v-4-poster.jpg" controls loop muted playsinline preload="none" aria-label="فيديو الكتاب 4"></video></div>
+        </div>
       </div>
     </div>
   </article>

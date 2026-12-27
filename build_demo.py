@@ -292,6 +292,16 @@ CSS = """  body.demo-page{background:#F1F3E6;margin:0;font-family:'Cairo',sans-s
     .panel td{border:0;padding:1px 0;font-size:11px;color:#2B3520}
     .panel td:first-child{font-weight:900;font-size:12px;color:#141A0E}
     .panel td:not(:first-child){color:#5F6D4E;font-size:10.5px}
+  }
+  .demo-books{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .demo-books figure{margin:0;background:#fff;border:1px solid #E7EDB6;border-radius:12px;padding:4px}
+  .demo-books .box{display:block;aspect-ratio:4/5;border-radius:9px;overflow:hidden;background:#F1F3E6}
+  .demo-books img{display:block;width:100%;height:100%;object-fit:contain}
+  .demo-vids{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:9px}
+  .demo-vids video{display:block;width:100%;aspect-ratio:9/16;height:auto;object-fit:cover;border-radius:12px;background:#0F1409}
+  @media(min-width:700px){
+    .demo-books{grid-template-columns:repeat(4,minmax(0,1fr))}
+    .demo-vids{grid-template-columns:repeat(4,minmax(0,1fr))}
   }"""
 
 screens = []
@@ -320,6 +330,36 @@ for role in ROLES:
   </article>""")
 
 jump = ''.join(f'<a href="#ui-{r["key"]}">{esc(r["title"])}</a>' for r in ROLES)
+
+covers = [('cover-1.jpg','غلاف كتاب — القلب والرئتين','900','625'),
+          ('cover-2.jpg','غلاف كتاب — القلب والرئتين','720','900'),
+          ('cover-3.jpg','غلاف كتاب — الخلية و DNA','720','900'),
+          ('cover-4.jpg','غلاف كتاب — الجمجمة والكبسولة','720','900')]
+books_html = '<div class="demo-books">' + ''.join(
+    f'<figure><span class="box"><img src="assets/books/{f}" alt="{esc(a)}" width="{w}" height="{h}" loading="lazy"></span></figure>'
+    for f, a, w, h in covers) + '</div>'
+vids_html = '<div class="demo-vids">' + ''.join(
+    f'<video src="assets/books/v-{i}.mp4" poster="assets/books/v-{i}-poster.jpg" controls loop muted playsinline preload="none" aria-label="فيديو الكتاب {i}"></video>'
+    for i in range(1, 5)) + '</div>'
+
+books_screen = f"""  <article class="demo-screen" id="ui-books">
+    <div class="demo-screen__bar">
+      <span class="demo-screen__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+      <b>قسم الكتب</b>
+      <span class="ro">قراءة فقط</span>
+    </div>
+    <div class="demo-app">
+      <div class="demo-app__body">
+        <div class="panel"><h2>الكتب</h2>
+          {books_html}
+          {vids_html}
+        </div>
+      </div>
+    </div>
+  </article>"""
+
+jump = jump + '<a href="#ui-books">الكتب</a>'
+
 
 doc = f"""<!doctype html>
 <html lang="ar" dir="rtl">
@@ -358,6 +398,8 @@ doc = f"""<!doctype html>
   </nav>
 
 {chr(10).join(screens)}
+
+{books_screen}
 
   <p class="demo-foot">الأسماء والأرقام هنا وهمية للعرض بس.<br>لو حابب تعرف المنصة بجد: <a href="register.html">سجّل حساب</a> أو <a href="index.html">ارجع للصفحة الرئيسية</a>.</p>
 </div>

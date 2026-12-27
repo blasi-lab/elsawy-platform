@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Outfit:wght@300;500;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=20261228e">
-<link rel="stylesheet" href="landing.css?v=20261228y">
+<link rel="stylesheet" href="landing.css?v=20261228z">
 <link rel="stylesheet" href="olive.css?v=20261228e">
 <link rel="stylesheet" href="lab.css?v=20261228a">
 <link rel="manifest" href="manifest.webmanifest">
@@ -212,6 +212,7 @@ html[data-theme="dark"] body[data-page="home"] .brand--footer .brand-name{
     <a href="#how">إزاي بتمشي</a>
     <a href="#features">المميزات</a>
     <a href="#groups">المجموعات</a>
+    <a href="#books">الكتب</a>
   </nav>
   <div class="header-actions">
     <a class="btn btn-ghost" id="login-open" href="login.html" aria-expanded="false" aria-controls="login-panel">دخول</a>
@@ -719,6 +720,31 @@ html[data-theme="dark"] body[data-page="home"] .brand--footer .brand-name{
     </div>
   </section>
 
+  <!-- ============ BOOKS ============ -->
+  <section id="books" class="section books-section">
+    <div class="amb" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="container">
+      <div class="section-heading" data-reveal>
+        <span class="eyebrow">الإصدارات</span>
+        <h2>الكتب</h2>
+        <p>أغلفة كتب مستر محمد الصاوي، والفيديوهات الترويجية ليها.</p>
+        <span class="divider" aria-hidden="true"></span>
+      </div>
+      <div class="books-grid" data-reveal>
+        <figure class="book-cover"><span class="book-cover__box"><img src="assets/books/cover-1.jpg" alt="غلاف كتاب — القلب والرئتين" width="900" height="625" loading="lazy" decoding="async"></span></figure>
+        <figure class="book-cover"><span class="book-cover__box"><img src="assets/books/cover-2.jpg" alt="غلاف كتاب — القلب والرئتين" width="720" height="900" loading="lazy" decoding="async"></span></figure>
+        <figure class="book-cover"><span class="book-cover__box"><img src="assets/books/cover-3.jpg" alt="غلاف كتاب — الخلية و DNA" width="720" height="900" loading="lazy" decoding="async"></span></figure>
+        <figure class="book-cover"><span class="book-cover__box"><img src="assets/books/cover-4.jpg" alt="غلاف كتاب — الجمجمة والكبسولة" width="720" height="900" loading="lazy" decoding="async"></span></figure>
+      </div>
+      <div class="books-videos" data-reveal>
+        <figure class="book-video"><video src="assets/books/v-1.mp4" poster="assets/books/v-1-poster.jpg" controls loop muted playsinline preload="none" aria-label="فيديو الكتاب الأول"></video></figure>
+        <figure class="book-video"><video src="assets/books/v-2.mp4" poster="assets/books/v-2-poster.jpg" controls loop muted playsinline preload="none" aria-label="فيديو الكتاب الثاني"></video></figure>
+        <figure class="book-video"><video src="assets/books/v-3.mp4" poster="assets/books/v-3-poster.jpg" controls loop muted playsinline preload="none" aria-label="فيديو الكتاب الثالث"></video></figure>
+        <figure class="book-video"><video src="assets/books/v-4.mp4" poster="assets/books/v-4-poster.jpg" controls loop muted playsinline preload="none" aria-label="فيديو الكتاب الرابع"></video></figure>
+      </div>
+    </div>
+  </section>
+
   <!-- ============ CTA ============ -->
   <section class="cta-section">
     <div class="container cta-inner" data-reveal>
@@ -753,6 +779,7 @@ html[data-theme="dark"] body[data-page="home"] .brand--footer .brand-name{
       <a href="login.html">تسجيل الدخول</a>
       <a href="register.html">حساب جديد</a>
       <a href="#groups">المجموعات</a>
+      <a href="#books">الكتب</a>
       <a href="credits.html">مصادر الصور</a>
     </nav>
     <span class="footer-legal">© <span id="year"></span> جميع الحقوق محفوظة</span>
