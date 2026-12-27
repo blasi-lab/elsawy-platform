@@ -571,3 +571,26 @@
   .bio-fig figcaption{padding:0;text-align:start}
   .bio-fig figcaption b{font-size:14px}
 }
+
+/* ---------- كروت الرسومات: زرار بصورة واسم كامل ---------- */
+.bio-fig{display:grid;grid-template-columns:1fr;gap:0;padding:10px;text-align:center;cursor:pointer;font:inherit;color:inherit;border:1px solid rgba(28,36,19,.08);background:var(--bio-paper);border-radius:14px;box-shadow:0 16px 34px -22px rgba(0,0,0,.6)}
+.bio-fig img{width:100%;height:auto;max-height:150px;object-fit:contain;background:#fff;border-radius:10px}
+.bio-fig__name{display:block;margin-top:8px;font-size:13.5px;font-weight:900;color:#141A0E}
+.bio-fig__hint{display:block;margin-top:2px;font-size:10.5px;font-weight:700;color:#5F6D4E}
+@media(max-width:600px){
+  .bio-figs{grid-template-columns:1fr;gap:8px}
+  .bio-fig{grid-template-columns:72px minmax(0,1fr);align-items:center;gap:12px;padding:8px 12px;text-align:start;border-radius:12px}
+  .bio-fig img{width:72px;height:72px;max-height:none;object-fit:contain}
+  .bio-fig__name{margin-top:0;font-size:14px}
+}
+
+/* ---------- الرسم المكبّر بالأسماء ---------- */
+.bio-lightbox{position:fixed;inset:0;z-index:80;background:rgba(12,16,8,.78);display:flex;align-items:center;justify-content:center;padding:16px}
+.bio-lightbox[hidden]{display:none}
+.bio-lightbox__box{background:#fff;border-radius:18px;padding:14px;width:min(560px,100%);max-height:88vh;overflow:auto;position:relative}
+.bio-lightbox__x{position:absolute;inset-inline-end:10px;top:10px;width:32px;height:32px;border-radius:50%;border:0;background:#F0F2E4;color:#1C2413;font-size:18px;font-weight:900;cursor:pointer}
+.bio-lightbox img{display:block;width:100%;height:auto;border-radius:12px;background:#fff}
+.bio-lightbox h4{margin:12px 0 6px;font-size:16px;font-weight:900;color:#141A0E}
+.bio-lightbox ol{margin:0;padding:0;list-style:none;display:grid;gap:5px}
+.bio-lightbox ol li{font-size:12.5px;color:#2B3520;display:flex;gap:8px;align-items:baseline}
+.bio-lightbox ol li b{color:#C0563F;font-size:11px;min-width:16px}

@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Outfit:wght@300;500;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=20261227e">
-<link rel="stylesheet" href="landing.css?v=20261228j">
+<link rel="stylesheet" href="landing.css?v=20261228k">
 <link rel="stylesheet" href="olive.css?v=20261228d">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/logo-180.png?v=20261228f"><link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png?v=20261228f"><link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=20261228f"><link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png?v=20261228f">
@@ -297,7 +297,7 @@ html[data-theme="dark"] body[data-page="home"] .brand--footer .brand-name{
      الملفات كلها في bio/ و assets/bio/ — مفيش أي تعديل على app.js.
      ================================================================== -->
 <section id="bio-lab" aria-labelledby="bio-title">
-  <link rel="stylesheet" href="bio/bio.css?v=20261228j">
+  <link rel="stylesheet" href="bio/bio.css?v=20261228k">
   <div class="bio-wrap">
 
     <!-- 1) البوستر -->
@@ -357,23 +357,23 @@ html[data-theme="dark"] body[data-page="home"] .brand--footer .brand-name{
         </div>
       </div>
       <div class="bio-figs">
-
-        <figure class="bio-fig">
-          <img src="bio/svg-cell.svg?v=1" alt="رسم تخطيطي للخلية الحيوانية بأجزائها المرقّمة" width="400" height="380" loading="lazy" decoding="async">
-          <figcaption><b>الخلية الحيوانية</b></figcaption>
-        </figure>
-
-        <figure class="bio-fig">
-          <img src="bio/svg-dna.svg?v=1" alt="رسم تخطيطي لجزئ DNA حلزوني مزدوج" width="400" height="380" loading="lazy" decoding="async">
-          <figcaption><b>جزئ الـDNA</b></figcaption>
-        </figure>
-
-        <figure class="bio-fig">
-          <img src="bio/svg-heart.svg?v=1" alt="رسم تخطيطي للقلب بحجراته والأوعية الداخلة والخارجة" width="400" height="380" loading="lazy" decoding="async">
-          <figcaption><b>القلب</b></figcaption>
-        </figure>
-
+        <button class="bio-fig" type="button" data-title="الخلية الحيوانية" data-img="bio/svg-cell.svg?v=2" data-key="الغشاء البلازمي|السيتوبلازم|النواة|النوية|الميتوكوندريا|الشبكة الإندوبلازمية الخشنة|الشبكة الإندوبلازمية الملساء|جهاز جولجي|الليزوسومات|الريبوسومات|المريكزات">
+          <img src="bio/svg-cell.svg?v=2" alt="رسم تخطيطي: الخلية الحيوانية" width="400" height="380" loading="lazy" decoding="async">
+          <span class="bio-fig__name">الخلية الحيوانية</span>
+          <span class="bio-fig__hint">دوس تشوف الرسم بالأسماء</span>
+        </button>
+        <button class="bio-fig" type="button" data-title="جزئ الـDNA" data-img="bio/svg-dna.svg?v=2" data-key="سلسلة السكر والفوسفات|قاعدة نيتروجينية|رابطة هيدروجينية|الحلزون المزدوج">
+          <img src="bio/svg-dna.svg?v=2" alt="رسم تخطيطي: جزئ الـDNA" width="400" height="380" loading="lazy" decoding="async">
+          <span class="bio-fig__name">جزئ الـDNA</span>
+          <span class="bio-fig__hint">دوس تشوف الرسم بالأسماء</span>
+        </button>
+        <button class="bio-fig" type="button" data-title="القلب" data-img="bio/svg-heart.svg?v=2" data-key="الأذين الأيمن|الأذين الأيسر|البطين الأيمن|البطين الأيسر|الأورطى (الأبهر)|الشريان الرئوي|الوريد الأجوف العلوي|الوريد الأجوف السفلي|الأوردة الرئوية|الحاجز بين البطينين">
+          <img src="bio/svg-heart.svg?v=2" alt="رسم تخطيطي: القلب" width="400" height="380" loading="lazy" decoding="async">
+          <span class="bio-fig__name">القلب</span>
+          <span class="bio-fig__hint">دوس تشوف الرسم بالأسماء</span>
+        </button>
       </div>
+
     </div>
 
     <!-- 5) الجاليري -->
@@ -436,41 +436,24 @@ html[data-theme="dark"] body[data-page="home"] .brand--footer .brand-name{
         </div>
         <p>لكل مرحلة منهجها وملزمتها وامتحاناتها، والشرح مبني على اللي الطالب بيدرسه فعلًا.</p>
       </div>
-      <ol class="stage-list">
-        <li class="stage-card" data-reveal>
-          <span class="stage-num">01</span>
-          <span class="stage-body">
-            <b>أولى ثانوي</b>
-            <small>العلوم المتكاملة</small>
-          </span>
-        </li>
-        <li class="stage-card" data-reveal>
-          <span class="stage-num">02</span>
-          <span class="stage-body">
-            <b>تانية ثانوي</b>
-            <small>الأحياء</small>
-          </span>
-        </li>
-        <li class="stage-card" data-reveal>
-          <span class="stage-num">03</span>
-          <span class="stage-body">
-            <b>تالتة ثانوي</b>
-            <small>الأحياء</small>
-          </span>
-        </li>
-        <li class="stage-card" data-reveal>
-          <span class="stage-num">04</span>
-          <span class="stage-body">
-            <b>المرحلة الإعدادية</b>
-            <small>العلوم</small>
-            <ul class="stage-grades">
-              <li>أولى إعدادي</li>
-              <li>تانية إعدادي</li>
-              <li>تالتة إعدادي</li>
-            </ul>
-          </span>
-        </li>
-      </ol>
+      <div class="stage-list stage-list--groups">
+        <section class="stage-group" data-reveal>
+          <h3>المرحلة الثانوية</h3>
+          <ul class="stage-grades">
+            <li><b>أولى ثانوي</b><span>العلوم المتكاملة</span></li>
+            <li><b>ثانية ثانوي</b><span>الأحياء</span></li>
+            <li><b>ثالثة ثانوي</b><span>الأحياء</span></li>
+          </ul>
+        </section>
+        <section class="stage-group" data-reveal>
+          <h3>المرحلة الإعدادية</h3>
+          <ul class="stage-grades">
+            <li><b>أولى إعدادي</b><span>العلوم</span></li>
+            <li><b>تانية إعدادي</b><span>العلوم</span></li>
+            <li><b>تالتة إعدادي</b><span>العلوم</span></li>
+          </ul>
+        </section>
+      </div>
       <p class="stages-note" data-reveal>
         اختار مرحلتك أثناء التسجيل، والمجموعات المتاحة فعليًا بتظهر في <a href="#groups">قسم المجموعات</a>.
       </p>
@@ -893,5 +876,35 @@ window.SAWY_STILLS = {
     });
   })();
   </script>
+<script>
+(function(){
+  var figs=document.querySelectorAll(".bio-fig");
+  if(!figs.length) return;
+  var ov=document.createElement("div");
+  ov.className="bio-lightbox"; ov.hidden=true;
+  ov.innerHTML='<div class="bio-lightbox__box"><button class="bio-lightbox__x" type="button" aria-label="قفل">×</button><img alt=""><h4></h4><ol></ol></div>';
+  document.body.appendChild(ov);
+  var img=ov.querySelector("img"), h=ov.querySelector("h4"), ol=ov.querySelector("ol");
+  function close(){ ov.hidden=true; document.body.style.overflow=""; }
+  function open(btn){
+    img.src=btn.getAttribute("data-img"); img.alt=btn.getAttribute("data-title");
+    h.textContent=btn.getAttribute("data-title");
+    ol.innerHTML="";
+    (btn.getAttribute("data-key")||"").split("|").forEach(function(n,i){
+      if(!n) return;
+      var li=document.createElement("li");
+      li.innerHTML='<b>'+(i+1)+'</b><span></span>';
+      li.querySelector("span").textContent=n;
+      ol.appendChild(li);
+    });
+    ov.hidden=false; document.body.style.overflow="hidden";
+    ov.querySelector(".bio-lightbox__x").focus();
+  }
+  Array.prototype.forEach.call(figs,function(b){ b.addEventListener("click", function(){ open(b); }); });
+  ov.addEventListener("click", function(e){ if(e.target===ov) close(); });
+  ov.querySelector(".bio-lightbox__x").addEventListener("click", close);
+  document.addEventListener("keydown", function(e){ if(e.key==="Escape"&&!ov.hidden) close(); });
+})();
+</script>
 </body>
 </html>
