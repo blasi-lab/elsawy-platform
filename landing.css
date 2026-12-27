@@ -1503,3 +1503,12 @@ body[data-page="home"] .hero-stage.is-live .hero-stage__embed{opacity:1;pointer-
 body[data-page="home"] .hero-stage.is-live .hero-stage__poster{opacity:0;transition:opacity .3s ease}
 body[data-page="home"] .hero-stage{cursor:pointer}
 body[data-page="home"] .hero-stage.is-live{cursor:default}
+
+/* أسماء الصفوف أكبر عشان تبان واضحة على الموبايل */
+body[data-page="home"] .stage-group .stage-grades li b{font-size:16px}
+body[data-page="home"] .stage-group .stage-grades li span{font-size:12px}
+@media(max-width:600px){
+  body[data-page="home"] .stage-group .stage-grades li{padding:8px 12px}
+  body[data-page="home"] .stage-group .stage-grades li b{font-size:16px;line-height:1.5}
+  body[data-page="home"] .stage-group .stage-grades li span{font-size:12.5px}
+}
