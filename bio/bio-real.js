@@ -74,6 +74,7 @@ export function makeBody(T0, gltfPromise, metaPromise, skullPromise) {
         skin: mat(T, COL.skin)
       };
       mats.bone.roughness = 0.45;
+      mats.bone.side = T.DoubleSide;
       mats.deep.roughness = 0.78;
       mats.belly.roughness = 0.74;
       mats.skin.roughness = 0.60;
@@ -112,14 +113,31 @@ export function makeBody(T0, gltfPromise, metaPromise, skullPromise) {
             /* شريحتان رفيعتان من البيانات بيعملوا «مقبض» فوق الكتف، مش بنعرضهم */
             if (nm === 'chest|muscles|FMA45874' || nm === 'chest|muscles|FMA45875') return;
             if (nm === 'chest|muscles|FMA34690' || nm === 'chest|muscles|FMA34691') return;
+            if (nm === 'upperarm|muscles|FMA37684' || nm === 'upperarm|muscles|FMA37685') return;
+            if (nm === 'upperarm|muscles|FMA37665' || nm === 'upperarm|muscles|FMA37666') return;
+            if (nm === 'upperarm|muscles|FMA37686' || nm === 'upperarm|muscles|FMA37687') return;
             const m = new T.Mesh(mesh.geometry, mats[layer]);
             /* شرائح العضد والصدر بتمد فوق خط الكتف كأطراف مدببة: بنقصّها عند خط الكتف */
             if (layer === 'muscle' && (id === 'upperarm' || id === 'chest')) {
               const g2 = mesh.geometry.clone();
+              g2.computeBoundingBox();
+              const bb2 = g2.boundingBox;
+              const cx2 = (bb2.min.x + bb2.max.x) / 2, cz2 = (bb2.min.z + bb2.max.z) / 2;
               const pa = g2.attributes.position;
               let cut = false;
               for (let i = 0; i < pa.count; i++) {
-                if (pa.getY(i) > 0.492) { pa.setY(i, 0.492); cut = true; }
+                const vy = pa.getY(i);
+                const yS = id === 'upperarm' ? 0.420 : 0.440;
+                const yC = id === 'upperarm' ? 0.462 : 0.478;
+                if (vy > yS) {
+                  /* بنضيّق الطرف اللي فوق خط الكتف بدل ما نقصّه بمسطرة: الطرف المدبب بيرجع لجوه */
+                  const t = Math.min(1, (vy - yS) / (0.534 - yS));
+                  const k = 1 - 0.95 * t;
+                  pa.setX(i, cx2 + (pa.getX(i) - cx2) * k);
+                  pa.setZ(i, cz2 + (pa.getZ(i) - cz2) * k);
+                  if (vy > yC) pa.setY(i, yC);
+                  cut = true;
+                }
               }
               if (cut) { pa.needsUpdate = true; g2.computeVertexNormals(); m.geometry = g2; }
             }
@@ -188,7 +206,8 @@ export function makeBody(T0, gltfPromise, metaPromise, skullPromise) {
           layerOrder: objs.skin ? ['skin'] : (objs.muscle && objs.bone ? ['muscle', 'bone'] : [objs.muscle ? 'muscle' : 'bone'])
         };
         /* الرأس: جمجمة في طبقة العظام، والشكل الناعم في طبقة العضلات */
-        if (id === 'head') parts[id].byLayer = { muscle: 'skin', bone: 'bone' };
+        /* الرأس: نفس الجمجمة الحقيقية في الطبقتين، مفيش رأس جلد */
+        if (id === 'head') parts[id].byLayer = { muscle: 'bone', bone: 'bone' };
         Object.keys(objs).forEach((k) => { objs[k].visible = (k === parts[id].layer); });
         /* المنطقة اللي مفيهاش عضلات كفاية (الكف والقدم) بتتعرض عظم في طبقة العضلات */
         const mB = bb[id] && bb[id].hasM ? bb[id].muscle.getSize(new T.Vector3()) : null;
@@ -216,10 +235,10 @@ export function makeBody(T0, gltfPromise, metaPromise, skullPromise) {
       if (nb2) {
         const ns = nb2.getSize(new T.Vector3()), nc = nb2.getCenter(new T.Vector3());
         const y0 = nb2.min.y - ns.y * 0.04;
-        const y1 = headM ? headM.botY + headM.hs.y * 0.05 : nb2.max.y + ns.y * 0.06;
+        const y1 = headM ? headM.botY + headM.hs.y * 0.20 : nb2.max.y + ns.y * 0.06;
         const h = Math.max(y1 - y0, 0.001);
-        const m = new T.Mesh(new T.CylinderGeometry(0.92, 1.06, 1, 32), mats.muscle);
-        m.scale.set(ns.x * 0.42, h, ns.z * 0.55);
+        const m = new T.Mesh(new T.CylinderGeometry(1.25, 1.06, 1, 32), mats.muscle);
+        m.scale.set(ns.x * 0.36, h, ns.z * 0.46);
         m.position.set(nc.x, y0 + h / 2, nc.z);
         m.userData.part = 'neck';
         if (parts.neck && parts.neck.objs.muscle) parts.neck.objs.muscle.add(m);
