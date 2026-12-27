@@ -37,6 +37,9 @@
     var poster = cfg[posterKey];
     if (!poster) return;                       // مفيش صورة: نسيب المكان مخفي
 
+    var hi = cfg[posterKey + "2x"];
+    if (hi) img.srcset = poster + " 1x, " + hi + " 2x";
+
     img.addEventListener("load", function () {
       stage.hidden = false;
       requestAnimationFrame(function () { stage.classList.add("is-on"); });

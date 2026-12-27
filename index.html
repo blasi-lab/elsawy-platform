@@ -246,12 +246,14 @@ html[data-theme="dark"] body[data-page="home"] .brand--footer .brand-name{
 
 <section class="brand-anim" aria-label="مقدمة المنصة">
   <div class="living-bg" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div class="container hero-stage-wrap">
+    <div class="hero-stage" id="hero-stage" hidden>
+      <img class="hero-stage__poster" alt="" decoding="async">
+      <video class="hero-stage__video" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+    </div>
+  </div>
   <div class="container brand-anim__grid brand-anim__grid--copy-only">
     <div class="brand-anim__copy">
-      <div class="hero-stage" id="hero-stage" hidden>
-        <img class="hero-stage__poster" alt="" decoding="async">
-        <video class="hero-stage__video" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
-      </div>
 <div class="hero-copy">
         <span class="hero-brand">
           <b>الصاوي</b>
@@ -755,6 +757,7 @@ html[data-theme="dark"] body[data-page="home"] .brand--footer .brand-name{
       <a href="login.html">تسجيل الدخول</a>
       <a href="register.html">حساب جديد</a>
       <a href="#groups">المجموعات</a>
+      <a href="credits.html">مصادر الصور</a>
     </nav>
     <span class="footer-legal">© <span id="year"></span> جميع الحقوق محفوظة</span>
   </div>
@@ -882,11 +885,15 @@ html[data-theme="dark"] body[data-page="home"] .brand--footer .brand-name{
    heroPoster / bioPoster : صورة ثابتة (webp) بتظهر أول حاجة.
    heroVideo / bioVideo   : نفس المقاس، بتبدل مكان الصورة لما تكون موجودة ومسموح تشتغل. */
 window.SAWY_STILLS = {
-  heroPoster: "", heroVideo: "",
-  bioPoster: "",  bioVideo: ""
+  heroPoster: "assets/stills/hero-poster-720.webp",
+  heroPoster2x: "",
+  heroVideo: "",
+  bioPoster: "assets/stills/lab-band-800.webp",
+  bioPoster2x: "assets/stills/lab-band-1600.webp",
+  bioVideo: ""
 };
 </script>
-<script src="stills.js?v=20261227a" defer></script>
+<script src="stills.js?v=20261227b" defer></script>
 <script src="assets/site-auth.js?v=20261225l" defer></script>
   <script>
   (function () {
