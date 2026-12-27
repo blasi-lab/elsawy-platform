@@ -45,9 +45,14 @@
   .demo-list li b{font-weight:900}
   html,body{max-width:100%;overflow-x:hidden}
   @media(max-width:600px){
-    .demo-panel table{font-size:10.5px}
-    .demo-panel th,.demo-panel td{padding:5px 3px}
     .demo-wrap{padding-top:12px}
+    .demo-panel table,.demo-panel tbody,.demo-panel tr,.demo-panel td{display:block;width:auto}
+    .demo-panel th{display:none}
+    .demo-panel tr{border-bottom:1px solid #EDEFDF;padding:8px 2px}
+    .demo-panel tr:first-child{display:none}
+    .demo-panel td{border:0;padding:1px 0;font-size:11.5px;color:#2B3520}
+    .demo-panel td:first-child{font-weight:900;font-size:12.5px;color:#141A0E}
+    .demo-panel td:not(:first-child){color:#5F6D4E;font-size:11px}
   }
   .demo-foot{text-align:center;font-size:11px;color:#5F6D4E;margin-top:18px;line-height:1.9}
   @media(min-width:640px){.metric-grid{grid-template-columns:repeat(4,1fr)}}
