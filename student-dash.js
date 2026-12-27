@@ -96,7 +96,7 @@ async function initStudent() {
   const pct = total ? Math.min(100, Math.round(done / total * 100)) : 0;
   if (pNum) pNum.textContent = total ? pct + "%" : "—";
   if (pBar) pBar.firstElementChild.style.width = pct + "%";
-  if (pNote) pNote.textContent = total ? `خلصت ${done} حصة من ${total} في خطة مجموعتك` : "خطة حصص مجموعتك لسه مااتحطتش. أول ما الدكتور يضيف الحصص، شريط التقدم هيشتغل.";
+  if (pNote) pNote.textContent = total ? `خلصت ${done} حصة من ${total} في خطة مجموعتك` : "خطة حصص مجموعتك لسه مااتحطتش. أول ما الأستاذ يضيف الحصص، شريط التقدم هيشتغل.";
   if (lastBox) {
     const last = doneSessions[doneSessions.length - 1];
     lastBox.innerHTML = last
@@ -120,7 +120,7 @@ async function initStudent() {
       const hrefs = await Promise.all(materials.map(m => fileHref(m.file_url)));
       materialsHost.innerHTML = materials.map((m, i) => '<article class="row-card"><span class="pill pill--att">' + esc(KIND[m.kind] || "ملف") + '</span><div class="rc-body"><span class="rc-title">' + esc(m.title) + '</span><span class="rc-meta">' + esc(formatDate(m.created_at)) + '</span></div><a class="rc-action" href="' + esc(hrefs[i]) + '" target="_blank" rel="noopener">' + (m.kind === "video" ? "اتفرج ↗" : "فتح ↗") + '</a></article>').join("");
     } else {
-      materialsHost.innerHTML = emptyCard("مفيش ملفات متاحة", "الملازم والفيديوهات اللي الدكتور ينزلها لمجموعتك هتظهر هنا.");
+      materialsHost.innerHTML = emptyCard("مفيش ملفات متاحة", "الملازم والفيديوهات اللي الأستاذ ينزلها لمجموعتك هتظهر هنا.");
     }
   }
 
@@ -208,7 +208,7 @@ async function initStudent() {
             (has ? '<span class="exam-score">' + esc(got) + '<em>/' + esc(e.total) + '</em><i class="qbar" style="--p:' + pct + '"><i></i></i></span>' : '<span class="pill">لم تُصحح</span>') +
             '</article>';
         }).join("")
-      : emptyCard("مفيش امتحانات منشورة", "أول ما الدكتور ينشر امتحان لمجموعتك هتلاقي درجتك هنا.");
+      : emptyCard("مفيش امتحانات منشورة", "أول ما الأستاذ ينشر امتحان لمجموعتك هتلاقي درجتك هنا.");
   }
 
   /* النقاط والشارات ولوحة الشرف */
@@ -228,7 +228,7 @@ async function initStudent() {
       pointsHost.innerHTML = '<div class="points-total"><b>' + esc(totalXp) + '</b><span>نقطة XP</span></div>' +
         (pts.length
           ? '<div class="data-list">' + pts.map(r => '<div class="data-row"><div><b>' + esc(r.reason || "نقاط") + '</b><small>' + esc(formatDate(r.created_at)) + '</small></div><strong>+' + esc(r.xp) + '</strong></div>').join("") + '</div>'
-          : '<p class="muted">لسه مفيش نقاط. الدكتور بيحط نقاط بعد الامتحانات والمشاركة، وأول ما تحصل عليها هتلاقيها هنا.</p>');
+          : '<p class="muted">لسه مفيش نقاط. الأستاذ بيحط نقاط بعد الامتحانات والمشاركة، وأول ما تحصل عليها هتلاقيها هنا.</p>');
     }
     if (rankHost) {
       rankHost.innerHTML = (mine ? '<p class="muted">ترتيبك الحالي: <b>' + esc(mine.rank) + '</b></p>' : '') +
@@ -273,10 +273,10 @@ async function initStudent() {
           return '<article class="qa-card"><div class="qa-head"><span class="' + st[1] + '">' + st[0] + '</span><small>' + esc(formatDate(q.created_at)) + '</small></div>' +
             '<p class="qa-q">' + esc(q.body) + '</p>' +
             (q.image_url ? '<a class="qa-img" data-path="' + esc(q.image_url) + '" href="#" target="_blank" rel="noopener"><img alt="صورة المسألة" loading="lazy"></a>' : '') +
-            (q.answer ? '<div class="qa-a"><b>رد الدكتور الصاوي</b><p>' + esc(q.answer) + '</p></div>' : '<div class="qa-wait">الدكتور هيشوف سؤالك ويرد عليك هنا.</div>') +
+            (q.answer ? '<div class="qa-a"><b>رد أ. محمد الصاوي</b><p>' + esc(q.answer) + '</p></div>' : '<div class="qa-wait">الأستاذ هيشوف سؤالك ويرد عليك هنا.</div>') +
             '</article>';
         }).join("")
-      : '<p class="muted">لسه مبعتش سؤال. اكتب سؤالك فوق والدكتور بيرد عليك هنا.</p>';
+      : '<p class="muted">لسه مبعتش سؤال. اكتب سؤالك فوق والأستاذ بيرد عليك هنا.</p>';
     await hydrateFileLinks(askHost);
   }
   await renderMyQuestions();

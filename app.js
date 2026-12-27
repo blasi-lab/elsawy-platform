@@ -514,8 +514,8 @@ async function initStudent() {
   const materialsHost = $("#student-materials");
   if (materialsHost) {
     materialsHost.innerHTML = materials.length
-      ? materials.map(m => '<article class="row-card"><span class="pill pill--att">ملف</span><div class="rc-body"><span class="rc-title">' + esc(m.title) + '</span><span class="rc-meta">ملف دراسي من الدكتور</span></div><a class="rc-action" href="' + esc(m.file_url) + '" target="_blank" rel="noopener">فتح ↗</a></article>').join("")
-      : emptyCard("مفيش ملفات متاحة", "الملازم والملفات اللي الدكتور ينزلها لمجموعتك هتظهر هنا.");
+      ? materials.map(m => '<article class="row-card"><span class="pill pill--att">ملف</span><div class="rc-body"><span class="rc-title">' + esc(m.title) + '</span><span class="rc-meta">ملف دراسي من الأستاذ</span></div><a class="rc-action" href="' + esc(m.file_url) + '" target="_blank" rel="noopener">فتح ↗</a></article>').join("")
+      : emptyCard("مفيش ملفات متاحة", "الملازم والملفات اللي الأستاذ ينزلها لمجموعتك هتظهر هنا.");
   }
 
   /* الدرجات: القيمة نص عادي، والدوس يفتح التفاصيل */
