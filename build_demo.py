@@ -370,6 +370,7 @@ doc = f"""<!doctype html>
       btn.addEventListener("click", function(){{
         var key = btn.getAttribute("data-view");
         navs.forEach(function(b){{ b.classList.toggle("on", b === btn); }});
+        try{{ btn.scrollIntoView({{inline:"nearest", block:"nearest"}}); }}catch(e){{}}
         [].forEach.call(app.querySelectorAll(".demo-view"), function(v){{
           v.classList.toggle("on", v.getAttribute("data-view") === key);
         }});
