@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Outfit:wght@300;500;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=20261227e">
-<link rel="stylesheet" href="landing.css?v=20261227i">
+<link rel="stylesheet" href="landing.css?v=20261228e">
 <link rel="stylesheet" href="olive.css?v=20261228d">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/logo-180.png?v=20261227c"><link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png?v=20261227c"><link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=20261227c"><link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png?v=20261227c">
@@ -309,7 +309,7 @@ html[data-theme="dark"] body[data-page="home"] .brand--footer .brand-name{
       <div class="bio-hero__copy">
         <span class="bio-eyebrow"><i></i>مختبر الأحياء</span>
         <h2 id="bio-title">شوف الجسم من جوه،<br><em>بإيدك</em></h2>
-        <p>صور مجهرية حقيقية للخلايا والأنسجة، ورسومات بالأسماء العربي لكل جزء، تفتحها وتقفلها براحتك.</p>
+        <p>صور للخلايا والأنسجة، ورسومات بالأسماء العربي لكل جزء، تفتحها وتقفلها براحتك.</p>
         <ul class="bio-chips">
           <li><b>3</b> رسومات بالأسماء</li>
           <li>صور من الحصص</li>
@@ -319,6 +319,30 @@ html[data-theme="dark"] body[data-page="home"] .brand--footer .brand-name{
 
     
     
+    <!-- 3) شريط صور الأحياء (صور الأستاذ، ملفات منفصلة في assets/stills/) -->
+    <div class="micro-strip" aria-label="صور أحياء من اختيار الأستاذ محمد الصاوي">
+      <figure>
+        <img src="assets/stills/strip-neurons.webp" srcset="assets/stills/strip-neurons.webp 1x, assets/stills/strip-neurons-2x.webp 2x" alt="مجسم للمخ والجهاز العصبي والخلايا العصبية" width="400" height="400" loading="lazy" decoding="async">
+        <figcaption>المخ والخلايا العصبية</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/stills/strip-muscles.webp" srcset="assets/stills/strip-muscles.webp 1x, assets/stills/strip-muscles-2x.webp 2x" alt="مجسم للجهاز العضلي والهيكل العظمي" width="400" height="400" loading="lazy" decoding="async">
+        <figcaption>العضلات والهيكل</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/stills/strip-chromatin.webp" srcset="assets/stills/strip-chromatin.webp 1x, assets/stills/strip-chromatin-2x.webp 2x" alt="مجسم للكروماتين وجزئ الـDNA" width="400" height="400" loading="lazy" decoding="async">
+        <figcaption>الكروماتين والـDNA</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/stills/strip-phage.webp" srcset="assets/stills/strip-phage.webp 1x, assets/stills/strip-phage-2x.webp 2x" alt="مجسم لفيروس بكتيري (بكتيريوفاج)" width="400" height="400" loading="lazy" decoding="async">
+        <figcaption>فيروس بكتيري</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/stills/strip-blood-vessel.webp" srcset="assets/stills/strip-blood-vessel.webp 1x, assets/stills/strip-blood-vessel-2x.webp 2x" alt="مجسم لشعيرة دموية وكرات الدم" width="400" height="400" loading="lazy" decoding="async">
+        <figcaption>شعيرة دموية وكرات الدم</figcaption>
+      </figure>
+    </div>
+
     <!-- 4) الرسومات -->
     <div class="bio-block">
       <div class="bio-head">
@@ -825,8 +849,8 @@ html[data-theme="dark"] body[data-page="home"] .brand--footer .brand-name{
    heroPoster / bioPoster : صورة ثابتة (webp) بتظهر أول حاجة.
    heroVideo / bioVideo   : نفس المقاس، بتبدل مكان الصورة لما تكون موجودة ومسموح تشتغل. */
 window.SAWY_STILLS = {
-  heroPoster: "",
-  heroPoster2x: "",
+  heroPoster: "assets/stills/hero-anatomy-body-1x.webp",
+  heroPoster2x: "assets/stills/hero-anatomy-body.webp",
   heroVideo: "",
   bioPoster: "",
   bioPoster2x: "",

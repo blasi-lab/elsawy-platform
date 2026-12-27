@@ -1441,10 +1441,10 @@ html[data-theme="dark"] body[data-page="home"] .hero-stage{background:#1C2413}
    الصور lazy وبتتحمّل بس لما تقرب للشاشة. المصادر في credits.html
    ========================================================================== */
 body[data-page="home"] .micro-strip{
-  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;
+  display:flex;flex-wrap:wrap;justify-content:center;gap:10px;
   margin:6px 0 26px;
 }
-body[data-page="home"] .micro-strip figure{margin:0;display:block}
+body[data-page="home"] .micro-strip figure{margin:0;display:block;flex:0 1 calc((100% - 20px)/3)}
 body[data-page="home"] .micro-strip img{
   display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;
   border-radius:12px;background:#1C2413;
