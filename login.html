@@ -40,7 +40,7 @@
     e.preventDefault();
     var addr=(email.value||"").trim();
     if(!addr){ msg.textContent="اكتب بريدك الأول."; return; }
-    if(!window.sb){ msg.textContent="الخدمة مش متاحة دلوقتي، جرّب تاني بعد شوية."; return; }
+    if(typeof sb==="undefined"||!sb){ msg.textContent="الخدمة مش متاحة دلوقتي، جرّب تاني بعد شوية."; return; }
     msg.textContent="بنبعت…";
     var base=location.origin+location.pathname.replace(/login\.html$/,"");
     try{
