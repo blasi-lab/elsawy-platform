@@ -1330,3 +1330,18 @@ body.dashboard-page:is([data-theme="dark"],[data-theme="dark"] *)::after{
 @media(prefers-reduced-motion:reduce){
   body.dashboard-page::before,body.dashboard-page::after{animation:none}
 }
+
+
+/* ---------- نص الإعلان في الفورم (نفس شكل خانات الفورم) ---------- */
+.form-stack textarea,.inline-form textarea{width:100%;border:1px solid #dfe5e9;border-radius:10px;padding:11px 12px;background:#fff;outline:none;color:var(--ink);font-size:12px;font-family:inherit;line-height:1.9;resize:vertical}
+.form-stack textarea:focus,.inline-form textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(198,209,34,.22)}
+body.dashboard-page:is([data-theme="dark"],[data-theme="dark"] *) .inline-form textarea{background:#10140C;border-color:rgba(231,237,182,.18);color:#F7F8EF}
+
+/* درجة الامتحان في جدول الإدخال: نفس شكل inline-edit بس من غير ما يخش في الحفظ التلقائي */
+body.dashboard-page input.score-input{
+  width:100%;max-width:110px;height:34px;padding:0 10px;
+  border:1px solid #dfe5e9;border-radius:8px;background:#fff;
+  font:inherit;font-weight:700;color:var(--navy-ink);font-variant-numeric:tabular-nums;
+}
+body.dashboard-page input.score-input:focus{outline:0;border-color:var(--gold);box-shadow:0 0 0 3px rgba(198,209,34,.22)}
+body.dashboard-page:is([data-theme="dark"],[data-theme="dark"] *) input.score-input{background:#10140C;border-color:rgba(231,237,182,.18);color:#F7F8EF}
