@@ -464,3 +464,9 @@ html:not([data-theme="dark"]) body[data-page="home"] .hero-facts .fact-pill{back
 html:not([data-theme="dark"]) body[data-page="home"] .hero-facts .fact-pill svg{color:#5C7A24}
 html:not([data-theme="dark"]) body[data-page="home"] #hero-title{color:#141A0E!important;-webkit-text-fill-color:#141A0E!important}
 html:not([data-theme="dark"]) body[data-page="home"] #hero-title em{color:#4F6B1E!important;-webkit-text-fill-color:#4F6B1E!important}
+
+/* بلوك البراند في الهيرو: صورة + الاسم في سطر واحد */
+body[data-page="home"] .hero-brand--photo{display:flex!important;flex-direction:row;align-items:center;gap:11px;padding-inline-start:0}
+body[data-page="home"] .hero-brand--photo::before{display:none}
+body[data-page="home"] .hero-brand--photo .hero-brand__text{display:flex;flex-direction:column;text-align:right}
+body[data-page="home"] .hero-brand--photo .hero-brand-sub{margin-top:3px}
