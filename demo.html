@@ -38,10 +38,13 @@
   .demo-app__brand{display:flex;align-items:center;gap:7px;font-weight:900;font-size:12px;color:#1C2413;white-space:nowrap}
   .demo-app__brand img{width:24px;height:24px;border-radius:50%;object-fit:cover}
   .demo-app__nav{display:flex;gap:5px;overflow-x:auto;flex:1 1 auto;scrollbar-width:none}
-  .demo-app__nav span{font-size:10.5px;font-weight:800;color:#5F6D4E;padding:5px 9px;border-radius:8px;white-space:nowrap}
-  .demo-app__nav span.on{background:#E7EDB6;color:#1C2413}
+  .demo-app__nav button{font:inherit;font-size:10.5px;font-weight:800;color:#5F6D4E;background:none;border:1px solid transparent;padding:5px 9px;border-radius:8px;white-space:nowrap;cursor:pointer}
+  .demo-app__nav button.on{background:#E7EDB6;color:#1C2413}
+  .demo-app__nav button:active{background:#DDE7A4}
   .demo-app__user{font-size:10.5px;font-weight:800;color:#33501F;background:#F1F3E6;border:1px solid #D9DFC6;border-radius:999px;padding:3px 9px;white-space:nowrap}
   .demo-app__body{padding:11px}
+  .demo-view{display:none}
+  .demo-view.on{display:block}
 
   .metric-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:10px}
   .metric-card{background:#fff;border:1px solid #E7EDB6;border-radius:12px;padding:9px 10px}
@@ -64,7 +67,7 @@
   @media(min-width:700px){
     .metric-grid{grid-template-columns:repeat(4,1fr)}
     .demo-app__body{padding:14px}
-    .demo-app__nav span{font-size:11.5px}
+    .demo-app__nav button{font-size:11.5px}
   }
   @media(max-width:600px){
     .demo-app__top{flex-wrap:wrap;row-gap:7px}
@@ -83,7 +86,7 @@
 <body class="demo-page">
 <div class="demo-bar">
   <b>نسخة تجريبية</b>
-  <span>دي الواجهات الأربعة للعرض بس — البيانات وهمية، ومفيش تسجيل دخول ومفيش أي تعديل بيتحفظ.</span>
+  <span>دي الواجهات الأربعة للعرض بس — دوس على أي تاب جوه أي واجهة تشوف شاشتها. البيانات وهمية، ومفيش تسجيل دخول ومفيش أي تعديل بيتحفظ.</span>
   <a href="index.html">المنصة</a>
 </div>
 
@@ -97,13 +100,9 @@
 
 <div class="demo-wrap">
   <nav class="demo-jump" aria-label="الواجهات">
-    <a href="#ui-student">واجهة الطالب</a>
-    <a href="#ui-teacher">واجهة المدرس</a>
-    <a href="#ui-parent">ولي الأمر</a>
-    <a href="#ui-secretary">السكرتارية</a>
+    <a href="#ui-student">واجهة الطالب</a><a href="#ui-teacher">واجهة المدرس</a><a href="#ui-parent">واجهة ولي الأمر</a><a href="#ui-secretary">واجهة السكرتارية</a>
   </nav>
 
-  <!-- ===== واجهة الطالب ===== -->
   <article class="demo-screen" id="ui-student">
     <div class="demo-screen__bar">
       <span class="demo-screen__dots" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -113,37 +112,83 @@
     <div class="demo-app">
       <div class="demo-app__top">
         <span class="demo-app__brand"><img src="assets/teacher-thumb-88.jpg" alt="" width="24" height="24">منصة الصاوي</span>
-        <nav class="demo-app__nav" aria-label="تنقل الطالب"><span class="on">لوحة التحكم</span><span>الحصص</span><span>الدرجات</span><span>الملازم</span><span>المدفوعات</span></nav>
+        <nav class="demo-app__nav" aria-label="تنقل واجهة الطالب"><button type="button" class="on" data-view="st-dash">لوحة التحكم</button><button type="button" class="" data-view="st-lessons">الحصص</button><button type="button" class="" data-view="st-grades">الدرجات</button><button type="button" class="" data-view="st-files">الملازم</button><button type="button" class="" data-view="st-pay">المدفوعات</button></nav>
         <span class="demo-app__user">يوسف ع.</span>
       </div>
       <div class="demo-app__body">
+      <section class="demo-view on" data-view="st-dash">
         <div class="metric-grid">
-          <article class="metric-card"><span>المجموعة</span><strong>تالتة ثانوي</strong><small>الأحياء — السبت 4:00 م</small></article>
-          <article class="metric-card"><span>نسبة الحضور</span><strong>92%</strong><small>11 من 12 حصة</small></article>
-          <article class="metric-card"><span>آخر درجة</span><strong>18 من 20</strong><small>كويز الوراثة</small></article>
-          <article class="metric-card"><span>الاشتراك</span><strong>مدفوع</strong><small>شهر ديسمبر</small></article>
+        <article class="metric-card"><span>المجموعة</span><strong>تالتة ثانوي</strong><small>الأحياء — السبت 4:00 م</small></article>
+        <article class="metric-card"><span>نسبة الحضور</span><strong>92%</strong><small>11 من 12 حصة</small></article>
+        <article class="metric-card"><span>آخر درجة</span><strong>18 من 20</strong><small>كويز الوراثة</small></article>
+        <article class="metric-card"><span>الاشتراك</span><strong>مدفوع</strong><small>شهر ديسمبر</small></article>
         </div>
-        <div class="panel">
-          <h2>الحصص القادمة</h2>
-          <ul class="demo-list">
-            <li><b>السبت 4:00 م</b><span>الجهاز العصبي — القاعة 2</span></li>
-            <li><b>الثلاثاء 6:00 م</b><span>الهرمونات — أونلاين</span></li>
-          </ul>
+        <div class="panel"><h2>الحصص القادمة</h2><ul class="demo-list">
+        <li><b>السبت 4:00 م</b><span>الجهاز العصبي — القاعة 2</span></li>
+        <li><b>الثلاثاء 6:00 م</b><span>الهرمونات — أونلاين</span></li>
+        </ul></div>
+        <div class="panel"><h2>الدرجات</h2><table>
+        <tr><th>التقييم</th><th>الدرجة</th><th>التاريخ</th></tr>
+        <tr><td>كويز الوراثة</td><td>18 من 20</td><td>12 ديسمبر</td></tr>
+        <tr><td>امتحان الفصل الأول</td><td>44 من 50</td><td>28 نوفمبر</td></tr>
+        <tr><td>كويز الخلية</td><td>17 من 20</td><td>14 نوفمبر</td></tr>
+        </table></div>
+      </section>
+      <section class="demo-view" data-view="st-lessons">
+        <div class="metric-grid">
+        <article class="metric-card"><span>حصص الشهر</span><strong>4</strong><small>ديسمبر</small></article>
+        <article class="metric-card"><span>حضرت</span><strong>3</strong><small>من 4</small></article>
+        <article class="metric-card"><span>الغياب</span><strong>1</strong><small>الخلية</small></article>
         </div>
-        <div class="panel">
-          <h2>الدرجات</h2>
-          <table>
-            <tr><th>التقييم</th><th>الدرجة</th><th>التاريخ</th></tr>
-            <tr><td>كويز الوراثة</td><td>18 من 20</td><td>12 ديسمبر</td></tr>
-            <tr><td>امتحان الفصل الأول</td><td>44 من 50</td><td>28 نوفمبر</td></tr>
-            <tr><td>كويز الخلية</td><td>17 من 20</td><td>14 نوفمبر</td></tr>
-          </table>
+        <div class="panel"><h2>حصص الشهر</h2><table>
+        <tr><th>الحصة</th><th>التاريخ</th><th>الحالة</th></tr>
+        <tr><td>الجهاز العصبي</td><td>20 ديسمبر</td><td><span class="pill pill--ok">حضر</span></td></tr>
+        <tr><td>الوراثة</td><td>13 ديسمبر</td><td><span class="pill pill--ok">حضر</span></td></tr>
+        <tr><td>الخلية</td><td>6 ديسمبر</td><td><span class="pill pill--no">غاب</span></td></tr>
+        <tr><td>الهرمونات</td><td>27 ديسمبر</td><td><span class="pill pill--ok">قادمة</span></td></tr>
+        </table></div>
+        <div class="panel"><h2>المواعيد الثابتة</h2><ul class="demo-list">
+        <li><b>السبت</b><span>القاعة 2 — 4:00 م</span></li>
+        <li><b>الثلاثاء</b><span>أونلاين — 6:00 م</span></li>
+        </ul></div>
+      </section>
+      <section class="demo-view" data-view="st-grades">
+        <div class="metric-grid">
+        <article class="metric-card"><span>أعلى درجة</span><strong>44 من 50</strong><small>الفصل الأول</small></article>
+        <article class="metric-card"><span>المتوسط</span><strong>88%</strong><small>آخر 3 تقييمات</small></article>
         </div>
+        <div class="panel"><h2>كل الدرجات</h2><table>
+        <tr><th>التقييم</th><th>الدرجة</th><th>التاريخ</th></tr>
+        <tr><td>كويز الوراثة</td><td>18 من 20</td><td>12 ديسمبر</td></tr>
+        <tr><td>امتحان الفصل الأول</td><td>44 من 50</td><td>28 نوفمبر</td></tr>
+        <tr><td>كويز الخلية</td><td>17 من 20</td><td>14 نوفمبر</td></tr>
+        <tr><td>كويز الجهاز العصبي</td><td>19 من 20</td><td>31 أكتوبر</td></tr>
+        </table></div>
+      </section>
+      <section class="demo-view" data-view="st-files">
+        <div class="panel"><h2>الملازم</h2><table>
+        <tr><th>الملف</th><th>النوع</th><th>الحجم</th></tr>
+        <tr><td>ملزمة الجهاز العصبي</td><td>PDF</td><td>2.4 ميجا</td></tr>
+        <tr><td>ملزمة الوراثة</td><td>PDF</td><td>1.8 ميجا</td></tr>
+        <tr><td>ملزمة الخلية</td><td>PDF</td><td>2.1 ميجا</td></tr>
+        <tr><td>مراجعة نهائية — أحياء</td><td>PDF</td><td>3.6 ميجا</td></tr>
+        </table></div>
+      </section>
+      <section class="demo-view" data-view="st-pay">
+        <div class="metric-grid">
+        <article class="metric-card"><span>إجمالي مدفوع</span><strong>1,350 ج</strong><small>3 شهور</small></article>
+        <article class="metric-card"><span>الحالة</span><strong>مسدد</strong><small>ديسمبر</small></article>
+        </div>
+        <div class="panel"><h2>المدفوعات</h2><table>
+        <tr><th>الشهر</th><th>المبلغ</th><th>الحالة</th></tr>
+        <tr><td>ديسمبر</td><td>450 ج</td><td><span class="pill pill--ok">مدفوع</span></td></tr>
+        <tr><td>نوفمبر</td><td>450 ج</td><td><span class="pill pill--ok">مدفوع</span></td></tr>
+        <tr><td>أكتوبر</td><td>450 ج</td><td><span class="pill pill--ok">مدفوع</span></td></tr>
+        </table></div>
+      </section>
       </div>
     </div>
   </article>
-
-  <!-- ===== واجهة المدرس ===== -->
   <article class="demo-screen" id="ui-teacher">
     <div class="demo-screen__bar">
       <span class="demo-screen__dots" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -153,40 +198,104 @@
     <div class="demo-app">
       <div class="demo-app__top">
         <span class="demo-app__brand"><img src="assets/teacher-thumb-88.jpg" alt="" width="24" height="24">منصة الصاوي</span>
-        <nav class="demo-app__nav" aria-label="تنقل المدرس"><span class="on">لوحة التحكم</span><span>الطلاب</span><span>المجموعات</span><span>الحضور</span><span>الامتحانات</span><span>المدفوعات</span></nav>
+        <nav class="demo-app__nav" aria-label="تنقل واجهة المدرس"><button type="button" class="on" data-view="t-dash">لوحة التحكم</button><button type="button" class="" data-view="t-students">الطلاب</button><button type="button" class="" data-view="t-groups">المجموعات</button><button type="button" class="" data-view="t-att">الحضور</button><button type="button" class="" data-view="t-exams">الامتحانات</button><button type="button" class="" data-view="t-pay">المدفوعات</button></nav>
         <span class="demo-app__user">أ. محمد</span>
       </div>
       <div class="demo-app__body">
+      <section class="demo-view on" data-view="t-dash">
         <div class="metric-grid">
-          <article class="metric-card"><span>الطلاب</span><strong>38</strong><small>4 مجموعات</small></article>
-          <article class="metric-card"><span>حضور النهاردة</span><strong>31</strong><small>من 34 متوقع</small></article>
-          <article class="metric-card"><span>تحصيل الشهر</span><strong>12,400 ج</strong><small>من 15,200</small></article>
-          <article class="metric-card"><span>امتحانات منشورة</span><strong>3</strong><small>آخرها الوراثة</small></article>
+        <article class="metric-card"><span>الطلاب</span><strong>38</strong><small>4 مجموعات</small></article>
+        <article class="metric-card"><span>حضور النهاردة</span><strong>31</strong><small>من 34 متوقع</small></article>
+        <article class="metric-card"><span>تحصيل الشهر</span><strong>12,400 ج</strong><small>من 15,200</small></article>
+        <article class="metric-card"><span>امتحانات منشورة</span><strong>3</strong><small>آخرها الوراثة</small></article>
         </div>
-        <div class="panel">
-          <h2>الطلاب المسجلين</h2>
-          <table>
-            <tr><th>الطالب</th><th>المجموعة</th><th>الحضور</th><th>الحالة</th></tr>
-            <tr><td>يوسف عبد الرحمن</td><td>تالتة ثانوي</td><td>92%</td><td><span class="pill pill--ok">مدفوع</span></td></tr>
-            <tr><td>مريم سيد</td><td>تانية إعدادي</td><td>88%</td><td><span class="pill pill--ok">مدفوع</span></td></tr>
-            <tr><td>أحمد طارق</td><td>أولى ثانوي</td><td>76%</td><td><span class="pill pill--no">متأخر</span></td></tr>
-            <tr><td>نور الهدى</td><td>تالتة إعدادي</td><td>95%</td><td><span class="pill pill--ok">مدفوع</span></td></tr>
-          </table>
+        <div class="panel"><h2>الطلاب المسجلين</h2><table>
+        <tr><th>الطالب</th><th>المجموعة</th><th>الحضور</th><th>الحالة</th></tr>
+        <tr><td>يوسف عبد الرحمن</td><td>تالتة ثانوي</td><td>92%</td><td><span class="pill pill--ok">مدفوع</span></td></tr>
+        <tr><td>مريم سيد</td><td>تانية إعدادي</td><td>88%</td><td><span class="pill pill--ok">مدفوع</span></td></tr>
+        <tr><td>أحمد طارق</td><td>أولى ثانوي</td><td>76%</td><td><span class="pill pill--no">متأخر</span></td></tr>
+        <tr><td>نور الهدى</td><td>تالتة إعدادي</td><td>95%</td><td><span class="pill pill--ok">مدفوع</span></td></tr>
+        </table></div>
+        <div class="panel"><h2>المجموعات</h2><table>
+        <tr><th>المجموعة</th><th>المواعيد</th><th>السعر</th><th>الطلاب</th></tr>
+        <tr><td>أولى ثانوي — العلوم المتكاملة</td><td>الأحد 5:00 م</td><td>350 ج</td><td>11</td></tr>
+        <tr><td>تالتة ثانوي — الأحياء</td><td>السبت 4:00 م</td><td>450 ج</td><td>14</td></tr>
+        <tr><td>تانية إعدادي — العلوم</td><td>الثلاثاء 4:00 م</td><td>300 ج</td><td>7</td></tr>
+        </table></div>
+      </section>
+      <section class="demo-view" data-view="t-students">
+        <div class="metric-grid">
+        <article class="metric-card"><span>إجمالي الطلاب</span><strong>38</strong><small>4 مجموعات</small></article>
+        <article class="metric-card"><span>متأخرين</span><strong>5</strong><small>مصاريف</small></article>
+        <article class="metric-card"><span>جدد الشهر</span><strong>4</strong><small>ديسمبر</small></article>
         </div>
-        <div class="panel">
-          <h2>المجموعات</h2>
-          <table>
-            <tr><th>المجموعة</th><th>المواعيد</th><th>السعر</th><th>الطلاب</th></tr>
-            <tr><td>أولى ثانوي — العلوم المتكاملة</td><td>الأحد 5:00 م</td><td>350 ج</td><td>11</td></tr>
-            <tr><td>تالتة ثانوي — الأحياء</td><td>السبت 4:00 م</td><td>450 ج</td><td>14</td></tr>
-            <tr><td>تانية إعدادي — العلوم</td><td>الثلاثاء 4:00 م</td><td>300 ج</td><td>7</td></tr>
-          </table>
+        <div class="panel"><h2>كل الطلاب</h2><table>
+        <tr><th>الطالب</th><th>المجموعة</th><th>الحضور</th><th>الحالة</th></tr>
+        <tr><td>يوسف عبد الرحمن</td><td>تالتة ثانوي</td><td>92%</td><td><span class="pill pill--ok">مدفوع</span></td></tr>
+        <tr><td>مريم سيد</td><td>تانية إعدادي</td><td>88%</td><td><span class="pill pill--ok">مدفوع</span></td></tr>
+        <tr><td>أحمد طارق</td><td>أولى ثانوي</td><td>76%</td><td><span class="pill pill--no">متأخر</span></td></tr>
+        <tr><td>نور الهدى</td><td>تالتة إعدادي</td><td>95%</td><td><span class="pill pill--ok">مدفوع</span></td></tr>
+        <tr><td>سلمى محمود</td><td>تالتة ثانوي</td><td>90%</td><td><span class="pill pill--ok">مدفوع</span></td></tr>
+        <tr><td>كريم عادل</td><td>أولى ثانوي</td><td>81%</td><td><span class="pill pill--no">متأخر</span></td></tr>
+        </table></div>
+      </section>
+      <section class="demo-view" data-view="t-groups">
+        <div class="metric-grid">
+        <article class="metric-card"><span>المجموعات</span><strong>4</strong><small>شغالة</small></article>
+        <article class="metric-card"><span>أكبر مجموعة</span><strong>14</strong><small>تالتة ثانوي</small></article>
+        <article class="metric-card"><span>أقل مجموعة</span><strong>7</strong><small>تانية إعدادي</small></article>
         </div>
+        <div class="panel"><h2>المجموعات</h2><table>
+        <tr><th>المجموعة</th><th>المواعيد</th><th>السعر</th><th>الطلاب</th></tr>
+        <tr><td>أولى ثانوي — العلوم المتكاملة</td><td>الأحد 5:00 م</td><td>350 ج</td><td>11</td></tr>
+        <tr><td>تالتة ثانوي — الأحياء</td><td>السبت 4:00 م</td><td>450 ج</td><td>14</td></tr>
+        <tr><td>تانية إعدادي — العلوم</td><td>الثلاثاء 4:00 م</td><td>300 ج</td><td>7</td></tr>
+        <tr><td>تالتة إعدادي — العلوم</td><td>الأربعاء 4:00 م</td><td>300 ج</td><td>6</td></tr>
+        </table></div>
+      </section>
+      <section class="demo-view" data-view="t-att">
+        <div class="metric-grid">
+        <article class="metric-card"><span>حضور النهاردة</span><strong>31</strong><small>من 34</small></article>
+        <article class="metric-card"><span>غياب</span><strong>3</strong><small>متسجل</small></article>
+        <article class="metric-card"><span>المجموعة</span><strong>تالتة ثانوي</strong><small>السبت</small></article>
+        </div>
+        <div class="panel"><h2>حضور آخر حصة</h2><table>
+        <tr><th>الطالب</th><th>المجموعة</th><th>الحالة</th></tr>
+        <tr><td>يوسف عبد الرحمن</td><td>تالتة ثانوي</td><td><span class="pill pill--ok">حضر</span></td></tr>
+        <tr><td>سلمى محمود</td><td>تالتة ثانوي</td><td><span class="pill pill--ok">حضر</span></td></tr>
+        <tr><td>كريم عادل</td><td>أولى ثانوي</td><td><span class="pill pill--no">غاب</span></td></tr>
+        <tr><td>مريم سيد</td><td>تانية إعدادي</td><td><span class="pill pill--ok">حضر</span></td></tr>
+        </table></div>
+      </section>
+      <section class="demo-view" data-view="t-exams">
+        <div class="metric-grid">
+        <article class="metric-card"><span>منشورة</span><strong>3</strong><small>امتحانات</small></article>
+        <article class="metric-card"><span>أعلى درجة</span><strong>48 من 50</strong><small>الفصل الأول</small></article>
+        </div>
+        <div class="panel"><h2>الامتحانات</h2><table>
+        <tr><th>الامتحان</th><th>المجموعة</th><th>التاريخ</th><th>الحالة</th></tr>
+        <tr><td>كويز الوراثة</td><td>تالتة ثانوي</td><td>12 ديسمبر</td><td><span class="pill pill--ok">منشور</span></td></tr>
+        <tr><td>امتحان الفصل الأول</td><td>تالتة ثانوي</td><td>28 نوفمبر</td><td><span class="pill pill--ok">منشور</span></td></tr>
+        <tr><td>كويز الخلية</td><td>تانية إعدادي</td><td>14 نوفمبر</td><td><span class="pill pill--ok">منشور</span></td></tr>
+        <tr><td>امتحان الجهاز العصبي</td><td>تالتة ثانوي</td><td>2 يناير</td><td><span class="pill pill--no">مسودة</span></td></tr>
+        </table></div>
+      </section>
+      <section class="demo-view" data-view="t-pay">
+        <div class="metric-grid">
+        <article class="metric-card"><span>تحصيل الشهر</span><strong>12,400 ج</strong><small>من 15,200</small></article>
+        <article class="metric-card"><span>متأخرات</span><strong>2,800 ج</strong><small>5 طلاب</small></article>
+        </div>
+        <div class="panel"><h2>مدفوعات الطلاب</h2><table>
+        <tr><th>الطالب</th><th>المبلغ</th><th>الشهر</th><th>الحالة</th></tr>
+        <tr><td>يوسف عبد الرحمن</td><td>450 ج</td><td>ديسمبر</td><td><span class="pill pill--ok">مدفوع</span></td></tr>
+        <tr><td>مريم سيد</td><td>300 ج</td><td>ديسمبر</td><td><span class="pill pill--ok">مدفوع</span></td></tr>
+        <tr><td>أحمد طارق</td><td>350 ج</td><td>ديسمبر</td><td><span class="pill pill--no">متأخر</span></td></tr>
+        <tr><td>نور الهدى</td><td>300 ج</td><td>ديسمبر</td><td><span class="pill pill--ok">مدفوع</span></td></tr>
+        </table></div>
+      </section>
       </div>
     </div>
   </article>
-
-  <!-- ===== واجهة ولي الأمر ===== -->
   <article class="demo-screen" id="ui-parent">
     <div class="demo-screen__bar">
       <span class="demo-screen__dots" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -196,30 +305,64 @@
     <div class="demo-app">
       <div class="demo-app__top">
         <span class="demo-app__brand"><img src="assets/teacher-thumb-88.jpg" alt="" width="24" height="24">منصة الصاوي</span>
-        <nav class="demo-app__nav" aria-label="تنقل ولي الأمر"><span class="on">متابعة الابن</span><span>الحضور</span><span>الدرجات</span><span>المدفوعات</span></nav>
+        <nav class="demo-app__nav" aria-label="تنقل واجهة ولي الأمر"><button type="button" class="on" data-view="p-dash">متابعة الابن</button><button type="button" class="" data-view="p-att">الحضور</button><button type="button" class="" data-view="p-grades">الدرجات</button><button type="button" class="" data-view="p-pay">المدفوعات</button></nav>
         <span class="demo-app__user">ولي أمر يوسف</span>
       </div>
       <div class="demo-app__body">
+      <section class="demo-view on" data-view="p-dash">
         <div class="metric-grid">
-          <article class="metric-card"><span>الطالب</span><strong>يوسف عبد الرحمن</strong><small>تالتة ثانوي</small></article>
-          <article class="metric-card"><span>نسبة الحضور</span><strong>92%</strong><small>11 من 12</small></article>
-          <article class="metric-card"><span>آخر درجة</span><strong>18 من 20</strong><small>كويز الوراثة</small></article>
-          <article class="metric-card"><span>المدفوعات</span><strong>مسدد</strong><small>ديسمبر</small></article>
+        <article class="metric-card"><span>الطالب</span><strong>يوسف عبد الرحمن</strong><small>تالتة ثانوي</small></article>
+        <article class="metric-card"><span>نسبة الحضور</span><strong>92%</strong><small>11 من 12</small></article>
+        <article class="metric-card"><span>آخر درجة</span><strong>18 من 20</strong><small>كويز الوراثة</small></article>
+        <article class="metric-card"><span>المدفوعات</span><strong>مسدد</strong><small>ديسمبر</small></article>
         </div>
-        <div class="panel">
-          <h2>سجل الحضور</h2>
-          <table>
-            <tr><th>الحصة</th><th>التاريخ</th><th>الحالة</th></tr>
-            <tr><td>الجهاز العصبي</td><td>20 ديسمبر</td><td><span class="pill pill--ok">حضر</span></td></tr>
-            <tr><td>الوراثة</td><td>13 ديسمبر</td><td><span class="pill pill--ok">حضر</span></td></tr>
-            <tr><td>الخلية</td><td>6 ديسمبر</td><td><span class="pill pill--no">غاب</span></td></tr>
-          </table>
+        <div class="panel"><h2>سجل الحضور</h2><table>
+        <tr><th>الحصة</th><th>التاريخ</th><th>الحالة</th></tr>
+        <tr><td>الجهاز العصبي</td><td>20 ديسمبر</td><td><span class="pill pill--ok">حضر</span></td></tr>
+        <tr><td>الوراثة</td><td>13 ديسمبر</td><td><span class="pill pill--ok">حضر</span></td></tr>
+        <tr><td>الخلية</td><td>6 ديسمبر</td><td><span class="pill pill--no">غاب</span></td></tr>
+        </table></div>
+      </section>
+      <section class="demo-view" data-view="p-att">
+        <div class="metric-grid">
+        <article class="metric-card"><span>حضر</span><strong>11</strong><small>حصة</small></article>
+        <article class="metric-card"><span>غاب</span><strong>1</strong><small>حصة</small></article>
         </div>
+        <div class="panel"><h2>الحضور</h2><table>
+        <tr><th>الحصة</th><th>التاريخ</th><th>الحالة</th></tr>
+        <tr><td>الجهاز العصبي</td><td>20 ديسمبر</td><td><span class="pill pill--ok">حضر</span></td></tr>
+        <tr><td>الوراثة</td><td>13 ديسمبر</td><td><span class="pill pill--ok">حضر</span></td></tr>
+        <tr><td>الخلية</td><td>6 ديسمبر</td><td><span class="pill pill--no">غاب</span></td></tr>
+        <tr><td>الهرمونات</td><td>27 ديسمبر</td><td><span class="pill pill--ok">قادمة</span></td></tr>
+        </table></div>
+      </section>
+      <section class="demo-view" data-view="p-grades">
+        <div class="metric-grid">
+        <article class="metric-card"><span>آخر درجة</span><strong>18 من 20</strong><small>كويز الوراثة</small></article>
+        <article class="metric-card"><span>المتوسط</span><strong>88%</strong><small>آخر 3 تقييمات</small></article>
+        </div>
+        <div class="panel"><h2>الدرجات</h2><table>
+        <tr><th>التقييم</th><th>الدرجة</th><th>التاريخ</th></tr>
+        <tr><td>كويز الوراثة</td><td>18 من 20</td><td>12 ديسمبر</td></tr>
+        <tr><td>امتحان الفصل الأول</td><td>44 من 50</td><td>28 نوفمبر</td></tr>
+        <tr><td>كويز الخلية</td><td>17 من 20</td><td>14 نوفمبر</td></tr>
+        </table></div>
+      </section>
+      <section class="demo-view" data-view="p-pay">
+        <div class="metric-grid">
+        <article class="metric-card"><span>إجمالي مدفوع</span><strong>1,350 ج</strong><small>3 شهور</small></article>
+        <article class="metric-card"><span>الحالة</span><strong>مسدد</strong><small>ديسمبر</small></article>
+        </div>
+        <div class="panel"><h2>المدفوعات</h2><table>
+        <tr><th>الشهر</th><th>المبلغ</th><th>الحالة</th></tr>
+        <tr><td>ديسمبر</td><td>450 ج</td><td><span class="pill pill--ok">مدفوع</span></td></tr>
+        <tr><td>نوفمبر</td><td>450 ج</td><td><span class="pill pill--ok">مدفوع</span></td></tr>
+        <tr><td>أكتوبر</td><td>450 ج</td><td><span class="pill pill--ok">مدفوع</span></td></tr>
+        </table></div>
+      </section>
       </div>
     </div>
   </article>
-
-  <!-- ===== واجهة السكرتارية ===== -->
   <article class="demo-screen" id="ui-secretary">
     <div class="demo-screen__bar">
       <span class="demo-screen__dots" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -229,30 +372,83 @@
     <div class="demo-app">
       <div class="demo-app__top">
         <span class="demo-app__brand"><img src="assets/teacher-thumb-88.jpg" alt="" width="24" height="24">منصة الصاوي</span>
-        <nav class="demo-app__nav" aria-label="تنقل السكرتارية"><span class="on">التسجيل</span><span>الحضور</span><span>المدفوعات</span><span>المتابعات</span></nav>
+        <nav class="demo-app__nav" aria-label="تنقل واجهة السكرتارية"><button type="button" class="on" data-view="s-reg">التسجيل</button><button type="button" class="" data-view="s-att">الحضور</button><button type="button" class="" data-view="s-pay">المدفوعات</button><button type="button" class="" data-view="s-follow">المتابعات</button></nav>
         <span class="demo-app__user">السكرتارية</span>
       </div>
       <div class="demo-app__body">
+      <section class="demo-view on" data-view="s-reg">
         <div class="metric-grid">
-          <article class="metric-card"><span>تسجيلات الشهر</span><strong>9</strong><small>هدف 20</small></article>
-          <article class="metric-card"><span>تحصيل النهاردة</span><strong>2,300 ج</strong><small>5 دفعات</small></article>
-          <article class="metric-card"><span>حضور</span><strong>مسجل</strong><small>9:02 ص</small></article>
-          <article class="metric-card"><span>متابعات مفتوحة</span><strong>3</strong><small>أولياء أمور</small></article>
+        <article class="metric-card"><span>تسجيلات الشهر</span><strong>9</strong><small>هدف 20</small></article>
+        <article class="metric-card"><span>تحصيل النهاردة</span><strong>2,300 ج</strong><small>5 دفعات</small></article>
+        <article class="metric-card"><span>حضور</span><strong>مسجل</strong><small>9:02 ص</small></article>
+        <article class="metric-card"><span>متابعات مفتوحة</span><strong>3</strong><small>أولياء أمور</small></article>
         </div>
-        <div class="panel">
-          <h2>آخر الدفعات</h2>
-          <table>
-            <tr><th>الطالب</th><th>المبلغ</th><th>المجموعة</th><th>الحالة</th></tr>
-            <tr><td>مريم سيد</td><td>300 ج</td><td>تانية إعدادي</td><td><span class="pill pill--ok">مدفوع</span></td></tr>
-            <tr><td>أحمد طارق</td><td>350 ج</td><td>أولى ثانوي</td><td><span class="pill pill--no">غير مدفوع</span></td></tr>
-            <tr><td>نور الهدى</td><td>300 ج</td><td>تالتة إعدادي</td><td><span class="pill pill--ok">مدفوع</span></td></tr>
-          </table>
+        <div class="panel"><h2>أحدث التسجيلات</h2><table>
+        <tr><th>الطالب</th><th>المجموعة</th><th>الهاتف</th><th>الحالة</th></tr>
+        <tr><td>سلمى محمود</td><td>تالتة ثانوي</td><td>0100 000 0000</td><td><span class="pill pill--ok">مستجد</span></td></tr>
+        <tr><td>كريم عادل</td><td>أولى ثانوي</td><td>0100 000 0001</td><td><span class="pill pill--ok">مستجد</span></td></tr>
+        <tr><td>هدى سامي</td><td>تانية إعدادي</td><td>0100 000 0002</td><td><span class="pill pill--no">ناقص بيانات</span></td></tr>
+        </table></div>
+      </section>
+      <section class="demo-view" data-view="s-att">
+        <div class="metric-grid">
+        <article class="metric-card"><span>حضور النهاردة</span><strong>31</strong><small>من 34</small></article>
+        <article class="metric-card"><span>المجموعة</span><strong>تالتة ثانوي</strong><small>السبت</small></article>
         </div>
+        <div class="panel"><h2>تسجيل الحضور</h2><table>
+        <tr><th>الطالب</th><th>المجموعة</th><th>الحالة</th></tr>
+        <tr><td>يوسف عبد الرحمن</td><td>تالتة ثانوي</td><td><span class="pill pill--ok">حضر</span></td></tr>
+        <tr><td>سلمى محمود</td><td>تالتة ثانوي</td><td><span class="pill pill--ok">حضر</span></td></tr>
+        <tr><td>كريم عادل</td><td>أولى ثانوي</td><td><span class="pill pill--no">غاب</span></td></tr>
+        </table></div>
+      </section>
+      <section class="demo-view" data-view="s-pay">
+        <div class="metric-grid">
+        <article class="metric-card"><span>تحصيل النهاردة</span><strong>2,300 ج</strong><small>5 دفعات</small></article>
+        <article class="metric-card"><span>متأخرات</span><strong>2,800 ج</strong><small>5 طلاب</small></article>
+        </div>
+        <div class="panel"><h2>آخر الدفعات</h2><table>
+        <tr><th>الطالب</th><th>المبلغ</th><th>المجموعة</th><th>الحالة</th></tr>
+        <tr><td>مريم سيد</td><td>300 ج</td><td>تانية إعدادي</td><td><span class="pill pill--ok">مدفوع</span></td></tr>
+        <tr><td>أحمد طارق</td><td>350 ج</td><td>أولى ثانوي</td><td><span class="pill pill--no">غير مدفوع</span></td></tr>
+        <tr><td>نور الهدى</td><td>300 ج</td><td>تالتة إعدادي</td><td><span class="pill pill--ok">مدفوع</span></td></tr>
+        <tr><td>سلمى محمود</td><td>450 ج</td><td>تالتة ثانوي</td><td><span class="pill pill--ok">مدفوع</span></td></tr>
+        </table></div>
+      </section>
+      <section class="demo-view" data-view="s-follow">
+        <div class="metric-grid">
+        <article class="metric-card"><span>متابعات مفتوحة</span><strong>3</strong><small>أولياء أمور</small></article>
+        <article class="metric-card"><span>اتقفلت الشهر</span><strong>7</strong><small>متابعة</small></article>
+        </div>
+        <div class="panel"><h2>متابعات أولياء الأمور</h2><table>
+        <tr><th>ولي الأمر</th><th>الطالب</th><th>آخر تواصل</th><th>الحالة</th></tr>
+        <tr><td>والد أحمد طارق</td><td>أحمد طارق</td><td>26 ديسمبر</td><td><span class="pill pill--no">مفتوح</span></td></tr>
+        <tr><td>والدة هدى سامي</td><td>هدى سامي</td><td>24 ديسمبر</td><td><span class="pill pill--no">مفتوح</span></td></tr>
+        <tr><td>والد مريم سيد</td><td>مريم سيد</td><td>20 ديسمبر</td><td><span class="pill pill--ok">اتقفل</span></td></tr>
+        </table></div>
+      </section>
       </div>
     </div>
   </article>
 
   <p class="demo-foot">الأسماء والأرقام هنا وهمية للعرض بس.<br>لو حابب تعرف المنصة بجد: <a href="register.html">سجّل حساب</a> أو <a href="index.html">ارجع للصفحة الرئيسية</a>.</p>
 </div>
+
+<script>
+(function(){
+  [].forEach.call(document.querySelectorAll(".demo-app"), function(app){
+    var navs = [].slice.call(app.querySelectorAll(".demo-app__nav button"));
+    navs.forEach(function(btn){
+      btn.addEventListener("click", function(){
+        var key = btn.getAttribute("data-view");
+        navs.forEach(function(b){ b.classList.toggle("on", b === btn); });
+        [].forEach.call(app.querySelectorAll(".demo-view"), function(v){
+          v.classList.toggle("on", v.getAttribute("data-view") === key);
+        });
+      });
+    });
+  });
+})();
+</script>
 </body>
 </html>
