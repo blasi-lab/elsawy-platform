@@ -5,8 +5,8 @@
    المفتاح اللي هنا هو anon / publishable فقط.
    ممنوع تحط service_role key في المتصفح.
    ============================================================ */
-const SUPABASE_URL = "https://YOUR-PROJECT.supabase.co";
-const SUPABASE_ANON_KEY = "YOUR_ANON_KEY";
+const SUPABASE_URL = "https://bjhwysnpljgivmkargws.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_Ugb7jm9hTXFY5My7MCo-6g_2ZViqPHm";
 const supabaseReady = SUPABASE_URL.startsWith("https://") && !SUPABASE_URL.includes("YOUR_") && !SUPABASE_ANON_KEY.includes("YOUR_");
 const sb = window.supabase && supabaseReady ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
 const $ = (s, root = document) => root.querySelector(s);

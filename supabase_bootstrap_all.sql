@@ -945,3 +945,29 @@ create policy "materials delete teacher" on storage.objects for delete to authen
   using (bucket_id = 'materials' and public.is_teacher());
 
 select (select count(*) from storage.buckets where id='materials') as materials_bucket;
+
+-- ===== الدالتان اللي app.js بينده عليهما كخطة احتياطية =====
+create or replace function public.ensure_profile() returns void language plpgsql security definer set search_path=public as $$
+begin
+  if auth.uid() is null then raise exception 'يجب تسجيل الدخول'; end if;
+  insert into public.profiles(id,name,phone,email,role)
+  values(auth.uid(),
+         coalesce(auth.jwt()->'user_metadata'->>'name',''),
+         auth.jwt()->'user_metadata'->>'phone',
+         auth.jwt()->>'email',
+         'student')
+  on conflict (id) do nothing;
+end; $$;
+grant execute on function public.ensure_profile() to authenticated;
+
+create or replace function public.get_leaderboard(p_limit integer default 5)
+returns table(student_id uuid, name text, xp integer, rank integer)
+language sql stable security definer set search_path=public as $$
+  select l.student_id, l.name, l.xp, l.rank
+  from public.student_leaderboard l
+  order by l.rank
+  limit greatest(1, least(coalesce(p_limit, 5), 50));
+$$;
+grant execute on function public.get_leaderboard(integer) to authenticated;
+
+select (select count(*) from pg_proc where proname in ('ensure_profile','get_leaderboard')) as fallback_fns;

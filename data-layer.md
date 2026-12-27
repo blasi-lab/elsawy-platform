@@ -1,6 +1,6 @@
 # Portal data layer (applied to the database on 2026-12-25)
 
-Everything below exists in project `jszwtpgpzuiuxzjqgecg` now. Nothing here changes any
+Everything below exists in project `bjhwysnpljgivmkargws` now. Nothing here changes any
 existing table shape except the one nullable column noted. Wire the dashboards to it; do not
 re-create it.
 
