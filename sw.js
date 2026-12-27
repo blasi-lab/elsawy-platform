@@ -3,7 +3,7 @@
    القاعدة: مفيش صفحة ولا ستايل قديم بعد أي نشر.
    كل الطلبات بتروح للنت الأول، والكاش بديل بس لما النت يقطع.
    ============================================================ */
-const VERSION = "20261227i";
+const VERSION = "20261228a";
 const CACHE = "sawy-shell-" + VERSION;
 
 /* القشرة: كل صفحة، كل ستايل، كل سكربت، أيقونات التثبيت، وموديلات مختبر الأحياء.
@@ -27,8 +27,6 @@ const SHELL = [
   "./app.js",
   "./credits.html",
   "./stills.js",
-  "./assets/stills/hero-poster-720.webp",
-  "./assets/stills/lab-band-800.webp",
   "./assets/site-auth.js",
   "./manifest.webmanifest",
   "./assets/logo-192.png",
@@ -38,18 +36,6 @@ const SHELL = [
   "./assets/logo-tile.svg",
   "./assets/favicon-48.png",
   "./bio/bio.css",
-  "./bio/bio3d.js",
-  "./bio/bio-real.js",
-  "./bio/bio-models.js",
-  "./bio/bio-models2.js",
-  "./bio/bio-models3.js",
-  "./bio/three.module.min.js",
-  "./bio/GLTFLoader.js",
-  "./bio/BufferGeometryUtils.js",
-  "./bio/body.glb",
-  "./bio/heart.glb",
-  "./bio/body-regions.json",
-  "./bio/heart-parts.json",
   "./bio/svg-cell.svg",
   "./bio/svg-dna.svg",
   "./bio/svg-heart.svg"
