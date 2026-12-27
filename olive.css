@@ -462,3 +462,5 @@ html:not([data-theme="dark"]) body[data-page="home"] .hero-actions .btn-outline{
 html:not([data-theme="dark"]) body[data-page="home"] .hero-actions .btn-outline:hover{background:#EEF2DC;color:#33501F}
 html:not([data-theme="dark"]) body[data-page="home"] .hero-facts .fact-pill{background:#fff;border-color:rgba(28,36,19,.14);color:#1C2413}
 html:not([data-theme="dark"]) body[data-page="home"] .hero-facts .fact-pill svg{color:#5C7A24}
+html:not([data-theme="dark"]) body[data-page="home"] #hero-title{color:#141A0E!important;-webkit-text-fill-color:#141A0E!important}
+html:not([data-theme="dark"]) body[data-page="home"] #hero-title em{color:#4F6B1E!important;-webkit-text-fill-color:#4F6B1E!important}
