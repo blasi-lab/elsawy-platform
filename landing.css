@@ -1543,3 +1543,20 @@ body[data-page="home"] .method-board img{display:block;width:100%;height:auto;as
 body[data-page="home"] .method-board figcaption{padding:10px 14px;font-size:11.5px;font-weight:700;color:#4A553D;line-height:1.8;background:#fff}
 html[data-theme="dark"] body[data-page="home"] .method-board{background:#1F2A16;border-color:rgba(231,237,182,.18)}
 html[data-theme="dark"] body[data-page="home"] .method-board figcaption{background:#1F2A16;color:#CFD9B4}
+
+/* ---------- المميزات: نسخة مضغوطة على الموبايل ---------- */
+@media(max-width:600px){
+  body[data-page="home"] .features-section .section-heading{margin-bottom:18px}
+  body[data-page="home"] .features-section .section-heading p{font-size:11.5px;line-height:1.9;max-width:34ch;margin-inline:auto}
+  body[data-page="home"] .features-section .divider{margin-top:10px}
+  body[data-page="home"] .feature-grid{grid-template-columns:repeat(2,1fr);gap:9px}
+  body[data-page="home"] .feature-card{
+    padding:11px 10px 10px;border-radius:14px;
+    display:grid;grid-template-columns:24px 1fr;column-gap:7px;align-items:center;
+  }
+  body[data-page="home"] .feature-icon{width:24px;height:24px;border-radius:8px}
+  body[data-page="home"] .feature-icon svg{width:14px;height:14px}
+  body[data-page="home"] .feature-card h3{font-size:11.5px;margin:0;line-height:1.5;letter-spacing:0}
+  body[data-page="home"] .feature-card p{grid-column:1/-1;font-size:10.5px;line-height:1.75;margin:6px 0 0}
+  body[data-page="home"] .soon-badge{font-size:8px;padding:1px 5px;margin-inline-start:3px;display:inline-block;margin-top:2px}
+}
