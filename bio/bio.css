@@ -594,3 +594,11 @@
 .bio-lightbox ol{margin:0;padding:0;list-style:none;display:grid;gap:5px}
 .bio-lightbox ol li{font-size:12.5px;color:#2B3520;display:flex;gap:8px;align-items:baseline}
 .bio-lightbox ol li b{color:#C0563F;font-size:11px;min-width:16px}
+
+/* تخطيط صف الرسم: الصورة على جنب والاسم والتنبيه فوق بعض في العمود التاني */
+@media(max-width:600px){
+  .bio-fig{grid-template-columns:72px minmax(0,1fr);grid-template-areas:"thumb name" "thumb hint";align-content:center;row-gap:2px}
+  .bio-fig img{grid-area:thumb}
+  .bio-fig__name{grid-area:name;align-self:end}
+  .bio-fig__hint{grid-area:hint;align-self:start}
+}
