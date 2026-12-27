@@ -309,7 +309,7 @@ for role in ROLES:
     </div>
     <div class="demo-app">
       <div class="demo-app__top">
-        <span class="demo-app__brand"><img src="assets/teacher-thumb-88.jpg" alt="" width="24" height="24">منصة الصاوي</span>
+        <span class="demo-app__brand"><img src="assets/teacher-thumb-88.jpg" alt="" width="24" height="24">الصاوي</span>
         <nav class="demo-app__nav" aria-label="تنقل {esc(role['title'])}">{nav}</nav>
         <span class="demo-app__user">{esc(role['user'])}</span>
       </div>
@@ -326,8 +326,8 @@ doc = f"""<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>عرض الواجهات | منصة الصاوي</title>
-<meta name="description" content="عرض تجريبي لواجهات منصة الصاوي الأربعة: الطالب، المدرس، ولي الأمر، والسكرتارية. بيانات وهمية، للعرض فقط، من غير تسجيل دخول.">
+<title>عرض الواجهات | الصاوي</title>
+<meta name="description" content="عرض تجريبي لواجهات الصاوي الأربعة: الطالب، المدرس، ولي الأمر، والسكرتارية. بيانات وهمية، للعرض فقط، من غير تسجيل دخول.">
 <meta name="robots" content="noindex,follow">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=20261228e">
@@ -347,7 +347,7 @@ doc = f"""<!doctype html>
 <div class="demo-head">
   <div class="brand">
     <img src="assets/teacher-thumb-88.jpg" alt="مستر محمد الصاوي" width="36" height="36">
-    <span>منصة الصاوي<small>عرض الواجهات</small></span>
+    <span>الصاوي<small>عرض الواجهات</small></span>
   </div>
   <a class="btn btn-ghost btn-sm" href="register.html">سجّل حسابك</a>
 </div>
