@@ -427,3 +427,17 @@ html[data-theme="dark"] body[data-page="home"] .section p{color:#B9C5A6!importan
 html[data-theme="dark"] body[data-page="home"] .groups-note{
   background:#1B2214!important;color:#B9C5A6!important;border-color:#3A4630!important;
 }
+
+/* هيرو من غير بورتريه: عمود واحد، والنص في النص على الديسكتوب */
+body[data-page="home"] .brand-anim__grid--copy-only{grid-template-columns:1fr}
+@media (min-width:901px){
+  body[data-page="home"] .brand-anim__grid--copy-only .hero-copy{max-width:900px;margin-inline:auto;text-align:center}
+  body[data-page="home"] .brand-anim__grid--copy-only .hero-brand{display:inline-flex;text-align:right}
+  body[data-page="home"] .brand-anim__grid--copy-only .hero-lead{margin-inline:auto}
+  body[data-page="home"] .brand-anim__grid--copy-only .hero-actions,
+  body[data-page="home"] .brand-anim__grid--copy-only .hero-facts{justify-content:center}
+}
+
+/* لوحة الدخول من غير صورة: خلفية زيتوني والنص واضح */
+body.auth-page .auth-aside--text{background:linear-gradient(160deg,#466732 0%,#33501F 100%)}
+body.auth-page .auth-aside--text .eyebrow{color:#E7EDB6}

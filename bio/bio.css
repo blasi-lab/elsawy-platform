@@ -543,3 +543,6 @@
   line-height: 1.7;
   color: #6B7355;
 }
+
+/* مختبر الأحياء من غير بوستر: عمود واحد */
+.bio-hero--copy-only { grid-template-columns: 1fr; }

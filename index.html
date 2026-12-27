@@ -28,7 +28,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Outfit:wght@300;500;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=20261226b">
 <link rel="stylesheet" href="landing.css?v=20261226f">
-<link rel="stylesheet" href="olive.css?v=20261226a">
+<link rel="stylesheet" href="olive.css?v=20261227d">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/logo-180.png?v=20261227c"><link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png?v=20261227c"><link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=20261227c"><link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png?v=20261227c">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -246,7 +246,7 @@ html[data-theme="dark"] body[data-page="home"] .brand--footer .brand-name{
   </div>
 
 <section class="brand-anim" aria-label="مقدمة المنصة">
-  <div class="container brand-anim__grid">
+  <div class="container brand-anim__grid brand-anim__grid--copy-only">
     <div class="brand-anim__copy">
 <div class="hero-copy">
         <span class="hero-brand">
@@ -269,7 +269,6 @@ html[data-theme="dark"] body[data-page="home"] .brand--footer .brand-name{
         </ul>
       </div>
     </div>
-    <div class="brand-anim__media"><img class="hero-figure" src="assets/hero-cut.png" alt="أ. محمد الصاوي" width="545" height="1154"></div>
 </section>
 
 
@@ -292,14 +291,11 @@ html[data-theme="dark"] body[data-page="home"] .brand--footer .brand-name{
      الملفات كلها في bio/ و assets/bio/ — مفيش أي تعديل على app.js.
      ================================================================== -->
 <section id="bio-lab" aria-labelledby="bio-title">
-  <link rel="stylesheet" href="bio/bio.css?v=20261227a">
+  <link rel="stylesheet" href="bio/bio.css?v=20261227d">
   <div class="bio-wrap">
 
     <!-- 1) البوستر -->
-    <div class="bio-hero">
-      <div class="bio-hero__poster">
-        <img src="assets/bio/poster.jpg" alt="بوستر الأستاذ محمد الصاوي — رحلة تعليمية" width="875" height="1094" loading="eager" decoding="async">
-      </div>
+    <div class="bio-hero bio-hero--copy-only">
       <div class="bio-hero__copy">
         <span class="bio-eyebrow"><i></i>مختبر الأحياء</span>
         <h2 id="bio-title">شوف الجسم من جوه،<br><em>بإيدك</em></h2>
@@ -474,21 +470,6 @@ html[data-theme="dark"] body[data-page="home"] .brand--footer .brand-name{
 
       </div>
 
-      <div class="bio-head" style="margin-top:26px">
-        <div>
-          <span class="bio-eyebrow"><i></i>بورتريهات</span>
-          <h3>صور الأستاذ</h3>
-        </div>
-      </div>
-      <div class="bio-gal bio-gal--port">
-        <figure class="bio-gal__card"><img src="assets/bio/p-1.jpg" alt="بورتريه للأستاذ محمد الصاوي" width="720" height="960" loading="lazy" decoding="async"></figure>
-        <figure class="bio-gal__card"><img src="assets/bio/p-2.jpg" alt="بورتريه للأستاذ محمد الصاوي" width="720" height="1081" loading="lazy" decoding="async"></figure>
-        <figure class="bio-gal__card"><img src="assets/bio/p-3.jpg" alt="بورتريه للأستاذ محمد الصاوي" width="720" height="1081" loading="lazy" decoding="async"></figure>
-        <figure class="bio-gal__card"><img src="assets/bio/p-4.jpg" alt="بورتريه للأستاذ محمد الصاوي" width="720" height="960" loading="lazy" decoding="async"></figure>
-        <figure class="bio-gal__card"><img src="assets/bio/p-5.jpg" alt="بورتريه للأستاذ محمد الصاوي" width="720" height="1081" loading="lazy" decoding="async"></figure>
-        <figure class="bio-gal__card"><img src="assets/bio/p-6.jpg" alt="بورتريه للأستاذ محمد الصاوي" width="720" height="1081" loading="lazy" decoding="async"></figure>
-      </div>
-      <p class="bio-note">البوستر في أول القسم من تصميماته، والصور والبورتريهات كلها ليه.</p>
       <p class="bio-credit">موديلات التشريح ثلاثية الأبعاد مأخوذة من <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/" target="_blank" rel="noopener">BodyParts3D</a> (قاعدة LSDB / DBCLS) برخصة CC BY 4.0، ومُعاد تشكيلها وعرضها هنا.</p>
     </div>
 
@@ -510,7 +491,6 @@ html[data-theme="dark"] body[data-page="home"] .brand--footer .brand-name{
       </div>
       <ol class="stage-list">
         <li class="stage-card" data-reveal>
-          <span class="stage-photo"><img src="assets/sawy-stage-1.jpg" alt="أ. محمد الصاوي" width="720" height="450" loading="lazy" decoding="async"></span>
           <span class="stage-num">01</span>
           <span class="stage-body">
             <b>أولى ثانوي</b>
@@ -518,7 +498,6 @@ html[data-theme="dark"] body[data-page="home"] .brand--footer .brand-name{
           </span>
         </li>
         <li class="stage-card" data-reveal>
-          <span class="stage-photo"><img src="assets/sawy-stage-2.jpg" alt="أ. محمد الصاوي — بوستر مراجعة" width="720" height="450" loading="lazy" decoding="async"></span>
           <span class="stage-num">02</span>
           <span class="stage-body">
             <b>تانية ثانوي</b>
@@ -526,7 +505,6 @@ html[data-theme="dark"] body[data-page="home"] .brand--footer .brand-name{
           </span>
         </li>
         <li class="stage-card" data-reveal>
-          <span class="stage-photo"><img src="assets/sawy-stage-3.jpg" alt="أ. محمد الصاوي" width="720" height="450" loading="lazy" decoding="async"></span>
           <span class="stage-num">03</span>
           <span class="stage-body">
             <b>تالتة ثانوي</b>
@@ -534,7 +512,6 @@ html[data-theme="dark"] body[data-page="home"] .brand--footer .brand-name{
           </span>
         </li>
         <li class="stage-card" data-reveal>
-          <span class="stage-photo"><img src="assets/sawy-stage-4.jpg" alt="أ. محمد الصاوي" width="720" height="450" loading="lazy" decoding="async"></span>
           <span class="stage-num">04</span>
           <span class="stage-body">
             <b>المرحلة الإعدادية</b>
@@ -542,11 +519,6 @@ html[data-theme="dark"] body[data-page="home"] .brand--footer .brand-name{
           </span>
         </li>
       </ol>
-      <figure class="hall-band" data-reveal>
-        <img src="assets/hall.jpg" alt="قاعة محاضرات مليانة طلبة، وأ. محمد الصاوي واقف بيشرح على السبورة"
-             width="1220" height="686" loading="lazy" decoding="async">
-        <figcaption>من القاعة</figcaption>
-      </figure>
       <p class="stages-note" data-reveal>
         اختار مرحلتك أثناء التسجيل، والمجموعات المتاحة فعليًا بتظهر في <a href="#groups">قسم المجموعات</a>.
       </p>
@@ -663,46 +635,6 @@ html[data-theme="dark"] body[data-page="home"] .brand--footer .brand-name{
     </div>
   </section>
 
-  <!-- ============ MATERIAL / GALLERY ============ -->
-  <section id="material" class="section gallery-section">
-    <div class="amb" aria-hidden="true"><i></i><i></i><i></i></div>
-    <div class="container">
-      <div class="section-heading" data-reveal>
-        <span class="eyebrow">من مطبوعاته</span>
-        <h2>بوسترات وملازم</h2>
-        <p>من مطبوعات الشرح اللي بتوصل للطلبة: بوستر لكل درس، وملزمة لكل مرحلة.</p>
-        <span class="divider" aria-hidden="true"></span>
-      </div>
-      <div class="gallery-grid gallery-grid--covers">
-        <figure class="gallery-card" data-reveal>
-          <div class="gallery-shot"><img src="assets/sawy-poster-1.jpg" alt="بوستر مراجعة الدرس الثاني" width="720" height="900" loading="lazy" decoding="async"></div>
-          <figcaption><b>مراجعة الدرس الثاني</b><small>من مطبوعات الشرح</small></figcaption>
-        </figure>
-        <figure class="gallery-card" data-reveal>
-          <div class="gallery-shot"><img src="assets/sawy-poster-2.jpg" alt="بوستر توزيع الهدايا" width="720" height="900" loading="lazy" decoding="async"></div>
-          <figcaption><b>توزيع الهدايا</b><small>من مطبوعات الشرح</small></figcaption>
-        </figure>
-        <figure class="gallery-card" data-reveal>
-          <div class="gallery-shot"><img src="assets/sawy-poster-3.jpg" alt="بوستر رحلة تعليمية" width="720" height="900" loading="lazy" decoding="async"></div>
-          <figcaption><b>رحلة تعليمية</b><small>من مطبوعات الشرح</small></figcaption>
-        </figure>
-      </div>
-
-      <!-- ==================================================================
-           مكان محجوز لمقطع فيديو من الحصص (لسه مش موجود).
-           لما يوصل: حط الملف في assets/ وبعدين شيل التعليق عن البلوك اللي تحت،
-           وغيّر مسار الملف والوصف. مفيش أي تصميم جديد مطلوب.
-      <figure class="media-block" data-reveal>
-        <div class="media-frame">
-          <video controls preload="metadata" poster="assets/board-shm.jpg">
-            <source src="assets/lesson-clip.mp4" type="video/mp4">
-          </video>
-        </div>
-        <figcaption><b>من الحصة</b><small>وصف المقطع</small></figcaption>
-      </figure>
-           ================================================================== -->
-    </div>
-  </section>
 
   <!-- ============ FEATURES ============ -->
   <section id="features" class="section features-section">
